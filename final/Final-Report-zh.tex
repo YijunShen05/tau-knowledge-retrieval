@@ -80,7 +80,7 @@ $\tau$-Banking 包含 97 道题和 698 篇文档 [3]。每一步中，客服都�
 
 \section{基线复现}
 
-\paragraph{实验设置。} 原论文使用低推理强度的 GPT-5.2 模拟客户 [3]。出于成本考虑，我在主实验中使用 DeepSeek Flash 同时扮演银行客服和客户。客服采用高推理强度，模拟客户关闭思考模式。四种检索设置使用相同的 97 道题，每题独立运行四轮。
+\paragraph{实验设置。} 原论文使用低推理强度的 GPT-5.2 模拟客户 [3]。为控制成本，我在主实验中使用 DeepSeek V4.1 Flash 1017（下文简称 Deepseek）同时扮演客服和客户。客服采用高推理强度，模拟客户关闭思考模式。四种检索设置均在相同的 97 道题上各运行四轮。
 
 \paragraph{评分版本。} 实验开始时，我按 v1.0.0 的规则评分。后来得知官方发布了\href{https://github.com/sierra-research/tau2-bench/releases/tag/v1.0.1}{v1.0.1 评分更新}，我用新版评估器对同一批保存的对话补做了评分。下文统一报告 v1.0.1 的结果。
 
@@ -111,7 +111,7 @@ $\tau$-Banking 包含 97 道题和 698 篇文档 [3]。每一步中，客服都�
 
 我测试了四种设置。BM25 提供关键词搜索。仅 Wiki 提供 Wiki 接口、工具指南和澄清指令。BM25 + Wiki 在相同的 Wiki 设置上再加入关键词搜索。Gold 在开始时直接提供任务指定的参考文档。每种设置都有 388 轮对话参与评分。比较两种 Wiki 设置，可以观察在 Wiki 设置上增加 BM25 带来的差异。与仅用 BM25 的设置比较时，政策查询接口、工具指引和澄清指令同时发生变化。
 
-\section{期末实验}
+\section{实验与结果}
 
 \subsection{任务成功率与可靠性}
 
@@ -167,20 +167,21 @@ BM25 和 BM25 + Wiki 的平均查询次数接近（10.47 次和 11.14 次），�
 
 \subsection{客服模型对比}
 
-为判断使用 DeepSeek Flash 扮演客服时的表现与 GPT-5.2 参考结果相差多少，我在表 3 中列出三组按 v1.0.1 评分的结果。前两组均由 GPT-5.2 模拟客户，第三组是本文 Wiki 实验的基线。
+表 3 比较了 Deepseek 客服与 Sierra 公布的 GPT-5.2 参考结果。前两组均由 GPT-5.2 模拟客户，第三组是本文 Wiki 实验的基线。
 
 \begin{table}[!ht]
 \centering
 \small
 \caption{客服模型与检索方式对比（v1.0.1，\%）。首行为 Sierra 公布的参考结果。}
 \label{tab:roles}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lllrr@{}}
 \toprule
 客服模型 & 模拟客户模型 & 检索方式 & \passk{1} & \passk{4}\\
 \midrule
 GPT-5.2 & GPT-5.2 & 语义搜索与终端 & 32.22 & 18.56\\
-Deepseek & GPT-5.2 & BM25 & 32.47 & 9.28\\
-Deepseek & Deepseek & BM25 & 31.70 & 10.31\\
+DeepSeek V4.1 Flash 1017 & GPT-5.2 & BM25 & 32.47 & 9.28\\
+DeepSeek V4.1 Flash 1017 & DeepSeek V4.1 Flash 1017 & BM25 & 31.70 & 10.31\\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -72,7 +72,7 @@ where the numerator is zero for $c_i<k$. Thus \passk{1} is the mean success rate
 
 \section{Baseline Reproduction}
 
-\paragraph{Setup.} Shi et al. used GPT-5.2 with low reasoning effort to simulate customers [3]. To keep costs down, I used DeepSeek Flash for both roles in the main experiment. The employee used high reasoning effort and the customer ran with thinking disabled. Each of the four retrieval conditions covered the same 97 tasks with four independent trials per task.
+\paragraph{Setup.} Shi et al. used GPT-5.2 with low reasoning effort to simulate customers [3]. To limit costs, I used DeepSeek V4.1 Flash 1017 (abbreviated as Deepseek) for both roles in the main experiment. The employee used high reasoning effort and the customer ran with thinking disabled. All four retrieval conditions used the same 97 tasks with four trials each.
 
 \paragraph{Scoring.} I initially scored the trials under v1.0.0. When I learned of the official \href{https://github.com/sierra-research/tau2-bench/releases/tag/v1.0.1}{v1.0.1 scoring update}, I rescored the same saved conversations using the new evaluator. All results below use v1.0.1.
 
@@ -101,7 +101,7 @@ From the policy Wiki home page, the employee uses \texttt{wiki\_search} to searc
 Baseline employees sometimes overlooked customer preferences. Both Wiki conditions encourage employees to ask a focused question when uncertainty could change the decision and to act on the answer.
 
 Each condition has 388 conversations. BM25 provides keyword search and Gold supplies designated articles. Both Wiki conditions include policy pages, tool guidance, and clarification. They differ only in access to BM25. The combined setup adds all three features to the BM25 baseline.
-\section{Final Experiments}
+\section{Experiments and Results}
 
 \subsection{Task success and reliability}
 
@@ -155,20 +155,21 @@ BM25 and BM25 + Wiki average 10.47 and 11.14 lookups, with medians of 7 and 11. 
 
 \subsection{Employee model comparison}
 
-Table 3 compares the DeepSeek Flash employee with Sierra's GPT-5.2 reference under v1.0.1. GPT-5.2 simulates the customer in the first two rows. The last row is the baseline for the Wiki experiments.
+Table 3 compares the Deepseek employee with Sierra's GPT-5.2 reference under v1.0.1. GPT-5.2 simulates the customer in the first two rows. The last row is the baseline for the Wiki experiments.
 
 \begin{table}[!ht]
 \centering
 \small
 \caption{Employee models and retrieval methods (v1.0.1, \%). Sierra reports the first row.}
 \label{tab:roles}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lllrr@{}}
 \toprule
 Employee & Simulated customer & Retrieval & \passk{1} & \passk{4}\\
 \midrule
 GPT-5.2 & GPT-5.2 & Semantic search and terminal & 32.22 & 18.56\\
-Deepseek & GPT-5.2 & BM25 & 32.47 & 9.28\\
-Deepseek & Deepseek & BM25 & 31.70 & 10.31\\
+DeepSeek V4.1 Flash 1017 & GPT-5.2 & BM25 & 32.47 & 9.28\\
+DeepSeek V4.1 Flash 1017 & DeepSeek V4.1 Flash 1017 & BM25 & 31.70 & 10.31\\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -33,3 +33,6 @@ ds_key*
 *credentials*.json
 *.p12
 *.pfx
+
+# Keep Chinese PDF builds local
+*-zh.pdf

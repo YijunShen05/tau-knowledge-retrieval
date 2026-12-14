@@ -10,7 +10,7 @@ This project studies retrieval decisions during banking support conversations. W
 
 | Start here | Contents |
 | --- | --- |
-| [English proposal](final/proposal/proposal-en.pdf) · [中文提案](final/proposal/proposal-zh.pdf) | Research question, baseline, experiment setup and future work |
+| [English proposal](final/proposal/proposal-en.pdf) | Research question, baseline, experiment setup and future work |
 | [Task 006 dialogue example](examples/task006.md) | The author's reference, a successful DeepSeek run and a failed run |
 | [Results for all 97 tasks](RESULTS.md) | BM25 and Gold scores, with links to each task's recorded trajectories |
 | [Interactive Chinese report](final/ds4x-report.html) | Download the HTML and open it locally to compare conversations |

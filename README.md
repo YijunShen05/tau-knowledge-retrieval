@@ -2,7 +2,7 @@
 
 NYU Shanghai · Data Mining · Yijun Shen
 
-[Final report](final/Final-Report.pdf) · [中文报告](final/Final-Report-zh.pdf) · [Results and trajectories for 97 tasks](FINAL_RESULTS.md) · [Reproduction guide](REPRODUCE.md)
+[Final report](final/Final-Report.pdf) · [Results and trajectories for 97 tasks](FINAL_RESULTS.md) · [Reproduction guide](REPRODUCE.md)
 
 A banking employee needs to compare policies, ask about customer needs and verify account conditions before acting. This project organizes the 698 articles in τ-Banking into a policy Wiki and a separate guide to banking operations. It tests whether the employee can complete the same task reliably across four conversations.
 

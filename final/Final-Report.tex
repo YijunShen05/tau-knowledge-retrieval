@@ -230,28 +230,12 @@ A customer wants to close a card over its annual fee. The bank allows a retentio
 
 The customer wants to refer two people and two businesses and maximize the total bonus paid to both sides. After the employee explains that personal and business referrals share a limit of two payouts in any rolling nine days, the script directs the customer to request one person and one business in the first batch.
 
-\paragraph{The simulator expressed the preference inconsistently.} With Deepseek as the customer, the employee explained the cap in all eight BM25 and combined trials. The customer requested the split in only three. In three others the customer submitted all four referrals at once. In the remaining two the customer accepted a plan to start with two people or two businesses. Employees often asked about candidates while explaining the cap. The customer could answer that question and still leave the scripted preference unstated.
-
-\paragraph{Reasoning errors in long contexts.} In all three trials with an explicit request, the employee chose the wrong pair. At that point the input to each response contained roughly 40,000 to 65,000 tokens. The employee remembered the split but twice ranked businesses by the referrer's share alone. In the third trial it summed both shares correctly but overlooked a better option it had retrieved. The employee retained one constraint while failing to compare all feasible pairs by the stated objective. The experiment did not vary context length independently, so whether shorter inputs would prevent these errors remains open.
-
-These two trials used BM25 + Wiki, the same seed, and a Deepseek employee.
-
-\begin{tracecard}{Deepseek customer}{\bad}
-\turnline{Customer}{The customer accepts a plan to refer two businesses first.}
-\turnline{Employee}{The employee proceeds without asking how to allocate the two slots.}
-\end{tracecard}
-\begin{tracecard}{GPT-5.2 customer}{\bad}
-\turnline{Customer}{The customer asks for one of each and suggests a pair from the shortlist.}
-\turnline{Employee}{The employee agrees without checking which pair pays the most in total.}
-\end{tracecard}
-
-\clearpage
-\paragraph{Separating the two roles.} Table 4 covers 24 conversations with a Deepseek employee. The four additional BM25 + Wiki trials with a GPT-5.2 customer used the same tools, instructions, and seeds. They contribute only to this case study.
+\paragraph{The simulator expressed the preference inconsistently.} Table 4 covers 24 conversations with a Deepseek employee. GPT-5.2 stated the preference in 10 of 12 trials and Deepseek in 5 of 12. Both simulators sometimes omitted the request, changing the requirements the employee actually heard.
 
 \begin{table}[!ht]
 \centering
 \small
-\caption{Task 101. An explicit request specifies one person and one business in the first batch.}
+\caption{Task 101. The four additional BM25 + Wiki trials with GPT-5.2 as the customer kept the tools, instructions and seeds fixed. They contribute only to this case study.}
 \label{tab:customer}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -268,9 +252,23 @@ Total & 10/12 & 1/12 & 5/12 & 0/12\\
 \end{tabular}
 \end{table}
 
-On a task involving several candidates, eligibility rules, and preferences, both simulators sometimes omitted the request. GPT-5.2 stated it in 10 of 12 trials and Deepseek in 5 of 12. Inconsistent adherence to the script changes the requirements the employee actually hears.
+Consider the eight BM25 and combined trials with Deepseek as the customer. The employee explained the cap in all eight, but the customer requested the split in only three. In three others the customer submitted all four referrals at once. In the remaining two the customer accepted a plan to start with two people or two businesses. Employees often asked about candidates while explaining the cap. The simulator may have answered the immediate question and followed the employee's lead without stating its preference.
 
-Only one of the 15 trials with an explicit request passed. Even after the customer stated a preference, the employee sometimes endorsed a weaker pair suggested by the customer or checked business deposit capacity while overlooking personal deposit thresholds. Before submission, the employee needs to verify eligibility, list the feasible pairs, and compare each pair by the total reward the customer asked for.
+\clearpage
+\paragraph{Employee reasoning errors in long contexts.} Only one of the 15 trials with an explicit request passed. In the three such trials among the eight discussed above, the employee's input had reached roughly 40,000 to 65,000 tokens. The employee selected one person and one business each time but twice ranked businesses by the referrer's share alone. In the third trial it summed both shares correctly but overlooked a better option it had retrieved.
+
+The two BM25 + Wiki trials below used the same seed and a Deepseek employee.
+
+\begin{tracecard}{Deepseek customer}{\bad}
+\turnline{Customer}{The customer accepts a plan to refer two businesses first.}
+\turnline{Employee}{The employee proceeds without asking how to allocate the two slots.}
+\end{tracecard}
+\begin{tracecard}{GPT-5.2 customer}{\bad}
+\turnline{Customer}{The customer asks for one of each and suggests a pair from the shortlist.}
+\turnline{Employee}{The employee agrees without checking which pair pays the most in total.}
+\end{tracecard}
+
+Even when the customer suggests a pair, the employee needs to check whether it is optimal. In another supplemental trial, the employee asked only about business deposits and recommended a personal account whose minimum deposit exceeded both individuals' budgets. Across these long conversations, the employee could remember the split yet fail to check eligibility, consider every feasible pair, and rank them by the total bonus to both parties. The experiment did not isolate the effect of context length, so whether shorter inputs would reduce these errors remains open.
 
 \section{Future Plan}
 \paragraph{Test the Wiki on other fixed-corpus benchmarks.} I plan to generate a Wiki from each domain's documents and compare it with the native retrieval baseline. Holding the models and business tools fixed within each benchmark will help test whether the two indexes transfer across document structures and tasks.

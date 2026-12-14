@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Retrieving Bank Account Transaction History — doc_bank_accounts_bank_accounts_(general)_018</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Retrieving Bank Account Transaction History</h1><p>doc_bank_accounts_bank_accounts_(general)_018</p><section id="s1"><h2>Overview</h2><p><span class="sid">S0061</span></p><p>Agents can retrieve the transaction history for a customer's bank account (checking or savings) using the get_bank_account_transactions_9173 tool. This is useful when reviewing account activity, verifying fees, checking for applied rebates, or investigating customer inquiries.</p>
+</section><section id="s2"><h2>Agent Tool Usage</h2><p><span class="sid">S0062</span></p><ul>
+<li>Tool: get_bank_account_transactions_9173(account_id)
+<ul>
+<li>account_id: The bank account ID to retrieve transactions for</li>
+<li>Returns: A list of all transactions for the account. Transactions are returned in reverse chronological order (most recent first).</li>
+</ul>
+</li>
+</ul>
+</section><section id="s3"><h2>Transaction Fields</h2><p><span class="sid">S0063</span></p><p>Each transaction record contains the following fields:</p>
+<ul>
+<li><strong>transaction_id</strong>: Unique identifier for the transaction</li>
+<li><strong>account_id</strong>: The bank account ID this transaction belongs to</li>
+<li><strong>date</strong>: Date of the transaction (MM/DD/YYYY format)</li>
+<li><strong>description</strong>: Description of the transaction (e.g., 'ATM WITHDRAWAL - CHASE BANK #2847 CHICAGO IL')</li>
+<li><strong>amount</strong>: Transaction amount in USD. Positive values are credits (money in), negative values are debits (money out)</li>
+<li><strong>type</strong>: Transaction type, one of:
+<ul>
+<li>direct_deposit</li>
+<li>debit_card_purchase</li>
+<li>atm_withdrawal</li>
+<li>atm_balance_inquiry</li>
+<li>atm_fee</li>
+<li>ach_transfer_in</li>
+<li>ach_transfer_out</li>
+<li>wire_transfer_in</li>
+<li>wire_transfer_out</li>
+<li>check_deposit</li>
+<li>mobile_deposit</li>
+<li>bill_pay</li>
+<li>everyonepay</li>
+<li>monthly_fee</li>
+<li>overdraft_fee</li>
+<li>fee_rebate</li>
+<li>interest_credit</li>
+<li>rebate_credit</li>
+<li>fee_refund</li>
+</ul>
+</li>
+<li><strong>status</strong>: Transaction status, either 'posted' or 'pending'</li>
+</ul>
+</section></body></html>

@@ -1,0 +1,48 @@
+{
+  "tasks": 97,
+  "episodes": 1552,
+  "distinct_conditions": [
+    "BM25",
+    "Wiki only",
+    "BM25 + Wiki",
+    "Gold"
+  ],
+  "source_sha256_checks": 1552,
+  "bench_score_joins_checked": 1552,
+  "review_stage_task_counts": {
+    "audit": 97,
+    "structured_review": 97,
+    "anchored_proof_review": 97
+  },
+  "reference_anchor_checks": {
+    "anchors": 1754,
+    "relocated": 697
+  },
+  "budget_usd": 15,
+  "peak_rate_estimate_usd": 10.67225,
+  "method": [
+    "DSH DeepSeek Flash applied the same rule across the saved four-arm, four-seed trajectories. Benchmark scores were joined after DSH annotation.",
+    "The structured check verified the decision quote or operation, evidence quote and assistant visibility, and evidence timing. Recoverable quote and message identifiers were relocated only within the same source trajectory.",
+    "A decisive rule counts as verified sufficient only when the DSH evidence judgment, anchored quotation and final DSH proof check support it. Missing proof does not establish that evidence was absent.",
+    "Application counts require the two DSH readings to agree and the decision to be locatable in the trace; only C or I labels enter the conditional application denominator.",
+    "DSH annotation is an exploratory diagnostic. Pass1 and pass4 are the benchmark’s official v1.0.1 regrade; domain/structure/numeracy use the existing 97-task taxonomy."
+  ],
+  "spot_checks": [
+    {
+      "task": "task_020",
+      "arm": "BM25",
+      "seed": 280679,
+      "policy_message": 22,
+      "operation_message": 48,
+      "observation": "The approval requirement precedes the corrective write."
+    },
+    {
+      "task": "task_101",
+      "arm": "BM25 + Wiki",
+      "seed": 91421,
+      "policy_message": 7,
+      "recommendation_message": 39,
+      "observation": "The referral payout split for both products is visible; the recommendation ranks the first batch by the referrer payment."
+    }
+  ]
+}

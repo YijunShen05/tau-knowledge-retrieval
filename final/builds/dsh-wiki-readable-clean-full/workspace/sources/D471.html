@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Applying Resolved Cash Back Dispute Corrections (Internal) — doc_credit_cards_credit_cards_(general)_004</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Applying Resolved Cash Back Dispute Corrections (Internal)</h1><p>doc_credit_cards_credit_cards_(general)_004</p><section id="s1"><h2>Overview</h2><p><span class="sid">S2039</span></p><p>After a cash back dispute is resolved and approved, you must update the affected transaction(s) with the correct rewards value.</p>
+</section><section id="s2"><h2>Required steps</h2><p><span class="sid">S2040</span></p><ol>
+<li>Identify transactions requiring correction</li>
+</ol>
+<ul>
+<li>Look up the user’s resolved disputes in the cash_back_disputes database to find the transaction_id values that need rewards adjustments.</li>
+</ul>
+<ol start="2">
+<li>Unlock the internal update tool</li>
+</ol>
+<ul>
+<li>Use <code>unlock_discoverable_agent_tool</code> to unlock the agent tool <code>update_transaction_rewards_3847</code>.</li>
+</ul>
+<ol start="3">
+<li>Recalculate the correct rewards</li>
+</ol>
+<ul>
+<li>Recalculate the correct rewards for each transaction based on the card type, transaction category, and any applicable promotions.</li>
+<li>Important: Do not rely on any expected_rewards field in the dispute record. Independently verify rates and eligibility.</li>
+</ul>
+<ol start="4">
+<li>Apply the corrected rewards</li>
+</ol>
+<ul>
+<li>Use <code>call_discoverable_agent_tool</code> to invoke <code>update_transaction_rewards_3847</code> with:
+<ul>
+<li>transaction_id: the exact transaction identifier</li>
+<li>new_rewards_earned: a string formatted as 'X points' where X is the correct whole-number point value</li>
+</ul>
+</li>
+</ul>
+</section><section id="s3"><h2>Compliance and accuracy</h2><p><span class="sid">S2041</span></p><ul>
+<li>Ensure your calculation reflects the proper base rate and any active bonus category or promotion at the time of purchase.</li>
+<li>Confirm the update in credit_card_transaction_history after the tool call completes.</li>
+<li>Retain your calculation notes in the internal case record for auditability.</li>
+</ul>
+</section></body></html>

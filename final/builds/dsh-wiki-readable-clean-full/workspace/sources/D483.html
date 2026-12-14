@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checking User Dispute History (Internal) — doc_credit_cards_credit_cards_(general)_016</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Checking User Dispute History (Internal)</h1><p>doc_credit_cards_credit_cards_(general)_016</p><section id="s1"><h2>Summary</h2><p><span class="sid">S2071</span></p><p>To retrieve a user's credit card dispute history, use the get_user_dispute_history_7291 tool. Call it with the user's user_id to get a list of all disputes filed by that user, including dispute dates, statuses, and transaction details.</p>
+</section><section id="s2"><h2>When to Use</h2><p><span class="sid">S2072</span></p><ul>
+<li>You need a consolidated list of all credit card disputes filed by a specific user.</li>
+<li>You are reviewing the current status or historical progression of a user’s disputes.</li>
+<li>You need transaction-level context for each dispute.</li>
+</ul>
+</section><section id="s3"><h2>Required Input</h2><p><span class="sid">S2073</span></p><ul>
+<li>user_id (required): The user’s canonical internal identifier.</li>
+</ul>
+<p>Tip: Ensure you are using the correct and current user_id before making the call.</p>
+</section><section id="s4"><h2>Procedure</h2><p><span class="sid">S2074</span></p><ol>
+<li>Obtain the user_id for the user whose dispute history you need to review.</li>
+<li>Invoke the tool with the user_id parameter.</li>
+<li>Review the returned list of disputes and associated transaction details.</li>
+</ol>
+<p>Example invocation (pseudocode):</p>
+<pre><code>result = get_user_dispute_history_7291(user_id=&quot;&lt;user_id&gt;&quot;)
+</code></pre>
+</section><section id="s5"><h2>Expected Output</h2><p><span class="sid">S2075</span></p><ul>
+<li>A list of dispute records for the specified user.</li>
+<li>Each record includes:
+<ul>
+<li>Dispute identifiers and metadata:
+<ul>
+<li>dispute_id</li>
+<li>dispute_date</li>
+<li>status (for example: open, under_review, closed)</li>
+<li>last_updated_at</li>
+</ul>
+</li>
+<li>Transaction details related to the dispute:
+<ul>
+<li>transaction_id</li>
+<li>transaction_date</li>
+<li>merchant_name</li>
+<li>amount</li>
+<li>currency</li>
+<li>card_last4</li>
+</ul>
+</li>
+<li>Additional dispute context (if available):
+<ul>
+<li>reason_code</li>
+<li>outcome</li>
+<li>notes or internal comments</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Example response shape (illustrative):</p>
+<pre><code>[
+  {
+    &quot;dispute_id&quot;: &quot;&lt;dispute_id&gt;&quot;,
+    &quot;dispute_date&quot;: &quot;&lt;timestamp&gt;&quot;,
+    &quot;status&quot;: &quot;&lt;status&gt;&quot;,
+    &quot;last_updated_at&quot;: &quot;&lt;timestamp&gt;&quot;,
+    &quot;transaction&quot;: {
+      &quot;transaction_id&quot;: &quot;&lt;transaction_id&gt;&quot;,
+      &quot;transaction_date&quot;: &quot;&lt;timestamp&gt;&quot;,
+      &quot;merchant_name&quot;: &quot;&lt;merchant&gt;&quot;,
+      &quot;amount&quot;: &quot;&lt;amount&gt;&quot;,
+      &quot;currency&quot;: &quot;&lt;currency&gt;&quot;,
+      &quot;card_last4&quot;: &quot;&lt;last4&gt;&quot;
+    },
+    &quot;reason_code&quot;: &quot;&lt;reason&gt;&quot;,
+    &quot;outcome&quot;: &quot;&lt;outcome&gt;&quot;,
+    &quot;notes&quot;: &quot;&lt;internal_notes&gt;&quot;
+  }
+]
+</code></pre>
+</section><section id="s6"><h2>Interpreting Results</h2><p><span class="sid">S2076</span></p><ul>
+<li>Verify the list is complete for the user_id you queried.</li>
+<li>Use dispute_date and last_updated_at to understand timeline and recency.</li>
+<li>Use status to determine whether action is needed.</li>
+<li>Review transaction details to confirm the disputed transaction context.</li>
+</ul>
+</section><section id="s7"><h2>Error Handling and Troubleshooting</h2><p><span class="sid">S2077</span></p><ul>
+<li>Empty result set:
+<ul>
+<li>The user has not filed any credit card disputes, or the user_id is incorrect.</li>
+<li>Confirm you are using the correct user_id and try again.</li>
+</ul>
+</li>
+<li>Permission or access error:
+<ul>
+<li>Ensure you have the necessary internal privileges to view dispute histories.</li>
+</ul>
+</li>
+<li>Invalid or malformed user_id:
+<ul>
+<li>Validate the format of user_id and reissue the request.</li>
+</ul>
+</li>
+<li>Partial or truncated data:
+<ul>
+<li>Retry the call.</li>
+<li>If the issue persists, capture the request context and escalate through internal support channels.</li>
+</ul>
+</li>
+</ul>
+</section><section id="s8"><h2>Operational Notes</h2><p><span class="sid">S2078</span></p><ul>
+<li>This tool returns only credit card disputes associated with the specified user_id.</li>
+<li>Always handle user data in accordance with internal data handling and privacy requirements.</li>
+</ul>
+</section></body></html>

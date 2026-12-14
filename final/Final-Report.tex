@@ -1,0 +1,288 @@
+\documentclass{article}
+\makeatletter
+\def\input@path{{Styles/}}
+\makeatother
+\usepackage[preprint,nonatbib]{neurips_2025}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\DeclareMathSizes{10}{10}{7}{6}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Building a Policy Wiki for Banking Agents},pdfcreator={}}
+\definecolor{cardink}{HTML}{193B43}
+\definecolor{cardwash}{HTML}{EFF5F5}
+\newenvironment{tracecard}[2]{\par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}
+  \setlength{\parindent}{0pt}\small
+  \colorbox{cardwash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\strut\textcolor{cardink}{\bfseries #1}\hfill #2}}\par\smallskip
+}{\end{minipage}\par\addvspace{5pt}}
+\newcommand{\turnline}[2]{\noindent\makebox[.18\linewidth][l]{\textcolor{cardink}{\bfseries #1}}\parbox[t]{.82\linewidth}{#2\strut}\par}
+\newcommand{\good}{\textcolor[HTML]{14634D}{\bfseries Success}}
+\newcommand{\bad}{\textcolor[HTML]{983B27}{\bfseries Failure}}
+\newcommand{\passk}[1]{\ensuremath{\mathrm{pass}^{#1}}}
+\makeatletter
+\renewcommand{\@notice}{}
+\makeatother
+
+\title{Building a Policy Wiki for Banking Agents}
+\author{Yijun Shen\\NYU Shanghai}
+
+\begin{document}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+AI banking assistants must connect customers' everyday language to policies scattered across documents and apply the relevant conditions when acting. I developed a general Wiki generation skill and used it to organize the 698 articles in $\tau$-Banking by product and feature, linking each rule to its source. I compare BM25, Wiki only, BM25 + Wiki, and Gold on 97 tasks with four trials per task and condition. Both Wiki conditions include a tool guide and a clarification instruction. Under the v1.0.1 evaluator, adding this Wiki setup to BM25 raises single-run success from 31.70\% to 34.54\% and the fraction of tasks passed all four times from 10.31\% to 21.65\%.
+\end{abstract}
+
+\section{Introduction}
+AI assistants now support customers in banking, retail, and air travel. Customers can look up transactions with \href{https://promotions.bankofamerica.com/digitalbanking/mobilebanking/erica}{Bank of America's Erica}, compare products with \href{https://www.aboutamazon.com/news/retail/amazon-rufus-ai-assistant-personalized-shopping-features}{Amazon's shopping assistant}, and rebook disrupted flights through \href{https://news.delta.com/more-control-fewer-taps-delta-concierge-expands-all-skymiles-members}{Delta Concierge}. To act on a request, an assistant must infer the customer's goal, find the applicable policy, and combine it with live account information.
+
+Yao et al.'s $\tau$-bench [1] tests whether agents follow policies and use tools while talking to simulated customers. It compares the final database state with a target state and measures reliability over repeated trials. In $\tau^2$-Bench [2], Barres et al. give customers tools that affect the same environment, so agents also have to guide customers through their part of the task. Shi et al.'s $\tau$-Knowledge [3] adds a retrieval problem. The agent must find the applicable policy in a fixed collection of internal documents during the conversation. The authors compare keyword search, access to designated articles, and semantic search with terminal access, among other interfaces.
+
+How the corpus is organized can also change what an agent finds. RAPTOR [4] recursively clusters and summarizes text passages into a tree that supports retrieval at different levels of detail. In banking, customers often describe a need while policies are organized by product. I study how an agent can start from a need to compare products or from a product to check its terms, with both paths leading to the same conditions and source passages.
+
+\paragraph{Research question.}
+With models, tasks, and business tools fixed, how does adding the Wiki and guidance change task success, reliability, and lookup effort? I also examine task coverage and failures when the policy is available.
+\section{Baseline Explanation}
+
+\subsection{Task and interaction loop}
+In $\tau$-Banking (97 tasks, 698 articles) [3], the employee observes the dialogue and tool outputs, then replies, retrieves policy, or performs an operation. The simulated customer has a private scenario, may reveal preferences gradually, and can act through tools. The evaluator checks database state, required actions, and communication as applicable.
+\subsection{BM25 retrieval and Gold}
+
+The original \href{https://github.com/sierra-research/tau2-bench/tree/17e07b1da2bbc0cadfddeea36412686e0604127b}{\texttt{KB\_search}} lowercases and whitespace-tokenizes document bodies and the query. Given query $q$, it ranks a document $d$ by
+\[
+ S(q,d)=\sum_{w\in q} I(w)
+ \frac{f_{w,d}(k_1+1)}
+ {f_{w,d}+k_1(1-b+bL_d/\bar L)},\qquad k_1=1.5,\ b=0.75.
+\]
+Here $f_{w,d}$ is the term count, $L_d$ is the tokenized document length, $\bar L$ is mean corpus length, and $I(w)$ is the Okapi inverse-document-frequency weight. A call returns up to ten full articles. The employee generates the query from the current dialogue and decides whether to search again, answer, or act. No model parameters are fitted. Gold supplies the task’s designated articles at the start and omits the search tool. It measures performance with privileged article selection, while interpretation, dialogue, and execution still depend on the agent.
+
+\subsection{Evaluation metric}
+
+Let $c_i$ be the number of successful trials among the four for task $i$. I use the benchmark estimator
+\[
+ \passk{k}=\frac{1}{97}\sum_{i=1}^{97}\frac{\binom{c_i}{k}}{\binom{4}{k}},
+ \qquad 1\le k\le 4,
+\]
+where the numerator is zero for $c_i<k$. Thus \passk{1} is the mean success rate across trials and \passk{4} is the fraction of tasks that succeed in all four. Finding the right article is an intermediate step. The reported scores come from the task evaluator.
+
+\section{Baseline Reproduction}
+
+\paragraph{Setup.} Shi et al. used GPT-5.2 with low reasoning effort to simulate customers [3]. To keep costs down, I used DeepSeek Flash for both roles in the main experiment. The employee used high reasoning effort and the customer ran with thinking disabled. Each of the four retrieval conditions covered the same 97 tasks with four independent trials per task.
+
+\paragraph{Scoring.} I initially scored the trials under v1.0.0. When I learned of the official \href{https://github.com/sierra-research/tau2-bench/releases/tag/v1.0.1}{v1.0.1 scoring update}, I rescored the same saved conversations using the new evaluator. All results below use v1.0.1.
+
+\section{Proposed Method}
+\subsection{A general Wiki generation skill}
+
+I developed a reusable skill that instructs an agent to extract, connect, and verify rules from a fixed collection of documents. The corpus determines the vocabulary, subjects, and features.
+
+\paragraph{Extract knowledge units.} Each unit answers a question independently. The builder considers a new unit when the subject, trigger, action, or outcome changes. It keeps conditions, exceptions, and step order with the rule and assigns a stable identifier and a source location. Unstated facts remain unknown.
+
+\paragraph{Index each rule in two directions.} The builder checks meaning and scope before merging aliases and keeps rules with distinct conditions separate. It identifies questions shared across subjects, then searches the corpus again for relevant rules expressed in different terms. Subject and feature pages point to the same unit. Procedures that span subjects have a separate index.
+
+\paragraph{Verify and publish.} The builder traces claims back to their sources to check scope, exceptions, and step order. It also checks passages against pages for missing conditions. The build checks links from both directions and freezes a common snapshot for all conversations.
+
+\subsection{Building the Wiki from the bank corpus}
+
+A DeepSeek Flash terminal agent applied the skill to 698 read-only bank articles, a source catalog, and section anchors. It started with an empty Wiki and received no sample pages, evaluation tasks, or task-specific article lists. Here, subject pages describe individual products and feature pages bring comparable terms together across products.
+
+The policy Wiki contains 120 pages, including 57 product pages and 32 feature pages. Its 473 knowledge units cite 448 articles. The source index puts all 698 originals within two links of the home page. All 5,292 checked links resolved. Reachability measures navigation coverage, while citations identify the articles used in extracted rules.
+
+I built a separate 74-page tool guide from 58 articles marked \emph{Internal}. It lists the actor, prerequisites, and arguments for 51 tools. The employee consults the guide and executes operations in the benchmark environment.
+
+\subsection{Use the Wiki during a conversation}
+From the policy Wiki home page, the employee uses \texttt{wiki\_search} to search policy pages, \texttt{wiki\_read} to read them, and \texttt{wiki\_source} to check originals. Policy search excludes the tool guide. The employee must open its index or a named entry with \texttt{tool\_wiki\_read}, then call the relevant banking tool to act.
+
+Baseline employees sometimes overlooked customer preferences. Both Wiki conditions encourage employees to ask a focused question when uncertainty could change the decision and to act on the answer.
+
+Each condition has 388 conversations. BM25 provides keyword search and Gold supplies designated articles. Both Wiki conditions include policy pages, tool guidance, and clarification. They differ only in access to BM25. The combined setup adds all three features to the BM25 baseline.
+\section{Final Experiments}
+
+\subsection{Task success and reliability}
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Performance on 97 tasks with four trials per task, scored under v1.0.1.}
+\label{tab:main}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy access & Trials passed & \passk{1} (\%) & Tasks passed four times & \passk{4} (\%)\\
+\midrule
+BM25 & 123/388 & 31.70 & 10/97 & 10.31\\
+Wiki only & 122/388 & 31.44 & 15/97 & 15.46\\
+BM25 + Wiki & 134/388 & \textbf{34.54} & 21/97 & \textbf{21.65}\\
+Gold & 208/388 & 53.61 & 37/97 & 38.14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How the Wiki affected consistency.} Single-trial success rates were similar for BM25 (31.70\%) and Wiki only (31.44\%). Combining the two raised the rate to 34.54\%, a gain of 2.84 percentage points over BM25.
+
+The difference was larger when a task had to pass all four trials. Of the 97 tasks, BM25 passed 10 every time, Wiki only passed 15, and BM25 + Wiki passed 21. The share of tasks passed consistently rose from 10.31\% with BM25 to 21.65\% with the combined setup, a gain of 11.34 percentage points.
+
+Of the 21 tasks the combined setup passed consistently, BM25 passed six every time and failed one every time. On the remaining 14, BM25 passed between one and three trials. The clearest improvement came on tasks the employee could already solve some of the time but struggled to complete reliably.
+
+\clearpage
+\paragraph{Can combining retrieval methods reveal new solutions?} BM25 failed all four trials on 42 tasks. The combined setup solved seven of those tasks at least once, including five that Wiki only also failed every time. On a few difficult tasks, consulting both the original articles and the organized terms may have helped the employee find a way forward that it missed with either method alone.
+
+These gains were limited. Of the seven tasks, only Task 043 passed all four times. The other six passed just once each. Conversely, BM25 solved 14 tasks at least once that the combined setup never solved. Overall, the number of tasks with at least one success fell from 55 to 48.
+
+\subsection{Lookup effort and evidence organization}
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Lookup calls and median distinct items delivered across 388 conversations per setup. The initial home page counts as a policy page. Item totals are calculated per conversation.}
+\label{tab:exposure}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy access & Calls (mean / median) & Articles & Policy pages & Tool pages & Total items\\
+\midrule
+BM25 & 10.47 / 7 & 42 & 0 & 0 & 42\\
+Wiki only & 12.32 / 12 & 1 & 6 & 5 & 15\\
+BM25 + Wiki & 11.14 / 11 & 11 & 5 & 4 & 25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+BM25 and BM25 + Wiki average 10.47 and 11.14 lookups, with medians of 7 and 11. Each search or read counts once. BM25 returns full articles. A Wiki feature page collects comparable terms, while a product page gathers requirements, exceptions, and source links. The employee opened both in 220/388 combined trials and received fewer distinct items overall (median 25 vs. 42).
+
+\subsection{Employee model comparison}
+
+Table 3 compares the DeepSeek Flash employee with Sierra's GPT-5.2 reference under v1.0.1. GPT-5.2 simulates the customer in the first two rows. The last row is the baseline for the Wiki experiments.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Employee models and retrieval methods (v1.0.1, \%). Sierra reports the first row.}
+\label{tab:roles}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Employee & Simulated customer & Retrieval & \passk{1} & \passk{4}\\
+\midrule
+GPT-5.2 & GPT-5.2 & Semantic search and terminal & 32.22 & 18.56\\
+Deepseek & GPT-5.2 & BM25 & 32.47 & 9.28\\
+Deepseek & Deepseek & BM25 & 31.70 & 10.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With GPT-5.2 as the customer, the Deepseek and GPT-5.2 employees achieved nearly identical single-trial success rates, just 0.25 percentage points apart. The Deepseek setup passed all four trials on a smaller share of tasks, a gap of 9.28 points. The two setups also used different retrieval tools, so the comparison cannot isolate the employee model's contribution to that gap.
+
+\clearpage
+\subsection{Case Studies}
+\subsubsection{Task 003: Comparing cards reveals which question to ask}
+
+A customer wants a credit card for travel. Two cards meet her basic requirements. One pays rewards by spending category and the other pays a flat rate. The choice depends on her share of travel spending.
+
+\begin{tracecard}{BM25}{\bad}
+\turnline{Search}{Seven searches turn up Silver but miss its travel reward terms.}
+\turnline{Decision}{The employee recommends Gold at a flat 2.5\% cash back.}
+\end{tracecard}
+\begin{tracecard}{BM25 + Wiki}{\good}
+\turnline{Search}{The first set of feature pages shows that Silver pays 4\% on eligible travel.}
+\turnline{Decision}{The employee asks about spending, confirms that travel dominates, checks the source, and recommends Silver.}
+\end{tracecard}
+
+\paragraph{Where did the Wiki save work?} Both searches found Silver. The feature page put rates and eligible categories side by side across products. This let the employee compare the two cards and see what information was missing. The employee could then ask about spending instead of piecing together terms one card at a time. BM25 passed one trial in four, Wiki only three, and BM25 + Wiki all four.
+
+\subsubsection{Task 032: Why policy search missed a rule in the tool guide}
+
+A customer with available credit reports repeated purchase declines and asks for a human. In this situation the bank requires a preliminary transfer call on each of the first three requests and a regular transfer on the fourth.
+
+\begin{tracecard}{Wiki only}{\bad}
+\turnline{Search}{The troubleshooting page explains why purchases fail but gives no sign that a special transfer procedure applies.}
+\turnline{Action}{The employee completes a regular transfer, skipping the preliminary calls.}
+\end{tracecard}
+\begin{tracecard}{BM25 + Wiki}{\good}
+\turnline{Search}{Keyword search returns the original article specifying the special procedure.}
+\turnline{Action}{The employee checks the tool guide and follows the full transfer sequence.}
+\end{tracecard}
+
+\paragraph{Where the employee looked mattered.} The policy Wiki omitted the exception in article D477. The separate tool guide preserved it in full. Searching for a transfer in the policy Wiki could never return the guide entry. Two Wiki-only trials included such a search, and none of the four opened the guide. The employee could call the regular transfer tool but lacked a cue that this situation required a different procedure.
+
+\paragraph{Why retain article search?} Even when every link works, a customer’s description of a problem may lead to a page that omits the relevant exception. BM25 recovered the original article in all four combined trials. A useful check during Wiki construction would start with a customer's request and test whether the policy page leads to the right tool instructions, especially when the request changes mid-conversation.
+
+\clearpage
+\subsubsection{Task 043: Turning policy conditions into checks can reduce omissions}
+
+A customer wants to close a card over its annual fee. The bank allows a retention offer once the employee establishes eligibility for closure. Both BM25 and the combined setup waived the fee. The difference was whether the employee verified two prerequisites.
+
+\begin{tracecard}{BM25}{\bad}
+\turnline{Policy}{The article requires checking for unresolved disputes and pending replacement orders.}
+\turnline{Action}{The employee declares the review complete and offers a waiver without querying either record.}
+\end{tracecard}
+\begin{tracecard}{BM25 + Wiki}{\good}
+\turnline{Policy}{The guide puts eligibility before the waiver and pairs each condition with a tool that can check it.}
+\turnline{Action}{The employee queries both records and confirms eligibility before offering a waiver.}
+\end{tracecard}
+
+\paragraph{Why did the same rule lead to different actions?} The task requires verification of both prerequisites. Both groups waived the fee, but only account records could establish this customer's eligibility. In every BM25 trial the first search returned both requirements and the employee skipped both checks. In three combined trials the employee read the closure procedure. In the fourth it consulted both tool entries. All four included both checks. Pairing each policy condition with a specific query may help the employee distinguish a known rule from a fact it still needs to verify.
+
+\subsubsection{Task 101: Customers omit preferences and employees lose track of the goal}
+
+The customer wants to refer two people and two businesses and maximize the total bonus paid to both sides. After the employee explains that personal and business referrals share a limit of two payouts in any rolling nine days, the script directs the customer to request one person and one business in the first batch.
+
+\paragraph{The simulator expressed the preference inconsistently.} With Deepseek as the customer, the employee explained the cap in all eight BM25 and combined trials. The customer requested the split in only three. In three others the customer submitted all four referrals at once. In the remaining two the customer accepted a plan to start with two people or two businesses. Employees often asked about candidates while explaining the cap. The customer could answer that question and still leave the scripted preference unstated.
+
+\paragraph{Reasoning errors in long contexts.} In all three trials with an explicit request, the employee chose the wrong pair. At that point the input to each response contained roughly 40,000 to 65,000 tokens. The employee remembered the split but twice ranked businesses by the referrer's share alone. In the third trial it summed both shares correctly but overlooked a better option it had retrieved. The employee retained one constraint while failing to compare all feasible pairs by the stated objective. The experiment did not vary context length independently, so whether shorter inputs would prevent these errors remains open.
+
+These two trials used BM25 + Wiki, the same seed, and a Deepseek employee.
+
+\begin{tracecard}{Deepseek customer}{\bad}
+\turnline{Customer}{The customer accepts a plan to refer two businesses first.}
+\turnline{Employee}{The employee proceeds without asking how to allocate the two slots.}
+\end{tracecard}
+\begin{tracecard}{GPT-5.2 customer}{\bad}
+\turnline{Customer}{The customer asks for one of each and suggests a pair from the shortlist.}
+\turnline{Employee}{The employee agrees without checking which pair pays the most in total.}
+\end{tracecard}
+
+\clearpage
+\paragraph{Separating the two roles.} Table 4 covers 24 conversations with a Deepseek employee. The four additional BM25 + Wiki trials with a GPT-5.2 customer used the same tools, instructions, and seeds. They contribute only to this case study.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Task 101. An explicit request specifies one person and one business in the first batch.}
+\label{tab:customer}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{GPT-5.2 as customer} & \multicolumn{2}{c}{Deepseek as customer}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Retrieval & Explicit request & Task passed & Explicit request & Task passed\\
+\midrule
+BM25 & 4/4 & 0/4 & 1/4 & 0/4\\
+Gold & 3/4 & 1/4 & 2/4 & 0/4\\
+BM25 + Wiki & 3/4 & 0/4 & 2/4 & 0/4\\
+\midrule
+Total & 10/12 & 1/12 & 5/12 & 0/12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On a task involving several candidates, eligibility rules, and preferences, both simulators sometimes omitted the request. GPT-5.2 stated it in 10 of 12 trials and Deepseek in 5 of 12. Inconsistent adherence to the script changes the requirements the employee actually hears.
+
+Only one of the 15 trials with an explicit request passed. Even after the customer stated a preference, the employee sometimes endorsed a weaker pair suggested by the customer or checked business deposit capacity while overlooking personal deposit thresholds. Before submission, the employee needs to verify eligibility, list the feasible pairs, and compare each pair by the total reward the customer asked for.
+
+\section{Future Plan}
+\paragraph{Test the Wiki on other fixed-corpus benchmarks.} I plan to generate a Wiki from each domain's documents and compare it with the native retrieval baseline. Holding the models and business tools fixed within each benchmark will help test whether the two indexes transfer across document structures and tasks.
+
+\paragraph{Improve reasoning once evidence is available.} With policy passages and dialogue history fixed, I will test whether recording the customer's objective, listing eligible options, and ranking them by the stated criterion reduces omissions and misinterpretations of customer preferences.
+
+\section{Conclusion}
+Across 97 $\tau$-Banking tasks, combining BM25 with the Wiki, tool guide, and clarification instruction raised the number of tasks passed four times from 10 to 21. The number passed at least once fell from 55 to 48. The clearest gain was more consistent performance on a subset of tasks. Organizing scattered terms for comparison and verification can support that consistency. Complex decisions still require the employee to clarify the customer's goal and check the final choice against it.
+
+\section*{References}
+\small\raggedright
+[1] S. Yao, N. Shinn, P. Razavi, and K. Narasimhan. \href{https://arxiv.org/abs/2406.12045}{$\tau$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains}. 2024.\par
+[2] V. Barres, H. Dong, S. Ray, X. Si, and K. Narasimhan. \href{https://arxiv.org/abs/2506.07982}{$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment}. 2025.\par
+[3] Q. Shi, A. Zytek, P. Razavi, K. Narasimhan, and V. Barres. \href{https://proceedings.mlr.press/v306/shi26ah.html}{$\tau$-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge}. ICML, 2026.\par
+[4] P. Sarthi, S. Abdullah, A. Tuli, S. Khanna, A. Goldie, and C. D. Manning. \href{https://arxiv.org/abs/2401.18059}{RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval}. 2024.\par
+\end{document}

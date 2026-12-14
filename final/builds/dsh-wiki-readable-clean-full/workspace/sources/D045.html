@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linked Checking Account APY Boost: Selection Policy — doc_bank_accounts_bank_accounts_(general)_046</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Linked Checking Account APY Boost: Selection Policy</h1><p>doc_bank_accounts_bank_accounts_(general)_046</p><section id="s1"><h2>Multiple Checking Account APY Boost Selection Policy</h2><p><span class="sid">S0177</span></p><p>When a customer holds multiple Rho-Bank checking accounts that each provide an APY boost on their savings account, the boosts do NOT stack. Only the highest applicable checking account APY boost is applied to the customer's savings account.</p>
+</section><section id="s2"><h2>How it works</h2><p><span class="sid">S0178</span></p><ol>
+<li>The system identifies all active Rho-Bank checking accounts linked to the customer's profile.</li>
+<li>For each checking account, the corresponding APY boost for the savings account type is determined.</li>
+<li>Only the HIGHEST checking account APY boost is applied to the savings account.</li>
+<li>Other checking account boosts are not added on top.</li>
+</ol>
+</section><section id="s3"><h2>Example</h2><p><span class="sid">S0179</span></p><p>If a customer with a Gold Savings Account holds:</p>
+<ul>
+<li>Green Account (checking): +0.75% APY boost</li>
+<li>Purple Account (checking): +0.1% APY boost</li>
+</ul>
+<p>The customer receives only the Green Account boost of +0.75% (the highest), not the sum of both.</p>
+</section><section id="s4"><h2>Important distinctions</h2><p><span class="sid">S0180</span></p><ul>
+<li>Checking account APY boosts do NOT stack with each other.</li>
+<li>However, checking account APY boosts DO stack with other types of bonuses, such as:
+<ul>
+<li>Credit card APY bonuses (only highest credit card bonus applies)</li>
+<li>Relationship bonuses for holding multiple Rho-Bank products</li>
+<li>Account tier bonuses</li>
+</ul>
+</li>
+</ul>
+</section><section id="s5"><h2>Why this policy exists</h2><p><span class="sid">S0181</span></p><p>This policy ensures that customers receive a meaningful benefit for holding premium checking accounts while maintaining sustainable interest rates across the product portfolio.</p>
+</section><section id="s6"><h2>Agent Responsibility</h2><p><span class="sid">S0182</span></p><p>When investigating interest discrepancies for customers with multiple checking accounts, agents must:</p>
+<ol>
+<li>Identify all checking accounts the customer holds</li>
+<li>Determine which checking account provides the highest APY boost for the savings account type</li>
+<li>Verify that the system is applying the highest boost, not a lower one</li>
+<li>If the system selected the wrong checking account, calculate the correct APY and apply an interest correction</li>
+</ol>
+</section></body></html>

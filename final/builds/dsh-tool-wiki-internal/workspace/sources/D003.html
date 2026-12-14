@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Opening Business Checking Accounts — doc_bank_accounts_bank_accounts_(general)_003</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Opening Business Checking Accounts</h1><p>doc_bank_accounts_bank_accounts_(general)_003</p><section id="s1"><h2>Eligibility Requirements</h2><p><span class="sid">S0008</span></p><p>To open a business checking account, ensure all of the following are true:</p>
+<ol>
+<li>The customer is verified.</li>
+<li>The customer has at least one existing personal checking account with status OPEN.</li>
+<li>The customer does not exceed 6 business checking accounts.</li>
+<li>The customer has no accounts with status CLOSED.</li>
+<li>The customer's existing checking account has a balance of at least $500.</li>
+</ol>
+</section><section id="s2"><h2>Opening Procedure</h2><p><span class="sid">S0009</span></p><ol>
+<li>Verify customer identity.</li>
+<li>Check eligibility requirements listed above.</li>
+<li>Confirm the customer's desired account_class selection.
+<ul>
+<li>Business checking account_class options include Navy Blue, Cobalt Blue, True Blue, etc.</li>
+</ul>
+</li>
+<li>Use open_bank_account_4821 to open the account.</li>
+</ol>
+</section></body></html>

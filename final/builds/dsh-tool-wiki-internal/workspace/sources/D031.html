@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Filing a Debit Card Transaction Dispute — doc_bank_accounts_bank_accounts_(general)_031</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Filing a Debit Card Transaction Dispute</h1><p>doc_bank_accounts_bank_accounts_(general)_031</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0119</span></p><p>When a customer needs to file a dispute for a debit card transaction (unauthorized charges, ATM errors, merchant issues, or incorrect amounts), the agent must gather comprehensive information and follow Regulation E requirements. Before proceeding, inform the customer of their liability exposure based on when they noticed the unauthorized activity:</p>
+<ul>
+<li>Reported within 2 business days of statement: Maximum liability $50</li>
+<li>Reported within 60 days of statement: Maximum liability $500</li>
+<li>Reported after 60 days: Unlimited liability - customer may not recover funds</li>
+</ul>
+<p>Dispute the earliest (first) transaction when multiple duplicates exist.</p>
+<p><strong>Pre-Filing Requirements:</strong></p>
+<ol>
+<li>Customer must be verified</li>
+<li>Transaction must be at least $1.00</li>
+<li>Transaction must be within 60 days old</li>
+<li>Customer cannot exceed the maximum open disputes for their checking account tier: Entry Tier max 2, Mid Tier max 3, Premium Tier max 4, Elite Tier max 5. Dispute limits are per account, not per customer.</li>
+<li>The debit card must be linked to an OPEN checking account</li>
+<li>For ATM disputes, determine if it was a Rho-Bank ATM or third-party ATM (different processes apply)</li>
+</ol>
+<p><strong>Tool: file_debit_card_transaction_dispute_6281</strong></p>
+<p><strong>Tool Arguments:</strong></p>
+<ol>
+<li>
+<p><strong>transaction_id</strong> (string) - ID of the transaction being disputed. Use get_bank_account_transactions_9173 to find it.</p>
+</li>
+<li>
+<p><strong>account_id</strong> (string) - The checking account ID linked to the debit card.</p>
+</li>
+<li>
+<p><strong>card_id</strong> (string) - The debit card ID.</p>
+</li>
+<li>
+<p><strong>user_id</strong> (string) - The customer's Rho-Bank user ID.</p>
+</li>
+<li>
+<p><strong>dispute_category</strong> (string) - Must be exactly one of:</p>
+<ul>
+<li>'unauthorized_transaction': Transaction customer did not make or authorize (use only when fraud is NOT suspected)</li>
+<li>'atm_cash_discrepancy': ATM dispensed wrong amount or no cash</li>
+<li>'atm_deposit_not_credited': ATM deposit not reflected in account</li>
+<li>'duplicate_charge': Same transaction charged multiple times</li>
+<li>'incorrect_amount': Charged different amount than expected</li>
+<li>'goods_services_not_received': Paid but never received item/service</li>
+<li>'recurring_charge_after_cancellation': Subscription cancelled but still charging</li>
+<li>'card_present_fraud': Physical card used fraudulently (not by customer) - USE THIS when fraud suspected and card was physically present</li>
+<li>'card_not_present_fraud': Online/phone transaction customer didn't make - USE THIS when fraud suspected for online/phone transactions</li>
+</ul>
+</li>
+</ol>
+<p>When a transaction is unauthorized, determine if fraud is suspected. If YES, use 'card_present_fraud' (for in-store/physical transactions) or 'card_not_present_fraud' (for online/phone transactions). Only use 'unauthorized_transaction' when fraud is NOT suspected (e.g., family member used card without permission, customer forgot about a transaction, etc.).</p>
+<ol start="6">
+<li>
+<p><strong>transaction_date</strong> (string, MM/DD/YYYY) - Date the disputed transaction occurred.</p>
+</li>
+<li>
+<p><strong>discovery_date</strong> (string, MM/DD/YYYY) - Date customer first noticed the issue.</p>
+</li>
+<li>
+<p><strong>disputed_amount</strong> (float) - The dollar amount being disputed.</p>
+</li>
+<li>
+<p><strong>transaction_type</strong> (string) - Determine from user circumstances. Must be exactly one of:</p>
+<ul>
+<li>'pin_purchase': In-store purchase with PIN</li>
+<li>'signature_purchase': In-store purchase with signature</li>
+<li>'online_purchase': Online or card-not-present transaction</li>
+<li>'atm_withdrawal': ATM cash withdrawal</li>
+<li>'atm_deposit': ATM deposit</li>
+<li>'recurring_payment': Subscription or automatic payment</li>
+<li>'person_to_person': P2P transfer (EveryonePay, etc.)</li>
+</ul>
+</li>
+<li>
+<p><strong>card_in_possession</strong> (boolean) - Ask: &quot;Do you still have your physical debit card in your possession?&quot; This affects fraud classification.</p>
+</li>
+<li>
+<p><strong>pin_compromised</strong> (string) - Ask: &quot;Do you believe your PIN may have been compromised?&quot; Must be exactly one of:</p>
+<ul>
+<li>'yes_shared': Customer shared PIN with someone</li>
+<li>'yes_observed': Customer believes PIN was observed/skimmed</li>
+<li>'no': PIN not compromised</li>
+<li>'unknown': Customer unsure</li>
+</ul>
+</li>
+<li>
+<p><strong>contacted_merchant</strong> (boolean) - Ask: &quot;Have you attempted to resolve this directly with the merchant?&quot; Required for non-fraud disputes.</p>
+</li>
+<li>
+<p><strong>police_report_filed</strong> (boolean) - For fraud disputes over $500, ask if customer has filed a police report. If not, recommend they do so.</p>
+</li>
+<li>
+<p><strong>written_statement_provided</strong> (boolean) - Whether the customer has provided a written statement describing what happened. Required for Reg E provisional credit eligibility. Ask the customer: &quot;Are you willing to provide a written statement describing what happened? We can use this conversation as your written statement if you agree.&quot; Set to true if the customer agrees.</p>
+</li>
+<li>
+<p><strong>provisional_credit_eligible</strong> (boolean) - Agent must determine based on Debit Card Provisional Credit Guidelines.</p>
+</li>
+<li>
+<p><strong>card_action</strong> (string) - Determine based on dispute category using the mapping below. Must be exactly one of:</p>
+<ul>
+<li>'keep_active': Keep card active</li>
+<li>'freeze_pending_investigation': Temporarily freeze card during investigation</li>
+<li>'close_and_reissue': Close card and issue replacement</li>
+</ul>
+</li>
+</ol>
+<p><strong>Note:</strong> This parameter records metadata only; the agent must separately perform the indicated card action after filing the dispute.</p>
+<p><strong>Card Action Mapping by Dispute Category:</strong></p>
+<ul>
+<li>'card_present_fraud' → 'close_and_reissue'</li>
+<li>'card_not_present_fraud' → 'close_and_reissue'</li>
+<li>'unauthorized_transaction' → 'freeze_pending_investigation'</li>
+<li>'atm_cash_discrepancy' → 'keep_active'</li>
+<li>'atm_deposit_not_credited' → 'keep_active'</li>
+<li>'duplicate_charge' → 'keep_active'</li>
+<li>'incorrect_amount' → 'keep_active'</li>
+<li>'goods_services_not_received' → 'keep_active'</li>
+<li>'recurring_charge_after_cancellation' → 'keep_active'</li>
+</ul>
+<p><strong>Multiple Disputes on Same Card:</strong> When filing multiple disputes for the same card, record each dispute's card_action based on its own category mapping (do NOT change individual dispute parameters). However, when performing the actual card action after filing all disputes, use the MOST SEVERE action across all disputes. Severity order (highest to lowest): 'close_and_reissue' &gt; 'freeze_pending_investigation' &gt; 'keep_active'. For example, if Dispute A maps to 'keep_active' and Dispute B maps to 'freeze_pending_investigation', record 'keep_active' for Dispute A and 'freeze_pending_investigation' for Dispute B, but then call freeze_debit_card_3892 (the most severe action) once for the card.</p>
+</section></body></html>

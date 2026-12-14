@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Managing Debit Card Security Alerts and Blocks — doc_bank_accounts_bank_accounts_(general)_039</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Managing Debit Card Security Alerts and Blocks</h1><p>doc_bank_accounts_bank_accounts_(general)_039</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0144</span></p><p>This document covers the procedures for managing security alerts and temporary blocks on debit cards. These protections are designed to prevent fraudulent transactions but may occasionally affect legitimate customers.</p>
+</section><section id="s2"><h2>Types of Security Protections</h2><p><span class="sid">S0145</span></p></section><section id="s3"><h2>Fraud Alerts</h2><p><span class="sid">S0146</span></p><p>Fraud alerts are flags placed on debit cards when suspicious activity is detected or reported. There are two types:</p>
+<ol>
+<li>
+<p><strong>Customer-Initiated Alerts</strong>: Placed when a customer reports suspicious activity or requests additional security. These can be cleared by customer service agents after verifying the customer's identity.</p>
+</li>
+<li>
+<p><strong>Bank-Initiated Alerts</strong>: Placed by Rho-Bank's fraud detection systems when high-risk patterns are identified. These CANNOT be cleared by customer service agents and require review by the security team.</p>
+</li>
+</ol>
+</section><section id="s4"><h2>Velocity Blocks</h2><p><span class="sid">S0147</span></p><p>Velocity blocks are automatic, temporary holds placed on cards when unusual transaction patterns are detected. Common triggers include:</p>
+<ul>
+<li>Multiple transactions in rapid succession</li>
+<li>Transactions in geographically distant locations within a short time</li>
+<li>Sudden changes in spending patterns</li>
+<li>Multiple declined transactions followed by successful ones</li>
+</ul>
+<p>Velocity blocks automatically expire after 30 minutes, but can be cleared earlier by a customer service agent after identity verification.</p>
+</section><section id="s5"><h2>Clearing Security Protections</h2><p><span class="sid">S0148</span></p></section><section id="s6"><h2>Tool: clear_debit_card_fraud_alert_4892</h2><p><span class="sid">S0149</span></p><p>Use this tool to clear fraud alerts or velocity blocks on a customer's debit card.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>card_id</code> (required): The debit card ID to clear the alert/block for</li>
+<li><code>reason</code> (required): The reason for clearing. Must be one of:
+<ul>
+<li><code>'customer_verified'</code>: Use when clearing a customer-initiated fraud alert after the customer has verified their identity and confirmed their transactions are legitimate</li>
+<li><code>'velocity_clear'</code>: Use when clearing a velocity block after verifying the customer's identity</li>
+</ul>
+</li>
+</ul>
+<p><strong>Important Restrictions:</strong></p>
+<ul>
+<li>This tool CANNOT clear bank-initiated fraud alerts. If you attempt to clear a bank-initiated alert, you will receive an error. In this case, you must transfer the customer to the security team.</li>
+<li>Always verify the customer's identity before using this tool.</li>
+<li>Document why the alert/block was cleared in the interaction notes.</li>
+</ul>
+<p><strong>Example Usage:</strong></p>
+<p>To clear a velocity block:</p>
+<pre><code>clear_debit_card_fraud_alert_4892(card_id=&quot;dbc_12345&quot;, reason=&quot;velocity_clear&quot;)
+</code></pre>
+<p>To clear a customer-initiated fraud alert:</p>
+<pre><code>clear_debit_card_fraud_alert_4892(card_id=&quot;dbc_12345&quot;, reason=&quot;customer_verified&quot;)
+</code></pre>
+</section><section id="s7"><h2>When to Clear vs. When to Escalate</h2><p><span class="sid">S0150</span></p><p><strong>Clear the alert/block when:</strong></p>
+<ul>
+<li>Customer's identity is verified</li>
+<li>For fraud alerts: The alert was customer-initiated AND customer confirms their recent transactions are legitimate</li>
+<li>For velocity blocks: Customer provides a reasonable explanation for the unusual activity (e.g., shopping spree, travel)</li>
+</ul>
+<p><strong>Escalate to security team when:</strong></p>
+<ul>
+<li>The fraud alert is bank-initiated (you'll receive an error if you try to clear it)</li>
+<li>Customer cannot verify their identity</li>
+<li>Customer reports transactions they did not make</li>
+<li>You suspect the person calling may not be the actual account holder</li>
+<li>The customer's explanation for unusual activity is suspicious or inconsistent</li>
+</ul>
+</section></body></html>

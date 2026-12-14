@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Depositing a Check Into Your Account — doc_bank_accounts_bank_accounts_(general)_011</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Depositing a Check Into Your Account</h1><p>doc_bank_accounts_bank_accounts_(general)_011</p><section id="s1"><h2>Summary</h2><p><span class="sid">S0040</span></p><p>Customers can deposit checks into their checking or savings accounts using mobile check deposit. To help a customer deposit a check, give them the deposit_check_3847 tool. Have the user call deposit_check_3847(account_id, check_amount) where account_id is the ID of the account they want to deposit into and check_amount is the amount of the check in USD. The customer will take a photo of the front and back of the check through their mobile banking app. Funds availability depends on the account type and deposit amount. Standard deposits are typically available within 1-2 business days. Note: The agent cannot deposit checks on behalf of the customer - this action must be performed by the customer themselves through the mobile app.</p>
+</section><section id="s2"><h2>Before you start</h2><p><span class="sid">S0041</span></p><ul>
+<li>Confirm the check is payable to the account owner(s) and is not altered or damaged.</li>
+<li>Endorse the back of the check. Include any required restrictive endorsement (for example, “For mobile deposit only”).</li>
+<li>Ensure the check date and numeric/written amounts match.</li>
+</ul>
+</section><section id="s3"><h2>Step-by-step: Mobile check deposit</h2><p><span class="sid">S0042</span></p><ol>
+<li>Open the Rho-Bank mobile app and sign in.</li>
+<li>Select the checking or savings account you want to deposit into.</li>
+<li>Choose Mobile Check Deposit.</li>
+<li>Enter the check amount exactly as printed.</li>
+<li>Capture photos:
+<ul>
+<li>Front: all four corners visible, no shadows or glare.</li>
+<li>Back: clear endorsement and all corners visible.</li>
+</ul>
+</li>
+<li>Review deposit details, confirm the destination account, and submit.</li>
+<li>Keep the paper check in a secure place until the deposit is posted, then destroy it.</li>
+</ol>
+</section><section id="s4"><h2>If you are working with an agent</h2><p><span class="sid">S0043</span></p><ul>
+<li>To help you initiate the process, the agent will provide access to the deposit_check_3847 tool.</li>
+<li>You will be prompted to call deposit_check_3847(account_id, check_amount) from within the app’s flow to specify the destination account and the amount.</li>
+<li>The agent cannot deposit checks on your behalf. You must complete the deposit yourself in the mobile app.</li>
+</ul>
+</section><section id="s5"><h2>Photo and submission tips</h2><p><span class="sid">S0044</span></p><ul>
+<li>Place the check on a dark, flat background with good, even lighting.</li>
+<li>Turn off flash if it causes glare; avoid shadows and folded edges.</li>
+<li>Align the check within the on-screen guidelines; refocus by tapping the screen if needed.</li>
+<li>Confirm the amount you entered matches the printed amount before submitting.</li>
+</ul>
+</section><section id="s6"><h2>Funds availability</h2><p><span class="sid">S0045</span></p><ul>
+<li>Availability depends on your account type and the deposit amount.</li>
+<li>Standard deposits are typically available within 1-2 business days.</li>
+<li>Certain deposits may be subject to extended review. You will see the expected availability date in the app after submission.</li>
+</ul>
+</section><section id="s7"><h2>Common issues and how to resolve them</h2><p><span class="sid">S0046</span></p><ul>
+<li>Image quality error: Retake photos with better lighting and ensure all corners are visible.</li>
+<li>Endorsement missing: Sign the back and include the required restrictive wording, then resubmit.</li>
+<li>Amount mismatch: Edit the entered amount to exactly match the check and resubmit.</li>
+<li>Duplicate deposit detected: Do not attempt to redeposit. If you believe this is an error, contact support through the app.</li>
+<li>Unsupported or ineligible items: Some checks are not eligible for mobile deposit (for example, altered or incomplete checks). Deposit a different check that meets eligibility requirements.</li>
+</ul>
+</section><section id="s8"><h2>After you submit</h2><p><span class="sid">S0047</span></p><ul>
+<li>Monitor deposit status in the app’s transaction history for updates and availability.</li>
+<li>Retain the paper check until the deposit shows as posted and available, then securely destroy it.</li>
+</ul>
+</section></body></html>

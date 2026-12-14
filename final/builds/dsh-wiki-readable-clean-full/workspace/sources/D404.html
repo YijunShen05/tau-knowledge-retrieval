@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FAQ: Green Account (checking) — doc_checking_accounts_green_account_(checking)_010</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>FAQ: Green Account (checking)</h1><p>doc_checking_accounts_green_account_(checking)_010</p><section id="s1"><h2>Frequently asked questions</h2><p><span class="sid">S1733</span></p></section><section id="s2"><h2>Do I pay for paper statements?</h2><p><span class="sid">S1734</span></p><ul>
+<li>Yes, paper statements delivered by mail cost $2.50 per month.</li>
+</ul>
+</section><section id="s3"><h2>Does this account earn interest?</h2><p><span class="sid">S1735</span></p><ul>
+<li>Yes. Your balance earns 0.11% APY.</li>
+</ul>
+</section><section id="s4"><h2>What is the fee for using a non-network ATM?</h2><p><span class="sid">S1736</span></p><ul>
+<li>The fee for out-of-network withdrawals is $3.00 per withdrawal.</li>
+</ul>
+</section><section id="s5"><h2>How long do transfers to another bank take?</h2><p><span class="sid">S1737</span></p><ul>
+<li>Transfers to external banks generally complete in 3 business days.</li>
+</ul>
+</section><section id="s6"><h2>What happens if a check I deposit is returned unpaid?</h2><p><span class="sid">S1738</span></p><ul>
+<li>A returned deposit incurs a fee of $17.50.</li>
+</ul>
+</section><section id="s7"><h2>Is there a fee to receive a domestic wire?</h2><p><span class="sid">S1739</span></p><ul>
+<li>Yes. Incoming domestic wires cost $15.00.</li>
+</ul>
+</section><section id="s8"><h2>Debit Card Decline Codes - PIN-Related Issues</h2><p><span class="sid">S1740</span></p><p>If your debit card is declined due to PIN problems, you may see one of the following codes:</p>
+</section><section id="s9"><h2>CODE 55 - Incorrect PIN</h2><p><span class="sid">S1741</span></p><p>Wrong PIN was entered. The card's pin_locked and pin_attempts_remaining fields from the debit card lookup show the status.</p>
+<ol>
+<li>
+<p>If pin_locked is FALSE but pin_attempts_remaining is low:</p>
+<ul>
+<li>Warn customer: 'You have [X] PIN attempts remaining before your card is temporarily locked.'</li>
+<li>If they've forgotten: Offer/help them PIN reset.</li>
+</ul>
+</li>
+<li>
+<p>If pin_locked is TRUE:</p>
+<ul>
+<li><strong>IMPORTANT</strong>: Before unlocking, you MUST follow the 'Internal: PIN Lock Investigation Protocol - Fraud Risk Scoring' document.</li>
+<li>This protocol requires calculating a fraud risk score based on location, time, amount patterns, and other factors.</li>
+<li>Do NOT simply unlock the card without completing the fraud risk assessment.</li>
+<li>The protocol will guide you on whether to unlock, require enhanced verification, or recommend card closure.</li>
+</ul>
+</li>
+</ol>
+</section><section id="s10"><h2>CODE 75 - PIN Tries Exceeded</h2><p><span class="sid">S1742</span></p><p>Same as Code 55 when pin_locked is TRUE. Follow the PIN Lock Investigation Protocol before taking any action.</p>
+</section><section id="s11"><h2>CODE 83 - Unable to Verify PIN</h2><p><span class="sid">S1743</span></p><p>The network couldn't verify the PIN due to a technical issue - this does NOT mean the PIN was wrong.</p>
+<ol>
+<li>
+<p>Explain: 'There was a temporary issue verifying your PIN. This wasn't because your PIN was incorrect - it was a network communication problem.'</p>
+</li>
+<li>
+<p>Advise customer to try the transaction again. This usually resolves on retry.</p>
+</li>
+<li>
+<p>If it keeps happening:</p>
+<ul>
+<li>Try a signature-based transaction instead of PIN if the merchant allows.</li>
+<li>Try a different terminal or merchant.</li>
+<li>If persistent, wait 10-15 minutes and retry.</li>
+</ul>
+</li>
+</ol>
+</section></body></html>

@@ -1,0 +1,300 @@
+\documentclass{article}
+\makeatletter
+\def\input@path{{Styles/}}
+\makeatother
+\usepackage[preprint,nonatbib]{neurips_2025}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\setCJKsansfont{Heiti SC}
+\usepackage{etoolbox}
+\patchcmd{\abstract}{Abstract}{摘要}{}{}
+\renewcommand{\tablename}{表}
+\setmainfont{Times New Roman}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\DeclareMathSizes{10}{10}{7}{6}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={为银行客服智能体构建政策 Wiki},pdfcreator={}}
+\definecolor{cardink}{HTML}{193B43}
+\definecolor{cardwash}{HTML}{EFF5F5}
+\newenvironment{tracecard}[2]{\par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}
+  \setlength{\parindent}{0pt}\small
+  \colorbox{cardwash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\strut\textcolor{cardink}{\bfseries #1}\hfill #2}}\par\smallskip
+}{\end{minipage}\par\addvspace{5pt}}
+\newcommand{\turnline}[2]{\noindent\makebox[.18\linewidth][l]{\textcolor{cardink}{\bfseries #1}}\parbox[t]{.82\linewidth}{#2\strut}\par}
+\newcommand{\good}{\textcolor[HTML]{14634D}{\bfseries 成功}}
+\newcommand{\bad}{\textcolor[HTML]{983B27}{\bfseries 失败}}
+\newcommand{\passk}[1]{\ensuremath{\mathrm{pass}^{#1}}}
+\makeatletter
+\renewcommand{\@notice}{}
+\makeatother
+
+\title{为银行客服智能体构建政策 Wiki}
+\author{Yijun Shen\\上海纽约大学}
+
+\begin{document}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+AI 银行助手需要把客户的日常表达对应到分散在多篇文档中的政策，并在办理业务时逐项落实适用条件。我开发了一套通用的 Wiki 生成技能，用它将 $\tau$-Banking 的 698 篇文档整理成按产品和特征交叉索引、可回查原文的政策 Wiki。我在 97 道任务上比较 BM25、仅 Wiki、BM25 + Wiki 和 Gold，每种设置下每题运行四次。两种 Wiki 设置均包含工具指南和澄清指令。按 v1.0.1 评估器评分，在 BM25 上加入这套 Wiki 后，单轮成功率从 31.70\% 升至 34.54\%，四轮均通过的任务比例从 10.31\% 升至 21.65\%。
+\end{abstract}
+
+\section{引言}
+银行、零售和航空业已将 AI 助手用于客户服务。客户可以通过\href{https://promotions.bankofamerica.com/digitalbanking/mobilebanking/erica}{美国银行的 Erica} 查询交易，通过\href{https://www.aboutamazon.com/news/retail/amazon-rufus-ai-assistant-personalized-shopping-features}{亚马逊的购物助手} 比较商品，也可以通过\href{https://news.delta.com/more-control-fewer-taps-delta-concierge-expands-all-skymiles-members}{达美航空的 Delta Concierge} 在航班中断时改签。要完成这些请求，助手需要从对话中理解客户的目标，查明适用政策，再结合实时账户信息决定下一步操作。
+
+Yao 等人提出的 $\tau$-bench [1] 让智能体在与模拟客户对话时遵循业务规则并调用工具。它通过比较最终数据库状态与目标状态来评价任务完成情况，并用多次试验衡量可靠性。Barres 等人的 $\tau^2$-Bench [2] 进一步让客户也能操作同一环境，客服还需引导客户完成自己负责的步骤。Shi 等人的 $\tau$-Knowledge [3] 又引入了知识检索问题。客服要在对话中自行从固定的内部文档库查找政策。作者比较了关键词检索、预先提供指定文档和结合终端访问的语义搜索等方式。
+
+文档的组织方式也会影响检索。Sarthi 等人的 RAPTOR [4] 递归聚类并概括文本片段，构建一棵可按不同粒度检索的摘要树。银行业务中，客户常用需求描述问题，而政策通常按产品编写。我研究如何让客服既能从一项需求出发比较多个产品，也能从某个产品出发核对完整条款，并在两条路径上查到同一条规则的适用条件和原文。
+
+\paragraph{研究问题。} 在保持客户模型、客服模型、任务和业务工具一致的情况下，加入政策 Wiki 和配套指引，会如何影响任务成功率、多轮重复实验的可靠性，以及客服查阅的材料量？我还考察这一设置是否能覆盖更多任务，以及在相关政策已经可用时，系统还会在哪些地方出错。
+
+\section{基线说明}
+
+\subsection{任务与交互流程}
+
+$\tau$-Banking 包含 97 道题和 698 篇文档 [3]。每一步中，客服都能看到对话以及对其可见的工具返回结果，并可选择回复客户、查询政策或调用银行业务工具。客户模拟器有自己的私有场景，可能逐步透露偏好，也能自行调用部分工具。评估器按各题的要求检查结果，包括数据库状态、必需操作，以及适用时的沟通要求。
+
+\subsection{BM25 检索与 Gold 设置}
+
+原版 \href{https://github.com/sierra-research/tau2-bench/tree/17e07b1da2bbc0cadfddeea36412686e0604127b}{\texttt{KB\_search}} 将文档正文和查询转为小写，再按空白字符分词。给定查询 $q$，它用下式为文档 $d$ 排序：
+\[
+ S(q,d)=\sum_{w\in q} I(w)
+ \frac{f_{w,d}(k_1+1)}
+ {f_{w,d}+k_1(1-b+bL_d/\bar L)},\qquad k_1=1.5,\ b=0.75.
+\]
+其中，$f_{w,d}$ 是词项出现次数，$L_d$ 是分词后的文档长度，$\bar L$ 是语料库文档的平均长度，$I(w)$ 是 Okapi 的逆文档频率权重。一次调用最多返回十篇文档的全文。客服根据当前对话生成查询，并决定继续检索、回答还是执行操作。这个过程不涉及拟合模型参数。Gold 在对话开始时直接提供该题指定的参考文档，并省去检索工具。它衡量客服在预先获得指定文档时的表现，政策解读、对话和执行仍由智能体完成。
+
+\subsection{评估指标}
+
+设 $c_i$ 为第 $i$ 道题四轮试验中的成功次数。我使用基准的估计量：
+\[
+ \passk{k}=\frac{1}{97}\sum_{i=1}^{97}\frac{\binom{c_i}{k}}{\binom{4}{k}},
+ \qquad 1\le k\le 4,
+\]
+其中，当 $c_i<k$ 时，分子为零。因此，\passk{1} 是所有试验的平均成功率，\passk{4} 是四轮均通过的任务比例。找到正确文档是中间步骤，报告中的得分由任务评估器给出。
+
+\section{基线复现}
+
+\paragraph{实验设置。} 原论文使用低推理强度的 GPT-5.2 模拟客户 [3]。出于成本考虑，我在主实验中使用 DeepSeek Flash 同时扮演银行客服和客户。客服采用高推理强度，模拟客户关闭思考模式。四种检索设置使用相同的 97 道题，每题独立运行四轮。
+
+\paragraph{评分版本。} 实验开始时，我按 v1.0.0 的规则评分。后来得知官方发布了\href{https://github.com/sierra-research/tau2-bench/releases/tag/v1.0.1}{v1.0.1 评分更新}，我用新版评估器对同一批保存的对话补做了评分。下文统一报告 v1.0.1 的结果。
+
+\section{所提方法}
+\subsection{通用 Wiki 生成方法}
+
+我把从固定文档库生成 Wiki 的过程写成一套可复用的智能体技能。技能规定如何提取、关联和核验规则，具体的术语、对象和特征由语料决定。
+
+\paragraph{提取知识单元。} 智能体按一条规则能独立回答的问题划分知识单元。当适用对象、触发条件、操作或结果发生变化时，它重新判断单元边界。每个单元保留条件、例外、步骤顺序、唯一标识和原文章节位置。原文未说明的内容保留为未知。
+
+\paragraph{建立双向索引。} 智能体核对术语的含义和适用范围，合并同义名称，分别保留条件不同的规则。它从多个对象共同涉及的问题中归纳特征，再回查全库，补齐使用不同措辞的相关条款。对象页和特征页引用同一知识单元，跨对象的流程另设入口。
+
+\paragraph{核验与发布。} 智能体从页面回查原文，核对适用范围、例外和操作顺序，再从原文反查页面是否遗漏关键条件。发布前检查两种入口的链接，固定页面与来源版本，供各轮对话共用。
+
+\subsection{从银行语料构建 Wiki}
+
+我让通过终端运行的 DeepSeek Flash 从空白 Wiki 开始，使用这套技能处理 698 篇只读银行文档、来源目录和章节锚点。构建时没有提供范例页面、评估任务或各题指定的文档清单。在银行语料中，对象页对应单个产品，特征页则汇集各产品可供比较的条款。
+
+定版政策 Wiki 共 120 页，包括 57 个产品页和 32 个特征页。台账中的 473 个知识单元引用了 448 篇文档。通过首页的来源索引，点击两次即可访问全部 698 篇原文。核验的 5,292 个链接均可解析。原文可达性反映导航覆盖范围，引用数反映提取的规则实际用到了哪些文档。
+
+我还用 58 篇标题标有 \emph{Internal} 的文档构建了单独的工具指南。指南共 74 页，覆盖 51 个工具，列出执行方、前置条件和参数。客服查阅指南后仍需在基准环境中执行操作。
+
+\subsection{在对话中使用 Wiki}
+
+客服从政策 Wiki 首页开始，用 \texttt{wiki\_search} 搜索政策页，用 \texttt{wiki\_read} 阅读页面，用 \texttt{wiki\_source} 核对原文。工具指南有单独的目录，政策搜索不会返回指南条目。客服需另用 \texttt{tool\_wiki\_read} 打开目录或指定条目。阅读指南后，客服仍需调用银行工具才能办理业务。
+
+在基线对话中，客服有时会忽略客户提出的选项或偏好。因此，两种 Wiki 设置都鼓励客服在意图或事实不清且可能影响决策时，提出一个有针对性的问题，再根据回答行动。
+
+我测试了四种设置。BM25 提供关键词搜索。仅 Wiki 提供 Wiki 接口、工具指南和澄清指令。BM25 + Wiki 在相同的 Wiki 设置上再加入关键词搜索。Gold 在开始时直接提供任务指定的参考文档。每种设置都有 388 轮对话参与评分。比较两种 Wiki 设置，可以观察在 Wiki 设置上增加 BM25 带来的差异。与仅用 BM25 的设置比较时，政策查询接口、工具指引和澄清指令同时发生变化。
+
+\section{期末实验}
+
+\subsection{任务成功率与可靠性}
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{各检索设置在 97 道任务上的表现。每题运行四轮，按 v1.0.1 评分。}
+\label{tab:main}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+检索设置 & 通过轮数 & \passk{1}（\%） & 四轮全过题数 & \passk{4}（\%）\\
+\midrule
+BM25 & 123/388 & 31.70 & 10/97 & 10.31\\
+仅 Wiki & 122/388 & 31.44 & 15/97 & 15.46\\
+BM25 + Wiki & 134/388 & \textbf{34.54} & 21/97 & \textbf{21.65}\\
+Gold & 208/388 & 53.61 & 37/97 & 38.14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Wiki 对任务完成稳定性的影响。} 从单轮成功率看，BM25 和仅 Wiki 的表现接近，分别为 31.70\% 和 31.44\%。将两者结合后，单轮成功率升至 34.54\%，比 BM25 高 2.84 个百分点。
+
+以同一道题四轮全过为标准，三组的差距更明显。97 道题中，BM25 有 10 道四轮全过，仅 Wiki 有 15 道，组合组有 21 道。与 BM25 相比，组合组四轮全过的任务比例从 10.31\% 升至 21.65\%，提高了 11.34 个百分点。
+
+在组合组四轮全过的 21 道题中，BM25 有 6 道也四轮全过，14 道只通过一至三轮，另有 1 道从未通过。加入 Wiki 后，改善最明显的是那些客服原本偶尔能做对、却难以稳定完成的任务。
+
+\clearpage
+\paragraph{组合检索能否帮助客服找到新的解法？} 在 BM25 四轮都失败的 42 道题中，组合组有 7 道至少成功一次，其中 5 道仅用 Wiki 也从未成功。这表明，结合原文与整理后的条款，可能帮助客服在少数难题上找到单一检索方式下遗漏的解题思路。
+
+这种突破仍然有限。上述 7 道题中，只有任务 043 四轮全过，其余 6 道都只成功一次。反过来，也有 14 道题在 BM25 下至少成功一次，组合组却四轮都失败。因此，组合组虽然解决了部分新问题，至少成功一次的任务总数仍从 55 道降至 48 道。
+
+\subsection{查询次数与证据组织}
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{每种设置的 388 轮对话中，查询调用次数及所呈现的不重复资料数量的中位数。初始首页计为一个政策页。资料总数先按对话计算。}
+\label{tab:exposure}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+政策查询设置 & 调用次数（均值 / 中位数） & 原文 & 政策页 & 工具页 & 资料总数\\
+\midrule
+BM25 & 10.47 / 7 & 42 & 0 & 0 & 42\\
+仅 Wiki & 12.32 / 12 & 1 & 6 & 5 & 15\\
+BM25 + Wiki & 11.14 / 11 & 11 & 5 & 4 & 25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+BM25 和 BM25 + Wiki 的平均查询次数接近（10.47 次和 11.14 次），中位数则分别为 7 次和 11 次。每次搜索或文档读取计作一次调用。BM25 返回一组文档全文。
+
+通过 Wiki 查询，客服可以在特征页上看到可直接比较的条款，在产品页上查阅集中整理的要求和例外，并沿链接回到原始证据。在组合设置的 388 轮对话中，客服有 220 轮同时打开了这两种页面。组合设置总体呈现的不重复资料更少，中位数为 25 项，而 BM25 为 42 项。任务 003 展示了整理后的资料如何支持更好的比较。
+
+\subsection{客服模型对比}
+
+为判断使用 DeepSeek Flash 扮演客服时的表现与 GPT-5.2 参考结果相差多少，我在表 3 中列出三组按 v1.0.1 评分的结果。前两组均由 GPT-5.2 模拟客户，第三组是本文 Wiki 实验的基线。
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{客服模型与检索方式对比（v1.0.1，\%）。首行为 Sierra 公布的参考结果。}
+\label{tab:roles}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+客服模型 & 模拟客户模型 & 检索方式 & \passk{1} & \passk{4}\\
+\midrule
+GPT-5.2 & GPT-5.2 & 语义搜索与终端 & 32.22 & 18.56\\
+Deepseek & GPT-5.2 & BM25 & 32.47 & 9.28\\
+Deepseek & Deepseek & BM25 & 31.70 & 10.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由 GPT-5.2 模拟客户时，Deepseek 客服与 GPT-5.2 客服的单轮成功率仅相差 0.25 个百分点。两组在单次完成任务上表现接近，但 Deepseek 组四轮全过的任务比例低了 9.28 个百分点。由于两组可用的检索工具也不同，这一差距不能全部归因于客服模型。
+
+\clearpage
+\subsection{案例分析}
+\subsubsection{任务 003：横向比较条款，及早问清影响选卡的需求}
+
+客户想选一张适合旅行的信用卡。两张候选卡都满足基本要求，但一张按消费类别返现，另一张按固定比例返现。哪张更合适，取决于客户的旅行消费占比。
+
+\begin{tracecard}{BM25}{\bad}
+\turnline{检索}{七次搜索中出现过 Silver，却没有返回它的旅行返现条款。}
+\turnline{决策}{客服推荐统一返现 2.5\% 的 Gold。}
+\end{tracecard}
+\begin{tracecard}{BM25 + Wiki}{\good}
+\turnline{检索}{客服在首批阅读的页面中就看到 Silver 对符合条件的旅行消费返现 4\%。}
+\turnline{决策}{客服追问消费构成，确认旅行占绝大多数后，核对原文并推荐 Silver。}
+\end{tracecard}
+
+\paragraph{检索效率体现在哪里？} 两条轨迹都找到了 Silver。特征页把不同产品的返现比例和适用类别并排列出，客服可以直接比较两张卡，也能看出还缺哪项客户信息。这样，下一步就可以问客户如何消费，减少逐张卡查找和拼接条款的工作。四轮中，BM25 成功一次，仅 Wiki 成功三次，组合组四次都成功。
+
+\subsubsection{任务 032：政策搜索为什么漏掉了工具指南里的规则？}
+
+客户的卡仍有额度，消费却反复被拒，随后要求转人工。银行对这种情况规定了特殊流程，前三次请求都要先做预转接，第四次才能正式转接。
+
+\begin{tracecard}{仅 Wiki}{\bad}
+\turnline{检索}{排查页解释了交易被拒的原因，没有提示特殊转接流程。}
+\turnline{执行}{客服完成了普通转接，跳过了预转接。}
+\end{tracecard}
+\begin{tracecard}{BM25 + Wiki}{\good}
+\turnline{检索}{关键词搜索直接返回了规定特殊流程的银行原文。}
+\turnline{执行}{客服据此查阅工具指南，按顺序完成预转接和正式转接。}
+\end{tracecard}
+
+\paragraph{规则写在哪里，决定了客服能否发现它。} 政策 Wiki 没有从原文 D477 提取这条例外，单独编写的工具指南却完整记录了它。两个知识库的入口彼此独立。即使客服在政策 Wiki 搜索“转接”，结果里也不会出现工具指南。仅 Wiki 组有两轮确实这样搜过，四轮都没打开指南。客服会调用普通转接工具，却缺少提示去判断何时需要换用特殊流程。
+
+\paragraph{为什么保留原文搜索？} 即使所有链接都能打开，从客户描述的问题出发，仍可能找不到适用的例外。BM25 让组合组四轮都搜到了原文，弥补了提取遗漏。建库时可以从典型客户诉求出发，检查政策页能否引向相应的工具说明，尤其要覆盖客户中途改变诉求的情形。
+
+\clearpage
+\subsubsection{任务 043：把政策条件写成核验步骤，有助于减少遗漏}
+
+客户因年费想销卡。银行允许通过免年费挽留客户，前提是先确认客户具备销卡资格。BM25 和组合组最终都减免了年费，差别在于客服是否核实了两项前提。
+
+\begin{tracecard}{BM25}{\bad}
+\turnline{查到的规则}{原文要求确认没有未结争议或待处理的补卡订单。}
+\turnline{执行}{客服没有查询这两项记录就宣布核验完成，随后提出减免。}
+\end{tracecard}
+\begin{tracecard}{BM25 + Wiki}{\good}
+\turnline{查到的规则}{流程页把资格核验放在减免之前，并为每项条件列出对应的查询工具。}
+\turnline{执行}{客服分别查阅两项记录，确认符合条件后才提出减免。}
+\end{tracecard}
+
+\paragraph{为什么读到同一条规则，执行却不同？} 核实这两项前提是本题的必要考察项。两组客户最终都免了年费，但只有查询账户记录才能确认这位客户是否符合条件。BM25 四轮的首次搜索都返回了两项要求，客服却都跳过了核验。组合组有三轮查阅了销卡流程，另一轮查阅了两个工具条目，四轮都完成了核验。把每项政策条件和对应的查询操作放在一起，可能有助于客服区分已知的规则和仍待核实的事实，减少执行中的遗漏。
+
+\subsubsection{任务 101：复杂对话中，客户会漏提偏好，客服也会偏离目标}
+
+客户希望为两位个人和两家公司选择推荐账户，使推荐人与被推荐方合计获得的奖金最高。根据任务脚本，在客服告知客户个人和公司共用滚动九天内最多发放两笔奖金的限额后，客户应要求首批推荐一位个人和一家公司。
+
+\paragraph{模拟客户没有稳定地表达需求。} 在由 Deepseek 模拟客户的 BM25 和组合组中，客服八轮都说明了限额，客户却只在三轮提出了分组要求。其余五轮里，客户有三轮一次提交了四份推荐，另两轮接受了先推荐两位个人或两家公司的安排。客服说明限额时往往也在询问候选人的情况。客户回答了眼前的问题，却容易漏掉脚本要求它主动提出的偏好。
+
+\paragraph{长上下文中的推理错误。} 即使客户明确提出要求，客服在这三轮中也都选错了组合。此时每次作答的输入已累积到约 4 万至 6.5 万个 token。客服都记得要选一人一公司，却有两轮只按推荐人所得给公司排序，另一轮虽算对了双方总额，却漏掉了检索结果中更优的选项。客服保留了分组约束，却没能同时按正确的目标比较所有可行方案。实验没有单独控制上下文长度，因此无法确定缩短输入能否避免这些错误。
+
+下图对比同一种子下的两轮组合组对话，客服均为 Deepseek。
+
+\begin{tracecard}{Deepseek 模拟客户}{\bad}
+\turnline{客户}{听到限额后，接受了先推荐两家公司的安排。}
+\turnline{客服}{直接推进该方案，没有询问客户希望怎样分配两个名额。}
+\end{tracecard}
+\begin{tracecard}{GPT-5.2 模拟客户}{\bad}
+\turnline{客户}{明确要求一人一公司，并从客服列出的选项中提出一个组合。}
+\turnline{客服}{认可了这个组合，没有重新比较其他方案能给双方带来的总奖金。}
+\end{tracecard}
+
+\clearpage
+\paragraph{模拟客户与客服各自的表现。} 表 4 汇总了这道题的 24 轮对话，客服均为 Deepseek。其中，GPT-5.2 模拟客户的组合组是用相同工具、指令和种子补跑的四轮，仅用于本题分析。
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{任务 101 中，模拟客户明确要求一人一公司的轮数和任务通过轮数。}
+\label{tab:customer}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{GPT-5.2 模拟客户} & \multicolumn{2}{c}{Deepseek 模拟客户}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+检索设置 & 明确提出 & 任务通过 & 明确提出 & 任务通过\\
+\midrule
+BM25 & 4/4 & 0/4 & 1/4 & 0/4\\
+Gold & 3/4 & 1/4 & 2/4 & 0/4\\
+BM25 + Wiki & 3/4 & 0/4 & 2/4 & 0/4\\
+\midrule
+合计 & 10/12 & 1/12 & 5/12 & 0/12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在这道需要同时考虑多位候选人、多项资格条件和客户偏好的任务中，两种模拟客户都出现了漏提需求的情况。GPT-5.2 在 12 轮中有 10 轮明确提出分组要求，Deepseek 只有 5 轮。模拟客户能否遵循脚本，会影响客服实际收到的任务要求。
+
+更值得关注的是，客户明确提出要求的 15 轮中只有 1 轮通过。即便客户说出了偏好，客服仍可能直接认可客户提出的次优方案，或只核对公司的存款能力，忽略个人账户的存款门槛。处理这类复杂决策时，客服需要在提交前重新核对资格，列出可行组合，再按客户指定的总收益逐一比较。
+
+\section{后续计划}
+\paragraph{在其他固定知识库基准上测试 Wiki。} 我计划用各领域提供的文档生成 Wiki，在保持对话模型和业务工具一致的情况下，与各基准自带的检索方式比较，检验双向索引能否适应不同的文档结构和任务。
+
+\paragraph{提高找到相关信息后的理解和推理能力。} 我将固定政策段落和对话历史，测试让客服先记录客户目标、列出符合条件的选项，再按客户指定的标准计算和排序，能否减少遗漏可行方案或误解客户偏好的错误。
+
+\section{结论}
+在 $\tau$-Banking 的 97 道任务上，将 Wiki、工具指南和澄清指令与 BM25 结合后，四轮全过的任务从 10 道增至 21 道，但至少成功一次的任务从 55 道降至 48 道。最清楚的收益是客服能更稳定地完成一部分任务。把分散的政策整理成便于比较和核验的条款有助于这一过程。面对复杂需求，客服仍需主动确认客户的目标，并在最终决策时检查所选方案是否满足这一目标。
+
+\section*{参考文献}
+\small\raggedright
+[1] S. Yao, N. Shinn, P. Razavi, and K. Narasimhan. \href{https://arxiv.org/abs/2406.12045}{$\tau$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains}. 2024.\par
+[2] V. Barres, H. Dong, S. Ray, X. Si, and K. Narasimhan. \href{https://arxiv.org/abs/2506.07982}{$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment}. 2025.\par
+[3] Q. Shi, A. Zytek, P. Razavi, K. Narasimhan, and V. Barres. \href{https://proceedings.mlr.press/v306/shi26ah.html}{$\tau$-Knowledge: Evaluating Conversational Agents over Unstructured Knowledge}. ICML, 2026.\par
+[4] P. Sarthi, S. Abdullah, A. Tuli, S. Khanna, A. Goldie, and C. D. Manning. \href{https://arxiv.org/abs/2401.18059}{RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval}. 2024.\par
+\end{document}

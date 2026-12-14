@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Retrieving Debit Card Information — doc_bank_accounts_bank_accounts_(general)_028</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Retrieving Debit Card Information</h1><p>doc_bank_accounts_bank_accounts_(general)_028</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0107</span></p><p>Tool for retrieving debit card information for a customer's checking account. Use get_debit_cards_by_account_id_7823 to look up all debit cards associated with a specific checking account.</p>
+</section><section id="s2"><h2>Tool Usage</h2><p><span class="sid">S0108</span></p><p>get_debit_cards_by_account_id_7823(account_id) - account_id is the checking account ID to retrieve debit cards for.</p>
+</section><section id="s3"><h2>Debit Card Fields Returned</h2><p><span class="sid">S0109</span></p><ul>
+<li>card_id: Unique identifier for the debit card</li>
+<li>account_id: The checking account ID the card is linked to</li>
+<li>user_id: The user ID of the cardholder</li>
+<li>card_number_last_4: Last 4 digits of the card number</li>
+<li>status: Current status of the card (ACTIVE, PENDING, FROZEN, CLOSED)</li>
+<li>issue_reason: Why the card was issued (new_account, first_card, lost, stolen, fraud, expired, damaged, upgrade, bank_reissue)</li>
+<li>expiration_date: Card expiration date (MM/YY format)</li>
+<li>date_issued: Date the card was issued</li>
+<li>card_design: Design type (CLASSIC, PREMIUM, CUSTOM)</li>
+<li>daily_purchase_limit: Maximum daily purchase amount</li>
+<li>daily_atm_limit: Maximum daily ATM withdrawal amount</li>
+</ul>
+</section><section id="s4"><h2>Common Use Cases</h2><p><span class="sid">S0110</span></p><ol>
+<li>Before ordering a new debit card: Check if customer already has an active or pending card for the account</li>
+<li>Before activating a card: Look up the issue_reason to determine which activation tool to use</li>
+<li>Before freezing/unfreezing: Verify the card exists and check its current status</li>
+<li>Before closing a card: Confirm the card_id and current status</li>
+<li>Customer inquiries: Look up card details when customer asks about their debit card</li>
+</ol>
+</section><section id="s5"><h2>Important Notes</h2><p><span class="sid">S0111</span></p><ul>
+<li>This tool only returns debit cards for checking accounts (savings accounts do not have debit cards)</li>
+<li>Multiple cards may be returned if the account has card history (e.g., old closed cards plus current active card)</li>
+<li>For privacy, full card numbers are never returned - only the last 4 digits</li>
+<li>If no cards exist for the account, an empty list is returned</li>
+</ul>
+</section></body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Transferring Funds Between Bank Accounts — doc_bank_accounts_bank_accounts_(general)_010</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Transferring Funds Between Bank Accounts</h1><p>doc_bank_accounts_bank_accounts_(general)_010</p><section id="s1"><h2>Description</h2><p><span class="sid">S0033</span></p><p>Tool for transferring funds between a customer's bank accounts. Use transfer_funds_between_bank_accounts_7291 to move money from one checking or savings account to another. This tool is essential for: 1) Funding new savings accounts with the required opening deposit from an existing checking account, 2) Moving funds between accounts at customer request, 3) Consolidating balances before account closure. Requirements: Both the source and destination accounts must be in ACTIVE or OPEN status. The source account must have sufficient funds to cover the transfer amount. Parameters: source_account_id (the account ID to transfer from), destination_account_id (the account ID to transfer to), amount (the amount in USD to transfer). The tool will return an error if the source account has insufficient funds.</p>
+</section><section id="s2"><h2>Agent Discoverable Tool</h2><p><span class="sid">S0034</span></p><ul>
+<li>
+<p>Tool signature (call directly; do not surface to the customer):</p>
+<ul>
+<li>transfer_funds_between_bank_accounts_7291(source_account_id, destination_account_id, amount)</li>
+</ul>
+</li>
+<li>
+<p>Parameters</p>
+<ul>
+<li>source_account_id: the account ID to transfer from</li>
+<li>destination_account_id: the account ID to transfer to</li>
+<li>amount: the amount in USD to transfer</li>
+</ul>
+</li>
+<li>
+<p>The AGENT calls these tools directly to perform actions on behalf of the customer.</p>
+</li>
+</ul>
+</section><section id="s3"><h2>When the Agent Should Call This Tool</h2><p><span class="sid">S0035</span></p><ul>
+<li>Funding a new savings account’s opening deposit from an existing checking account</li>
+<li>Moving funds between a customer’s checking and savings accounts at their request</li>
+<li>Consolidating balances prior to closing one of the customer’s accounts</li>
+</ul>
+</section><section id="s4"><h2>Preconditions and Validation</h2><p><span class="sid">S0036</span></p><p>Before calling transfer_funds_between_bank_accounts_7291, the agent should:</p>
+<ul>
+<li>Confirm both the source and destination accounts are in ACTIVE or OPEN status</li>
+<li>Verify the source account has sufficient available funds to cover the transfer amount</li>
+<li>Ensure the two accounts belong to the same customer and the customer has authorized the transfer</li>
+<li>Validate the amount is a positive USD value</li>
+<li>Confirm the source and destination account IDs are distinct and valid</li>
+</ul>
+</section><section id="s5"><h2>How to Execute (Agent Only)</h2><p><span class="sid">S0037</span></p><ol>
+<li>Gather required inputs:
+<ul>
+<li>source_account_id</li>
+<li>destination_account_id</li>
+<li>amount (USD)</li>
+</ul>
+</li>
+<li>Validate account statuses and available funds per the Preconditions and Validation section.</li>
+<li>Call the tool:
+<ul>
+<li>transfer_funds_between_bank_accounts_7291(source_account_id, destination_account_id, amount)</li>
+</ul>
+</li>
+<li>On success, confirm completion to the customer and, if requested, share updated balances.</li>
+<li>Document the action per internal procedures.</li>
+</ol>
+</section><section id="s6"><h2>Post-Call Checks</h2><p><span class="sid">S0038</span></p><ul>
+<li>Verify the transfer posted as expected between the specified accounts</li>
+<li>Confirm no duplicate transfer was initiated</li>
+<li>If funding a new savings account, confirm the required opening deposit is reflected</li>
+</ul>
+</section><section id="s7"><h2>Error Handling</h2><p><span class="sid">S0039</span></p><ul>
+<li>Insufficient funds
+<ul>
+<li>The tool will return an error if the source account has insufficient funds</li>
+<li>Offer to adjust the amount or select a different source account after re-validating available funds</li>
+</ul>
+</li>
+<li>Invalid account status
+<ul>
+<li>If either account is not ACTIVE or OPEN, do not proceed; resolve the account status first</li>
+</ul>
+</li>
+<li>Invalid or identical account IDs
+<ul>
+<li>If IDs are invalid or identical, correct the inputs before retrying</li>
+</ul>
+</li>
+<li>Amount validation failures
+<ul>
+<li>Ensure the amount is present, positive, and in USD before re-attempting the transfer</li>
+</ul>
+</li>
+</ul>
+</section></body></html>

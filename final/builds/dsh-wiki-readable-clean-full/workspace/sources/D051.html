@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beige: Configuring Auto-Fund Sweeps — doc_business_checking_accounts_beige_004</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Beige: Configuring Auto-Fund Sweeps</h1><p>doc_business_checking_accounts_beige_004</p><section id="s1"><h2>Sweep objective</h2><p><span class="sid">S0220</span></p><ul>
+<li>Maintain target liquidity in operating accounts and move excess or deficit funds automatically based on a defined threshold.</li>
+</ul>
+</section><section id="s2"><h2>Threshold configuration</h2><p><span class="sid">S0221</span></p><ul>
+<li>Set the trigger threshold to $50,000. When an account falls below or rises above this level, the sweep initiates a transfer according to your direction.</li>
+</ul>
+</section><section id="s3"><h2>Source and destination eligibility</h2><p><span class="sid">S0222</span></p><ul>
+<li>Choose from your connected accounts, with a maximum of 30 eligible external sources or targets for sweep rules.</li>
+</ul>
+</section><section id="s4"><h2>Rule design</h2><p><span class="sid">S0223</span></p><ul>
+<li>Define whether sweeps top up to a target amount or move only the variance from the threshold.</li>
+<li>Specify which accounts can provide funds and which accounts can receive excess balances.</li>
+<li>Determine the evaluation timing, such as end of day, to align with your reconciliation cycle.</li>
+</ul>
+</section><section id="s5"><h2>Safeguards and testing</h2><p><span class="sid">S0224</span></p><ul>
+<li>Enable a dry-run mode if available to preview proposed movements without execution.</li>
+<li>Review proposed sweeps against recent transactions to avoid unintended overdrafts or duplicate funding.</li>
+<li>After enabling, verify that actual movements match the rule logic and reconcile the next day’s opening balances.</li>
+</ul>
+</section></body></html>

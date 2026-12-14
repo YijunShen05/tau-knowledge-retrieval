@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>(Internal) Applying a Credit Card Statement Credit — doc_credit_cards_credit_cards_(general)_017</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>(Internal) Applying a Credit Card Statement Credit</h1><p>doc_credit_cards_credit_cards_(general)_017</p><section id="s1"><h2>Purpose</h2><p><span class="sid">S2079</span></p><p>When an agent needs to apply a statement credit to a customer's credit card account (for goodwill adjustments, promotional credits, fee reversals, or other account credits), use the apply_statement_credit_8472 tool. First unlock the tool using unlock_discoverable_agent_tool, then call it using call_discoverable_agent_tool with the tool name and a JSON string containing all required arguments.</p>
+</section><section id="s2"><h2>Steps to Apply a Statement Credit</h2><p><span class="sid">S2080</span></p><ol>
+<li>
+<p>Unlock the tool:</p>
+<ul>
+<li>Call unlock_discoverable_agent_tool with the tool name apply_statement_credit_8472.</li>
+</ul>
+</li>
+<li>
+<p>Prepare the arguments JSON:</p>
+<ul>
+<li>Include all required fields exactly as specified in Tool Arguments below.</li>
+</ul>
+</li>
+<li>
+<p>Call the tool:</p>
+<ul>
+<li>Use call_discoverable_agent_tool with:
+<ul>
+<li>Tool name: apply_statement_credit_8472</li>
+<li>Arguments: JSON string containing user_id, credit_card_account_id, amount, and reason</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Confirm the result:</p>
+<ul>
+<li>Verify the credit appears as a negative transaction in the customer’s credit card transaction history and reduces the statement balance.</li>
+</ul>
+</li>
+</ol>
+</section><section id="s3"><h2>Tool Arguments</h2><p><span class="sid">S2081</span></p><ol>
+<li>
+<p>user_id (string, required) - The customer's unique user identifier in the system.</p>
+</li>
+<li>
+<p>credit_card_account_id (string, required) - The credit card account ID to apply the credit to. This can be found by calling get_credit_card_accounts_by_user.</p>
+</li>
+<li>
+<p>amount (number, required) - The credit amount in dollars. Must be a positive number (e.g., 25.00 for a $25 credit).</p>
+</li>
+<li>
+<p>reason (string, required) - The reason for the statement credit. Must be exactly one of:</p>
+<ul>
+<li>'goodwill_adjustment': One-time courtesy credit for customer satisfaction</li>
+<li>'promotional_credit': Credit from a promotional offer or campaign</li>
+<li>'annual_fee_reversal': Reversal of an annual fee charge</li>
+<li>'late_fee_reversal': Reversal of a late payment fee</li>
+<li>'interest_charge_reversal': Reversal of interest charges</li>
+<li>'dispute_resolution': Credit issued as part of dispute resolution</li>
+<li>'price_match': Credit for a price match guarantee</li>
+<li>'retention_offer': Credit offered to retain a customer</li>
+<li>'error_correction': Credit to correct a billing error</li>
+<li>'other': Other reasons not covered above</li>
+</ul>
+</li>
+</ol>
+</section></body></html>

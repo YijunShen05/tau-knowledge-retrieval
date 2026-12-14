@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Troubleshooting: Beige Fee and Balance Issues — doc_business_checking_accounts_beige_010</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Troubleshooting: Beige Fee and Balance Issues</h1><p>doc_business_checking_accounts_beige_010</p><section id="s1"><h2>Quick Reference: Fees and Balance Thresholds</h2><p><span class="sid">S0244</span></p><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Amount</th>
+<th>When it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monthly maintenance fee</td>
+<td>$200.00</td>
+<td>Charged if you do not meet the waiver balance threshold within the billing period</td>
+</tr>
+<tr>
+<td>Fee waiver balance threshold</td>
+<td>$500,000</td>
+<td>Balance required to waive the monthly maintenance fee</td>
+</tr>
+<tr>
+<td>Minimum balance requirement</td>
+<td>$250,000</td>
+<td>Balance required to maintain the enterprise-level treasury account</td>
+</tr>
+<tr>
+<td>Domestic out-of-network ATM fee</td>
+<td>$0.00</td>
+<td>Per transaction at non-Rho ATMs within the U.S.</td>
+</tr>
+<tr>
+<td>Foreign ATM withdrawal fee</td>
+<td>1% of withdrawal amount, minimum $2.00</td>
+<td>Per withdrawal at international ATMs</td>
+</tr>
+</tbody>
+</table>
+<p>Note: The ATM section below addresses only fees charged by us.</p>
+<hr />
+</section><section id="s2"><h2>Troubleshooting an Unexpected Monthly Maintenance Fee</h2><p><span class="sid">S0245</span></p><p>If you were charged $200.00 and expected a waiver:</p>
+<ol>
+<li>
+<p>Verify the waiver threshold was met</p>
+<ul>
+<li>Confirm your Beige account balance met or exceeded $500,000 during the relevant billing period.</li>
+<li>Do not confuse the waiver threshold with the minimum balance requirement; meeting $250,000 alone does not waive the fee.</li>
+</ul>
+</li>
+<li>
+<p>Review fund movements that may have lowered your balance</p>
+<ul>
+<li>Check liquidity rules, balance aggregation flows, and auto-fund movements that could have moved funds out of the account near period end.</li>
+<li>Review API/ERP-triggered transfers and scheduled sweeps for the period.</li>
+<li>Confirm dual authorization did not leave an inbound transfer pending at the time the balance was measured.</li>
+</ul>
+</li>
+<li>
+<p>Reconcile timing</p>
+<ul>
+<li>Compare timestamps of transfers with the date/time your period closed.</li>
+<li>If transfers posted after the relevant cut-off, they would not count toward the waiver balance for that period.</li>
+</ul>
+</li>
+<li>
+<p>Prevent recurrence</p>
+<ul>
+<li>Maintain a buffer above $500,000 to account for intraday or end-of-day movements.</li>
+<li>Adjust auto-movement rules or transfer windows so your Beige account remains above $500,000 when the balance is measured.</li>
+<li>Ensure dual approvers are available to approve time-sensitive transfers.</li>
+</ul>
+</li>
+<li>
+<p>Request a review if needed</p>
+<ul>
+<li>If your records show the Beige account balance met $500,000 for the period and the fee still posted, provide the statement period, balance history, and transfer details for investigation.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</section><section id="s3"><h2>Troubleshooting Minimum Balance Issues</h2><p><span class="sid">S0246</span></p><p>If your balance dipped below $250,000 unexpectedly:</p>
+<ul>
+<li>
+<p>Review automated transfers and aggregation</p>
+<ul>
+<li>Check whether liquidity tools or auto-fund rules moved funds out of the Beige account temporarily.</li>
+<li>Confirm any planned replenishment transfers were executed and fully posted.</li>
+</ul>
+</li>
+<li>
+<p>Check approval status</p>
+<ul>
+<li>Verify whether dual authorization delayed a transfer intended to keep the account above $250,000.</li>
+</ul>
+</li>
+<li>
+<p>Stabilize operationally</p>
+<ul>
+<li>Increase the Beige account’s target buffer so routine sweeps and settlement variances do not push the balance below $250,000.</li>
+<li>Where applicable, shift transfer timing to earlier in the day to reduce posting-risk.</li>
+</ul>
+</li>
+</ul>
+<hr />
+</section><section id="s4"><h2>Troubleshooting ATM Fee Discrepancies</h2><p><span class="sid">S0247</span></p><p>Use this section to reconcile Rho-Bank’s ATM fees shown on your statement.</p>
+<ol>
+<li>
+<p>Domestic out-of-network ATM transactions</p>
+<ul>
+<li>Our fee per transaction: $0.00.</li>
+<li>If you see any domestic out-of-network ATM fee from us other than $0.00, capture the transaction details and request a review.</li>
+</ul>
+</li>
+<li>
+<p>Foreign (international) ATM withdrawals</p>
+<ul>
+<li>Our fee is 1% of the withdrawal amount, with a minimum of $2.00 per withdrawal.</li>
+<li>Examples:
+<ul>
+<li>$400 withdrawal: 1% of $400 = $4.00; fee should be $4.00.</li>
+<li>$150 withdrawal: 1% of $150 = $1.50, which is below the $2.00 minimum; fee should be $2.00.</li>
+</ul>
+</li>
+<li>If the fee you see seems off, confirm the USD amount used for the posted withdrawal and recalculate using 1% with the $2.00 floor.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</section><section id="s5"><h2>Common Root Causes and Fixes</h2><p><span class="sid">S0248</span></p><ul>
+<li>
+<p>Balance just under waiver threshold</p>
+<ul>
+<li>Cause: Routine sweeps or late postings left the Beige account slightly below $500,000.</li>
+<li>Fix: Raise the account’s target buffer and adjust sweep timing so the balance is above $500,000 at measurement.</li>
+</ul>
+</li>
+<li>
+<p>Aggregation or auto-fund rules moved funds out unexpectedly</p>
+<ul>
+<li>Cause: Liquidity rules executed earlier than expected or before the period closed.</li>
+<li>Fix: Update rule timing or conditions; confirm posting order and dependencies.</li>
+</ul>
+</li>
+<li>
+<p>Pending transfers due to dual authorization</p>
+<ul>
+<li>Cause: A required co-approval wasn’t completed in time.</li>
+<li>Fix: Set up backup approvers and alerts to ensure time-sensitive movements complete before balance measurement.</li>
+</ul>
+</li>
+<li>
+<p>ATM fee mismatch</p>
+<ul>
+<li>Cause: Misinterpreting which withdrawals are domestic vs. foreign, or not applying the minimum for foreign withdrawals.</li>
+<li>Fix: Reconcile using $0.00 for domestic and 1% with the $2.00 floor for foreign transactions.</li>
+</ul>
+</li>
+</ul>
+<hr />
+</section><section id="s6"><h2>What to Provide When Contacting Support</h2><p><span class="sid">S0249</span></p><p>Prepare the following to expedite resolution:</p>
+<ul>
+<li>Statement period and date the fee posted</li>
+<li>Balance history for the period relative to $500,000 and $250,000</li>
+<li>Transfer logs (including API/ERP-initiated movements), rule configurations, and approval timestamps</li>
+<li>For ATM issues: transaction date, location (domestic or foreign), withdrawal amount in USD, and the fee posted relative to 1% and $2.00</li>
+</ul>
+</section></body></html>

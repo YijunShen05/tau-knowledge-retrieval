@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spending limits and safety features for minors — doc_checking_accounts_light_green_account_005</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Spending limits and safety features for minors</h1><p>doc_checking_accounts_light_green_account_005</p><section id="s1"><h2>Daily spending limit</h2><p><span class="sid">S1834</span></p><ul>
+<li>Card-based purchases are capped at $300 per day. Attempts above this threshold are declined to help prevent overspending.</li>
+</ul>
+</section><section id="s2"><h2>ATM cash access</h2><p><span class="sid">S1835</span></p><ul>
+<li>Cash withdrawals are limited to $150 per day at ATMs. This helps manage cash use while limiting exposure if a card is lost or stolen.</li>
+</ul>
+</section><section id="s3"><h2>EveryonePay transfers</h2><p><span class="sid">S1836</span></p><ul>
+<li>Person-to-person payments via EveryonePay are limited to $250 per day.</li>
+</ul>
+</section><section id="s4"><h2>Alerts for higher-value transactions</h2><p><span class="sid">S1837</span></p><ul>
+<li>Parent or guardian notifications are triggered for transactions at or above 62. Adjust your monitoring approach by aligning the alert threshold with typical spending patterns.</li>
+</ul>
+</section><section id="s5"><h2>Debit Card Decline Codes - Transaction Limits and Restrictions</h2><p><span class="sid">S1838</span></p><p>The following decline codes indicate that a transaction was blocked due to limits or restrictions on the card:</p>
+</section><section id="s6"><h2>CODE 57 - Transaction Not Permitted to Cardholder</h2><p><span class="sid">S1839</span></p><p>The card has restrictions that block this type of transaction. Check the card's restrictions from the debit card lookup:</p>
+<ol>
+<li>
+<p><strong>Merchant Category Code (MCC) Block</strong> (check restricted_mccs field):</p>
+<ul>
+<li>Common blocks: gambling (MCC 7995), adult content (MCC 5967), cryptocurrency (MCC 6051)</li>
+<li>For gambling/adult: 'Your card has category restrictions that block this type of merchant. These restrictions can be modified through your account settings or by visiting a branch.'</li>
+<li>IMPORTANT: Do NOT remove MCC blocks over the phone for gambling or adult content. Customer must do this themselves via app or in-branch. Say: 'For your protection, these specific restrictions can only be modified through our mobile app or by visiting a branch in person.'</li>
+</ul>
+</li>
+<li>
+<p><strong>International Transactions Blocked</strong> (check international_enabled field):</p>
+<ul>
+<li>If international_enabled is FALSE and transaction was international:</li>
+<li>'International transactions are currently blocked on your card. Would you like me to enable them?'</li>
+</ul>
+</li>
+<li>
+<p><strong>Online Transactions Blocked</strong> (check online_enabled field):</p>
+<ul>
+<li>If online_enabled is FALSE:</li>
+<li>'Online/card-not-present transactions are blocked on your card. Would you like to enable them?'</li>
+</ul>
+</li>
+<li>
+<p><strong>Teen/Light Green Account Restrictions</strong>:</p>
+<ul>
+<li>If account_class is 'Light Green Account', there may be parental controls.</li>
+<li>'This account has parental controls that restrict certain transaction types. The primary account holder can modify these settings.'</li>
+<li>Do NOT modify parental controls without the guardian's authorization.</li>
+</ul>
+</li>
+</ol>
+</section><section id="s7"><h2>CODE 58 - Transaction Not Permitted to Terminal</h2><p><span class="sid">S1840</span></p><p>Similar to Code 57, but the specific merchant TERMINAL is blocked rather than the merchant category. This typically indicates a flagged terminal.</p>
+<ol>
+<li>
+<p>This is NOT something the customer or agent can resolve - the terminal itself has been flagged.</p>
+</li>
+<li>
+<p>Explain: 'This particular payment terminal has been flagged in our system. Your card should work at other terminals or merchants.'</p>
+</li>
+<li>
+<p>Advise customer to try a different register at the same store, or a different merchant entirely.</p>
+</li>
+<li>
+<p>If customer reports this happening at multiple unrelated terminals: This may indicate an issue with their card. Follow Code 05 diagnostic steps.</p>
+</li>
+</ol>
+</section><section id="s8"><h2>CODE 61 - Exceeds Withdrawal Amount Limit</h2><p><span class="sid">S1841</span></p><p>Transaction exceeds the card's daily purchase or ATM limit. Check limits from the debit card lookup:</p>
+<ul>
+<li>daily_purchase_limit: Maximum daily purchase amount</li>
+<li>daily_atm_limit: Maximum daily ATM withdrawal</li>
+<li>daily_purchase_used: Amount already used today</li>
+<li>daily_atm_used: ATM amount already used today</li>
+</ul>
+<ol>
+<li>
+<p>Calculate remaining: 'Your daily [purchase/ATM] limit is $[limit]. You've used $[used] today, leaving $[remaining] available.'</p>
+</li>
+<li>
+<p>If customer needs higher limit:</p>
+<ul>
+<li><strong>Temporary Increase</strong>: Temporary increases last 24 hours.</li>
+<li><strong>Permanent Increase</strong>: Depends on account tier. Elite tier can request permanent increases. Tell customer: 'I can request a temporary increase that lasts 24 hours. Would you like me to do that?'</li>
+</ul>
+</li>
+<li>
+<p>IMPORTANT: For ATM limits at non-Rho ATMs, the other bank's ATM may have its own lower limit that we cannot override.</p>
+</li>
+</ol>
+</section><section id="s9"><h2>CODE 62 - Restricted Card</h2><p><span class="sid">S1842</span></p><p>Card has geographic restrictions. Check allowed_regions and blocked_regions from the debit card lookup.</p>
+<ol>
+<li>
+<p><strong>Geographic Restriction</strong>: Card may be region-locked.</p>
+<ul>
+<li>If customer is traveling: 'Your card is currently restricted to [regions]. Since you're traveling to [location], I can add that region.'</li>
+</ul>
+</li>
+<li>
+<p><strong>New Card Restriction</strong>: If card was issued within last 24 hours (check date_issued):</p>
+<ul>
+<li>'New cards have a brief security hold while they're being set up in all systems. This should clear within 24 hours of activation.'</li>
+</ul>
+</li>
+</ol>
+</section><section id="s10"><h2>CODE 65 - Activity Count Exceeded</h2><p><span class="sid">S1843</span></p><p>Too many transactions in the current period. Check daily_transaction_count and daily_transaction_limit from the debit card lookup.</p>
+<ol>
+<li>
+<p>Explain: 'Your card allows [limit] transactions per day. You've made [count] transactions today.'</p>
+</li>
+<li>
+<p>Transaction count limits are typically fixed and cannot be increased. Customer must wait until midnight for reset.</p>
+</li>
+<li>
+<p>Alternative: If customer has multiple Rho-Bank accounts, they could use a different card.</p>
+</li>
+</ol>
+</section></body></html>

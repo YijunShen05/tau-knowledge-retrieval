@@ -1,78 +1,52 @@
-# τ-Knowledge · Banking Retrieval
-
-**When should a conversational agent search again or ask the customer?**
+# Building a Policy Wiki for Banking Agents
 
 NYU Shanghai · Data Mining · Yijun Shen
 
-This project studies retrieval decisions during banking support conversations. We reproduced the official BM25 and Gold protocols on all **97 tasks**, with **four independent trials per task and condition**. The support agent is **DeepSeek V4.1 Flash 1017** and the user simulator is **GPT-5.2 low**.
+[Final report](final/Final-Report.pdf) · [中文报告](final/Final-Report-zh.pdf) · [Results and trajectories for 97 tasks](FINAL_RESULTS.md) · [Reproduction guide](REPRODUCE.md)
 
-## Read the project
+A banking employee needs to compare policies, ask about customer needs and verify account conditions before acting. This project organizes the 698 articles in τ-Banking into a policy Wiki and a separate guide to banking operations. It tests whether the employee can complete the same task reliably across four conversations.
 
-| Start here | Contents |
-| --- | --- |
-| [English proposal](final/proposal/proposal-en.pdf) · [中文提案](final/proposal/proposal-zh.pdf) | Research question, baseline, experiment setup and future work |
-| [Task 006 dialogue example](examples/task006.md) | The author's reference, a successful DeepSeek run and a failed run |
-| [Results for all 97 tasks](RESULTS.md) | BM25 and Gold scores, with links to each task's recorded trajectories |
-| [Interactive Chinese report](final/ds4x-report.html) | Download the HTML and open it locally to compare conversations |
-| [Experiment instructions](final/baseline/README.md) | Setup, model routing and runner commands |
+## Results
 
-## Completed baseline
+The principal experiment uses DeepSeek Flash as the employee and simulated customer. Each condition runs the same four seeds on 97 tasks. The [v1.0.1 evaluator](https://github.com/sierra-research/tau2-bench/releases/tag/v1.0.1) regrades the 1,552 conversations originally collected under v1.0.0.
 
-| Retrieval | Successful trials | pass¹ | pass⁴ | Tasks passing all four trials |
+| Policy access | Trials passed | pass¹ | Tasks passed four times | pass⁴ |
 | --- | ---: | ---: | ---: | ---: |
-| BM25 | 110 / 388 | **28.35%** | 7.22% | 7 / 97 |
-| Gold | 193 / 388 | **49.74%** | 35.05% | 34 / 97 |
+| BM25 | 123 / 388 | 31.70% | 10 / 97 | 10.31% |
+| Wiki only | 122 / 388 | 31.44% | 15 / 97 | 15.46% |
+| BM25 + Wiki | **134 / 388** | **34.54%** | **21 / 97** | **21.65%** |
+| Gold (designated articles) | 208 / 388 | 53.61% | 37 / 97 | 38.14% |
 
-**pass¹** estimates single-trial success using all four trials. **pass⁴** is the fraction of tasks that succeed in every trial. Gold inserts the task's designated documents into the initial context. BM25 retrieves from the local banking knowledge base during the conversation.
+**Consistency improved most on tasks the employee could already solve sometimes.** On 14 of the 21 tasks the combined setup passed in every trial, BM25 passed one to three trials. The combined setup also solved five tasks at least once that neither method solved alone. Coverage remained a limitation. BM25 passed at least once on 55 tasks, compared with 48 for the combined setup.
 
-The 21.39 percentage-point pass¹ gap motivates studying how the agent finds and applies policy evidence. Our proposed two-stage retrieval instruction and targeted reviewer are planned experiments.
+Both Wiki conditions include tool guidance and a clarification instruction. The comparison with BM25 measures the combined intervention. Gold gives the employee the designated articles at the outset.
 
-## Read a recorded trajectory
+## Explore the project
 
-Start with [the task index](RESULTS.md), choose a task and open its BM25 or Gold result file. Each file contains task definitions, experiment settings and a `simulations` array.
-
-| JSON field | Meaning |
+| Material | What to inspect |
 | --- | --- |
-| `simulations[].trial` and `seed` | Independent trial number and random seed |
-| `simulations[].messages` | Dialogue, tool arguments and tool responses |
-| `simulations[].reward_info` | Official reward and scoring details |
-| `simulations[].termination_reason` | How the episode ended |
+| [Policy Wiki](final/builds/dsh-wiki-readable-clean-full/workspace/wiki/index.md) · [Tool guide](final/builds/dsh-tool-wiki-internal/workspace/wiki/tool-index.md) | Compare product terms, inspect procedures and follow links to original articles. Open the HTML sources locally to jump to specific sections. |
+| [Generation skill](final/builds/dsh-wiki-readable-clean-full/skills/bank-policy-wiki/SKILL.md) · [Tool guide skill](final/builds/dsh-tool-wiki-internal/skills/internal-tool-wiki/SKILL.md) | Rules for extraction, evidence tracking, navigation and verification. |
+| [Policy build code](final/builds/dsh-wiki-readable-clean-full/workspace/work/) · [Audit](final/builds/dsh-wiki-readable-clean-full/workspace/audit/summary.md) | The frozen Wiki contains 120 pages and 473 knowledge units. The tool guide has 74 pages covering 51 tools. |
+| [Experiment code](final/baseline/ds4x/) · [Trial scores](final/baseline/runs/regrade-v1.0.1/trials.csv) · [Lookup calls](evidence/final/lookup-calls.csv) | See the retrieval adapter, trial runners, paired scores and tool counts. |
+| [Evidence audit](final/builds/dsh-decision-evidence-97/) · [Task taxonomy](final/builds/dsh-task-taxonomy-97/workspace/output/) | Supplementary model annotations. Official benchmark scores are computed independently. |
+| [Case notes in Chinese](final/builds/presentation-analysis/032-101-and-14-regressions.md) · [Task 101 supplement](final/baseline/runs/flash-gpt52-combo-101-4x/scores.json) | Compare missed exceptions, customer preferences, ranking errors and regressions. The four extra conversations are separate from the main sample. |
+| [English LaTeX](final/Final-Report.tex) · [中文 LaTeX](final/Final-Report-zh.tex) | Source for both seven-page reports. |
 
-The full experiment spans two agent-serving routes. Some tasks have trials in both directories, which the index links separately.
+## Verify locally
 
-| Agent-serving route | Accepted trials | Recorded results |
-| --- | ---: | --- |
-| OpenRouter | 504 | [ds1017-4x](final/baseline/runs/ds1017-4x/) |
-| DeepSeek native API | 272 | [ds1017-native-4x](final/baseline/runs/ds1017-native-4x/) |
-| **Total** | **776** | **97 tasks × 4 trials × 2 conditions** |
-
-Other run folders contain pilot and smoke-test experiments. The full-run scores use the two directories above. Banking profiles and account records are synthetic benchmark data.
-
-## Reproduce the analysis
-
-From the repository root, run the offline audit with Python.
+From the repository root, run the following with Python 3.10 or later. The check uses the standard library and makes no network or model calls.
 
 ```sh
-python3 final/baseline/ds4x/proposal_audit.py
+python3 final/verify_final.py
 ```
 
-It checks the archived seeds, scores, token counts and tool-call IDs. For the pinned environment, official scoring and report generation, follow [the baseline setup instructions](final/baseline/README.md).
+The public export contains the synthetic benchmark conversations, calls, tool responses and recorded judgments. It excludes private service logs, raw provider response objects, hidden reasoning and credentials. See [REPRODUCE.md](REPRODUCE.md) for independent evaluator replay.
 
-| Implementation | Entry point |
-| --- | --- |
-| Four-trial experiment launcher | [run.py](final/baseline/ds4x/run.py) |
-| Native DeepSeek adapter | [native_deepseek.py](final/baseline/ds4x/native_deepseek.py) |
-| Join the two serving routes | [shards.py](final/baseline/ds4x/shards.py) |
-| Validate results and seeds | [verify.py](final/baseline/ds4x/verify.py) |
-| Audit tokens and tool calls | [proposal_audit.py](final/baseline/ds4x/proposal_audit.py) |
-| Generate the comparison report | [report.py](final/baseline/ds4x/report.py) |
+## Earlier baseline
 
-## Experiment provenance
+[Original proposal, experiments and instructions](BASELINE.md) · [Original results](RESULTS.md) · [Task 006 dialogue examples](examples/task006.md)
 
-- Official environment version **v1.0.0**, commit `17e07b1da2bbc0cadfddeea36412686e0604127b`.
-- Matched seeds **54907, 280679, 91421, 806309**, with limits of 200 steps and 10 errors.
-- GPT-4.1 judges the task that includes a natural-language scoring criterion.
-- The export omits opaque provider-encrypted reasoning payloads and system fingerprints. Provider request IDs are replaced with stable hashes, and local home paths with `/workspace`.
-- Per-task statistics are in [full-verified.json](evidence/full-verified.json). Token and tool counts are in [usage-and-tools.txt](evidence/usage-and-tools.txt).
+The earlier baseline used a GPT-5.2 customer and the original scoring rules. Its scores are separate from the final results above.
 
-[Shi et al., τ-Knowledge, ICML 2026](https://proceedings.mlr.press/v306/shi26ah.html) · [Official implementation](https://github.com/sierra-research/tau2-bench) · [Upstream license](UPSTREAM-LICENSE)
+[Shi et al., τ-Knowledge](https://proceedings.mlr.press/v306/shi26ah.html) · [Official benchmark](https://github.com/sierra-research/tau2-bench) · [Upstream license](UPSTREAM-LICENSE) · [LLM-Wiki retriever](https://github.com/WeAgentAI/LLM-Wiki)

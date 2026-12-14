@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filing a Credit Card Transaction Dispute (Internal) — doc_credit_cards_credit_cards_(general)_014</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Filing a Credit Card Transaction Dispute (Internal)</h1><p>doc_credit_cards_credit_cards_(general)_014</p><section id="s1"><h2>Process Summary</h2><p><span class="sid">S2065</span></p><p>When a customer needs to file a formal dispute for a credit card transaction (such as unauthorized charges, merchant issues, or billing errors), the agent must gather comprehensive information and call the file_credit_card_transaction_dispute_4829 tool. First unlock the tool, then call it using call_discoverable_agent_tool with the tool name and a JSON string containing all the required arguments.</p>
+</section><section id="s2"><h2>Tool Arguments - Each numbered item below corresponds to a required argument:</h2><p><span class="sid">S2066</span></p><ol>
+<li>
+<p>transaction_id (string) - ID of the transaction being disputed.</p>
+</li>
+<li>
+<p>card_action (string) - Determine the appropriate card action based on the user's situation. Must be exactly one of these values:</p>
+<ul>
+<li>'keep_active': Keep the card active, just dispute this charge (use when user wants to continue using their current card)</li>
+<li>'cancel_and_reissue': The card is being cancelled and a replacement issued (use when user wants card replaced - whether you've already ordered a replacement card via order_replacement_credit_card_7291 or the cancellation is happening as part of this dispute)</li>
+</ul>
+</li>
+<li>
+<p>card_last_4_digits (string) - Last 4 digits of the credit card under which the disputed transaction took place. &quot;.</p>
+</li>
+<li>
+<p>full_name (string) - The full name of the user.</p>
+</li>
+<li>
+<p>user_id (string) - The Rho-Bank user ID of the user.</p>
+</li>
+<li>
+<p>phone (string) - The registered phone number of the user.</p>
+</li>
+<li>
+<p>email (string) - The registered email address of the user.</p>
+</li>
+<li>
+<p>address (string) - The registered home address of the user.</p>
+</li>
+<li>
+<p>contacted_merchant (boolean) - Ask user: Did you try to resolve this with the merchant first? Pass true or false</p>
+</li>
+<li>
+<p>purchase_date (string, format MM/DD/YYYY) - The date in which the disputed transaction occurred.</p>
+</li>
+<li>
+<p>issue_noticed_date (string, format MM/DD/YYYY) - Ask user when they noticed the issue.</p>
+</li>
+<li>
+<p>dispute_reason (string) - Ask user to select one. Must be exactly one of these values:</p>
+</li>
+</ol>
+<ul>
+<li>'unauthorized_fraudulent_charge': Charge was not authorized or is fraudulent</li>
+<li>'duplicate_charge': Same charge appeared multiple times</li>
+<li>'incorrect_amount': Amount charged differs from expected</li>
+<li>'goods_services_not_received': Never received what was paid for</li>
+<li>'goods_services_not_as_described': Received item/service differs from description</li>
+<li>'canceled_subscription_still_charging': Subscription was cancelled but charges continue</li>
+<li>'refund_never_processed': Merchant promised refund but it was never applied</li>
+</ul>
+<ol start="13">
+<li>
+<p>resolution_requested (string) - Ask user what resolution they want. Must be exactly one of these values:</p>
+<ul>
+<li>'full_refund': Complete refund of the transaction amount</li>
+<li>'partial_refund': Partial amount (must also provide partial_refund_amount)</li>
+<li>'reversal_of_charge': Charge reversal/chargeback</li>
+</ul>
+</li>
+<li>
+<p>partial_refund_amount (number, optional) - Only required if resolution_requested is 'partial_refund'. The dollar amount for the partial refund.</p>
+</li>
+<li>
+<p>eligible_for_provisional_credit (boolean) - Agent must determine this based on the Provisional Credit Eligibility Guidelines article in this knowledge base. Pass true or false.</p>
+</li>
+</ol>
+</section></body></html>

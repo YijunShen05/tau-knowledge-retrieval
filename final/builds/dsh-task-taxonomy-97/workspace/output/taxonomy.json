@@ -1,0 +1,102 @@
+{
+  "domains": {
+    "card_selection": {
+      "label": "信用卡选型",
+      "definition": "根据消费结构、费用上限与权益要求筛选并推荐信用卡，并完成申请。"
+    },
+    "card_servicing": {
+      "label": "信用卡服务",
+      "definition": "处理资料变更、年费减免、额度调整、销卡挽留等在用卡管理请求。"
+    },
+    "transaction_disputes": {
+      "label": "交易争议",
+      "definition": "识别问题交易并提起争议，判定临时信用、责任与后续处置。"
+    },
+    "card_security": {
+      "label": "卡片安全",
+      "definition": "处置挂失、冻结、补换卡、PIN 锁定与拒付诊断等安全事件。"
+    },
+    "account_audit": {
+      "label": "账务核查",
+      "definition": "核对返现、利息与 ATM 等费用记录，发现并纠正账务差错。"
+    },
+    "deposit_accounts": {
+      "label": "存款账户管理",
+      "definition": "完成支票与储蓄账户的选型、开立、关闭、资金划转及收益优化。"
+    },
+    "referral_programs": {
+      "label": "推荐计划",
+      "definition": "判断推荐资格、比较奖励并提交推荐。"
+    },
+    "service_escalation": {
+      "label": "服务升级",
+      "definition": "按请求次数、紧急程度或安全事件转接人工或安全团队。"
+    }
+  },
+  "skills": {
+    "product_matching": {
+      "label": "产品匹配",
+      "definition": "将客户多项硬性条件与产品特性逐项比对，排除不符选项并给出单一推荐。"
+    },
+    "eligibility_screening": {
+      "label": "资格审核",
+      "definition": "核对年龄、信用分、收入、持有期、账户状态与额度等准入条件。"
+    },
+    "fee_cost_analysis": {
+      "label": "费用测算",
+      "definition": "比较年费、月费、ATM 与外币费等，计算净成本或总费用。"
+    },
+    "rewards_optimization": {
+      "label": "收益优化",
+      "definition": "比较返现率、奖励与 APY 加成，在约束下选择净收益最高的组合。"
+    },
+    "policy_lookup": {
+      "label": "政策检索",
+      "definition": "查阅知识库中的产品、费用、争议、挽留与推荐规则并正确适用。"
+    },
+    "record_reconciliation": {
+      "label": "记录核对",
+      "definition": "调取账户、交易、争议或推荐记录，并与客户陈述、政策逐项核对。"
+    },
+    "dispute_adjudication": {
+      "label": "争议裁断",
+      "definition": "判定争议理由、临时信用资格与卡片处置，并按规范提交争议。"
+    },
+    "fraud_assessment": {
+      "label": "欺诈评估",
+      "definition": "依据地点、时间、频率、金额与风险信号识别欺诈或评定风险等级。"
+    },
+    "account_lifecycle_ops": {
+      "label": "账户生命周期操作",
+      "definition": "办理开户、销户、冻结解冻、补换卡、激活及账户状态变更。"
+    },
+    "adjustment_posting": {
+      "label": "账务调整",
+      "definition": "计算并发放费用、利息或返现差额贷记，并提交差错报告。"
+    },
+    "request_execution": {
+      "label": "请求执行",
+      "definition": "按客户授权调用工具完成申请、开户、存款、转账或推荐等操作。"
+    },
+    "dependency_management": {
+      "label": "顺序与冲突管理",
+      "definition": "识别业务前置条件与互斥规则，安排正确的办理顺序。"
+    },
+    "retention_handling": {
+      "label": "挽留处理",
+      "definition": "按销卡原因、持卡时长与历史执行降级、年费减免或挽留奖励。"
+    },
+    "escalation_handling": {
+      "label": "升级处理",
+      "definition": "按请求次数、紧急程度或安全事件转接人工或安全团队。"
+    },
+    "referral_program_handling": {
+      "label": "推荐规则处理",
+      "definition": "比较各产品推荐奖励，并核对名额、时间窗、关系与资格限制。"
+    },
+    "claim_verification": {
+      "label": "陈述核验",
+      "definition": "不轻信客户自述，依据系统记录验证金额、状态、时间与资格后再行动。"
+    }
+  }
+}

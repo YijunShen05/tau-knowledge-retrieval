@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checking Pending Replacement Card Orders (Internal) — doc_credit_cards_credit_card_replacements_005</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Checking Pending Replacement Card Orders (Internal)</h1><p>doc_credit_cards_credit_card_replacements_005</p><section id="s1"><h2>Purpose</h2><p><span class="sid">S2022</span></p><p>To check if a credit card account has any pending replacement card orders, use the get_pending_replacement_orders_5765 tool. Call it with the credit_card_account_id to check if there are any outstanding replacement card orders for that account. This is important to verify before processing account closures, as accounts with pending replacement orders cannot be closed until the replacement is delivered or the order is cancelled.</p>
+</section><section id="s2"><h2>Prerequisites</h2><p><span class="sid">S2023</span></p><ul>
+<li>You have the correct credit_card_account_id.</li>
+<li>You have permission to use the get_pending_replacement_orders_5765 tool.</li>
+<li>You can authenticate to the internal environment where the tool is available.</li>
+</ul>
+</section><section id="s3"><h2>Procedure</h2><p><span class="sid">S2024</span></p><ol>
+<li>Locate the credit_card_account_id for the account you are reviewing.</li>
+<li>Invoke get_pending_replacement_orders_5765 with the credit_card_account_id parameter.</li>
+<li>Review the response for any outstanding replacement card orders.</li>
+<li>Document the result in the customer’s case notes before proceeding with any account closure steps.</li>
+</ol>
+</section><section id="s4"><h2>Example invocation (pseudo)</h2><p><span class="sid">S2025</span></p><ul>
+<li>
+<p>Input:</p>
+<ul>
+<li>credit_card_account_id: &lt;credit_card_account_id&gt;</li>
+</ul>
+</li>
+<li>
+<p>Call:</p>
+<ul>
+<li>get_pending_replacement_orders_5765({
+credit_card_account_id: &quot;&lt;credit_card_account_id&gt;&quot;
+})</li>
+</ul>
+</li>
+</ul>
+</section><section id="s5"><h2>Example response (structure)</h2><p><span class="sid">S2026</span></p><ul>
+<li>
+<p>Successful response:</p>
+<ul>
+<li>orders: a collection of replacement order records, or an empty collection if none are pending</li>
+</ul>
+</li>
+<li>
+<p>Order record fields (typical):</p>
+<ul>
+<li>order_id</li>
+<li>status (examples: pending, shipped, delivered, cancelled)</li>
+<li>created_at</li>
+<li>latest_event_at</li>
+<li>notes (optional)</li>
+</ul>
+</li>
+</ul>
+</section><section id="s6"><h2>Interpreting Results</h2><p><span class="sid">S2027</span></p><ul>
+<li>
+<p>No pending orders:</p>
+<ul>
+<li>The response contains an empty collection of orders.</li>
+<li>You may proceed with account closure checks per standard procedures.</li>
+</ul>
+</li>
+<li>
+<p>One or more orders returned:</p>
+<ul>
+<li>Treat the account as having pending replacement activity unless every order is clearly delivered or cancelled.</li>
+<li>Do not proceed with account closure until at least one of the following is true:
+<ul>
+<li>The replacement is delivered.</li>
+<li>The order is cancelled.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Mixed statuses:</p>
+<ul>
+<li>If any order is in a non-final state (for example, pending or shipped), consider the account blocked from closure.</li>
+<li>If all orders are final (delivered or cancelled), proceed with standard closure checks.</li>
+</ul>
+</li>
+</ul>
+</section><section id="s7"><h2>Required Actions Before Account Closure</h2><p><span class="sid">S2028</span></p><ul>
+<li>If orders are pending:
+<ul>
+<li>Inform the relevant team that the account cannot be closed.</li>
+<li>Monitor until delivery or confirm cancellation of the order.</li>
+</ul>
+</li>
+<li>If no orders are pending:
+<ul>
+<li>Note the check outcome in the case record and continue with the closure process.</li>
+</ul>
+</li>
+</ul>
+</section><section id="s8"><h2>Troubleshooting</h2><p><span class="sid">S2029</span></p><ul>
+<li>
+<p>Invalid credit_card_account_id:</p>
+<ul>
+<li>Re-verify you are using the account-level identifier, not a card-level identifier.</li>
+<li>Confirm the identifier format and source.</li>
+</ul>
+</li>
+<li>
+<p>Permission or access denied:</p>
+<ul>
+<li>Ensure your role has access to run get_pending_replacement_orders_5765.</li>
+<li>Re-authenticate if your session may have expired.</li>
+</ul>
+</li>
+<li>
+<p>Empty or ambiguous response:</p>
+<ul>
+<li>Retry the call.</li>
+<li>If ambiguity persists, escalate to the support engineering queue with the call context and the credit_card_account_id.</li>
+</ul>
+</li>
+</ul>
+</section><section id="s9"><h2>Best Practices</h2><p><span class="sid">S2030</span></p><ul>
+<li>Always run this check immediately before initiating any account closure workflow.</li>
+<li>Record the timestamp and outcome of the check in the customer record.</li>
+<li>If multiple orders appear, review each status and proceed only when all orders are delivered or cancelled.</li>
+</ul>
+</section></body></html>

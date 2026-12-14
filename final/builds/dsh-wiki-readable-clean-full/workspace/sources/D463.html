@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to Order a Replacement Credit Card (Internal) — doc_credit_cards_credit_card_replacements_001</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>How to Order a Replacement Credit Card (Internal)</h1><p>doc_credit_cards_credit_card_replacements_001</p><section id="s1"><h2>Before you order</h2><p><span class="sid">S2008</span></p><ul>
+<li>Verify the customer's identity using standard verification procedures.</li>
+<li>Look up the customer's credit card account.</li>
+<li>Confirm the shipping address with the customer (primary or alternate, including any unit or suite information).</li>
+<li>Ask for the replacement reason and record exactly one of: fraud_suspected, lost, stolen, damaged, expired, or other.</li>
+<li>Ask whether they want expedited shipping (advise on possible fees by tier; see Shipping selection).</li>
+<li>Confirm eligibility for replacement in the knowledge base before proceeding. Do not unlock or call the tool unless the customer is eligible. If not eligible, explain next steps per the knowledge base.</li>
+</ul>
+</section><section id="s2"><h2>Shipping selection</h2><p><span class="sid">S2009</span></p><ul>
+<li>Standard delivery: 7–10 business days; no fee.</li>
+<li>Expedited shipping: 2–3 business days; fees by tier:
+<ul>
+<li>Entry-tier (Bronze Rewards, EcoCard, Business Bronze): $15.00.</li>
+<li>Mid-tier (Silver Rewards, Business Silver, Green Rewards, Silver Zoom): $10.00.</li>
+<li>Premium-tier and above (Gold, Platinum, Diamond Elite): $0.00 (complimentary).</li>
+</ul>
+</li>
+<li>If the reason is fraud_suspected or stolen, strongly recommend expedited shipping to minimize exposure and remind the customer to review recent transactions for unauthorized activity.</li>
+</ul>
+</section><section id="s3"><h2>Tool workflow</h2><p><span class="sid">S2010</span></p><ul>
+<li>Unlock the tool:
+<ul>
+<li>Use unlock_discoverable_agent_tool with tool_name: order_replacement_credit_card_7291.</li>
+</ul>
+</li>
+<li>Call the tool:
+<ul>
+<li>Use call_discoverable_agent_tool with tool_name: order_replacement_credit_card_7291 and include:
+<ul>
+<li>Customer credit card account identifier (e.g., account_id or card_id from the account lookup).</li>
+<li>Reason: fraud_suspected, lost, stolen, damaged, expired, or other.</li>
+<li>Shipping_address: the confirmed address.</li>
+<li>Shipping_speed: standard or expedited.</li>
+<li>Expedited_fee_acknowledgement: customer consent captured if a fee applies based on tier.</li>
+<li>Notes: any relevant context (e.g., travel dates, fraud report reference, delivery instructions).</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section><section id="s4"><h2>After you submit the order</h2><p><span class="sid">S2011</span></p><ul>
+<li>The old card is automatically cancelled for security and will no longer work for new purchases.</li>
+<li>Communicate the expected delivery window based on the selected method (standard: 7–10 business days; expedited: 2–3 business days).</li>
+<li>Advise the customer to watch for email notifications when the order is placed and when the card ships.</li>
+<li>If the reason was fraud_suspected or stolen, remind the customer to review recent transactions and dispute any unauthorized charges in the app or website.</li>
+<li>Document the interaction and the replacement order details in the customer record.</li>
+</ul>
+</section></body></html>

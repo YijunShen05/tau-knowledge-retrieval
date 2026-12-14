@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API Rate Limits and Technical Specifications — doc_business_checking_accounts_beige_008</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>API Rate Limits and Technical Specifications</h1><p>doc_business_checking_accounts_beige_008</p><section id="s1"><h2>Monthly call allocation</h2><p><span class="sid">S0235</span></p><ul>
+<li>Your integration is allocated $100,000 API calls per month. Track consumption and design polling strategies that respect this limit.</li>
+</ul>
+</section><section id="s2"><h2>Real-time behavior</h2><p><span class="sid">S0236</span></p><ul>
+<li>Balance updates are Yes. Favor event-driven or on-change sync patterns to reduce unnecessary calls while maintaining current data.</li>
+</ul>
+</section><section id="s3"><h2>Design recommendations</h2><p><span class="sid">S0237</span></p><ul>
+<li>Cache reference data and only request deltas for transactions and balances.</li>
+<li>Implement exponential backoff and idempotency for retried calls to prevent duplication and wasted consumption.</li>
+<li>Monitor error rates and throttle proactively if you approach your monthly call allocation.</li>
+</ul>
+</section><section id="s4"><h2>Observability</h2><p><span class="sid">S0238</span></p><ul>
+<li>Instrument your integration with counters for successful calls, error responses, and retries so you can tune usage before limits are reached.</li>
+</ul>
+</section></body></html>

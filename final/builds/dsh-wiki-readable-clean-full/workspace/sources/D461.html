@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Downgrading a Credit Card to a No-Annual-Fee Card — doc_credit_cards_credit_card_account_logistics_008</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Downgrading a Credit Card to a No-Annual-Fee Card</h1><p>doc_credit_cards_credit_card_account_logistics_008</p><section id="s1"><h2>When to Offer a Downgrade</h2><p><span class="sid">S1999</span></p><p>Offer a downgrade in these scenarios:</p>
+<ol>
+<li>Retention protocol: The customer wants to close due to annual fee concerns and has been a customer for less than 2 years (not eligible for annual fee waiver).</li>
+<li>Customer request: The customer explicitly asks to downgrade to avoid annual fees.</li>
+</ol>
+</section><section id="s2"><h2>Available No-Annual-Fee Card Options</h2><p><span class="sid">S2000</span></p><ul>
+<li>Personal cards: Bronze Rewards Card (no annual fee)</li>
+<li>Business cards: Business Bronze Rewards Card (no annual fee)</li>
+</ul>
+<p>Customers may only downgrade within the same category (personal to personal, business to business).</p>
+</section><section id="s3"><h2>Downgrade Process</h2><p><span class="sid">S2001</span></p><ol>
+<li>Verify the customer's identity using standard procedures.</li>
+<li>Confirm the customer wants to proceed and understands benefit changes.</li>
+<li>Inform the customer that account history and credit line will be preserved, and rewards rates/benefits will change to match the new tier.</li>
+<li>Use downgrade_credit_card_3847 to process the downgrade.</li>
+</ol>
+<p>Tool arguments for downgrade_credit_card_3847:</p>
+<ul>
+<li>credit_card_account_id (string, required): The credit card account ID to downgrade.</li>
+<li>user_id (string, required): The customer's unique identifier.</li>
+<li>target_card_type (string, required): One of 'Bronze Rewards Card' (personal) or 'Business Bronze Rewards Card' (business).</li>
+</ul>
+</section><section id="s4"><h2>Important Notes</h2><p><span class="sid">S2002</span></p><ul>
+<li>Credit limit, account number, and account history are preserved during a downgrade.</li>
+<li>Unredeemed rewards points transfer at the same value.</li>
+<li>The downgrade takes effect immediately; the customer continues using the existing physical card until the new card arrives, typically within several business days.</li>
+<li>If the annual fee was paid recently, the customer may be eligible for a prorated refund.</li>
+</ul>
+</section></body></html>

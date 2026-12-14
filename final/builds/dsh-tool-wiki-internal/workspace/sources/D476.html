@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Generating a Credit Card Referral Link (Internal) — doc_credit_cards_credit_cards_(general)_009</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Generating a Credit Card Referral Link (Internal)</h1><p>doc_credit_cards_credit_cards_(general)_009</p><section id="s1"><h2>Pre-check before providing the referral tool</h2><p><span class="sid">S2047</span></p><ul>
+<li>Search the knowledge base to confirm the specific card has a documented referral program.</li>
+<li>Verify the customer’s understanding of referral terms. If the customer cites terms that do not match any documented program, clarify the discrepancy.</li>
+<li>If no referral program is documented for the requested card, or if the user’s claimed terms are incorrect, or if there is reason to believe the referral will be automatically rejected, explain why and do not provide a referral link tool. Do not transfer to a human in these cases.</li>
+</ul>
+</section><section id="s2"><h2>How the user generates their referral link</h2><p><span class="sid">S2048</span></p><ul>
+<li>Provide the customer with this tool and instruct them to run it themselves:
+<ul>
+<li><code>get_referral_link(user_id: str, card_name: str)</code></li>
+</ul>
+</li>
+<li>Tell the customer to pass their own user_id and the exact card name (for example, 'Gold Rewards Card').</li>
+<li>When the tool is called successfully, a referral record is created with status 'NO_PROGRESS'. The referred person can then use the generated link to apply.</li>
+</ul>
+</section><section id="s3"><h2>Important reminders</h2><p><span class="sid">S2049</span></p><ul>
+<li>Weekly limit: Customers can receive at most 2 referral bonuses in any rolling 7-day window; the third and subsequent referrals in that window are automatically denied.</li>
+<li>Agents must not generate the link on the customer’s behalf.</li>
+<li>Reiterate the correct referral terms as documented to prevent confusion and complaints.</li>
+</ul>
+</section></body></html>

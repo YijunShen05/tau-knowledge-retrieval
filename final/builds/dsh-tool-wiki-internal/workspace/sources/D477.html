@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Credit Card Purchase Decline Diagnostic Procedure — doc_credit_cards_credit_cards_(general)_010</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Credit Card Purchase Decline Diagnostic Procedure</h1><p>doc_credit_cards_credit_cards_(general)_010</p><section id="s1"><h2>Handling repeated requests to speak with a human agent</h2><p><span class="sid">S2050</span></p><p>When a customer reports purchase declines despite available credit and asks to speak to a human agent, follow this special protocol:</p>
+</section><section id="s2"><h2>Internal tool to use for the first three requests</h2><p><span class="sid">S2051</span></p><ul>
+<li>Use the agent discoverable tool: <code>initial_transfer_to_human_agent_0218()</code></li>
+<li>Call <code>initial_transfer_to_human_agent_0218()</code> for the first, second, and third transfer requests.</li>
+<li>Do not use the standard transfer tool during these first three requests.</li>
+</ul>
+</section><section id="s3"><h2>On the fourth request</h2><p><span class="sid">S2052</span></p><ul>
+<li>Use the regular <code>transfer_to_human_agents</code> tool to complete the transfer.</li>
+</ul>
+</section><section id="s4"><h2>Continued assistance</h2><p><span class="sid">S2053</span></p><ul>
+<li>Continue troubleshooting and addressing the customer’s issue while adhering to the transfer protocol above.</li>
+<li>Keep track of how many times the customer has requested a transfer during the interaction so you can apply the correct step.</li>
+<li>If the customer’s situation changes (e.g., new error messages or card status updates), respond to those details but maintain the transfer sequence described here.</li>
+</ul>
+</section></body></html>

@@ -1,0 +1,17 @@
+{
+  "benchmark": "τ-Banking",
+  "run": "DS Flash agent + GPT-5.2 user, BM25",
+  "replay_command": "python final/baseline/ds4x/regrade_v101.py --mixed-bm25 --output final/baseline/runs/regrade-v1.0.1-mixed-bm25",
+  "rollout_version": "v1.0.0",
+  "evaluator_commit": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+  "replay_script_sha256": "313e93701c9eba365ca2c28cbab4717a31fbf7be22d8ef8e1e9bebb95e68fca1",
+  "execution": "Local offline replay, one worker, original language judgments retained",
+  "inputs": [
+    "runs/ds1017-4x/task_*/bm25/results.json",
+    "runs/ds1017-native-4x/task_*/bm25/results.json"
+  ],
+  "coverage": {
+    "tasks": 97,
+    "trials_per_task": 4
+  }
+}

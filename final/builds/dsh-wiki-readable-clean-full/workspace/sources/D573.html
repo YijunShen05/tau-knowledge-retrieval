@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How QR transfers work — doc_everyone_pay_qr_transfers_002</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>How QR transfers work</h1><p>doc_everyone_pay_qr_transfers_002</p><section id="s1"><h2>Transfer flow</h2><p><span class="sid">S2493</span></p><ul>
+<li>A QR code is generated to represent a payment request and remains valid for 17.</li>
+<li>The payer scans the QR using the in-app scanner.</li>
+<li>The app validates the request details and prepares the payment.</li>
+<li>If Yes applies, you will be prompted to review and approve before funds move.</li>
+<li>Once approved (or automatically processed if no approval is required), the transfer is initiated.</li>
+</ul>
+</section><section id="s2"><h2>QR code lifecycle</h2><p><span class="sid">S2494</span></p><ul>
+<li>Created: The code is generated and starts its validity window of 17.</li>
+<li>Scanned: The payer’s app reads the code and loads the payment details.</li>
+<li>Confirmed: If Yes is in effect, the payer approves on the confirmation screen.</li>
+<li>Completed: Funds move after the app submits the payment.</li>
+</ul>
+</section><section id="s3"><h2>When a transfer won’t proceed</h2><p><span class="sid">S2495</span></p><ul>
+<li>The QR is older than 17 and must be regenerated.</li>
+<li>You close or dismiss the flow during the review stage when Yes applies.</li>
+<li>Connectivity issues interrupt the process before submission.</li>
+</ul>
+</section><section id="s4"><h2>Practical tips</h2><p><span class="sid">S2496</span></p><ul>
+<li>Scan promptly to stay within the 17 window.</li>
+<li>If prompted, use the Yes review moment to verify details before sending.</li>
+</ul>
+</section></body></html>

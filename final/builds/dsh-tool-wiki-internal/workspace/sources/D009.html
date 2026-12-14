@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Retrieving Customer Account Information — doc_bank_accounts_bank_accounts_(general)_009</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Retrieving Customer Account Information</h1><p>doc_bank_accounts_bank_accounts_(general)_009</p><section id="s1"><h2>Overview</h2><p><span class="sid">S0030</span></p><p>Use get_all_user_accounts_by_user_id_3847 to retrieve the bank accounts (checkings, savings) for a customer.</p>
+</section><section id="s2"><h2>When to Use</h2><p><span class="sid">S0031</span></p><p>This tool is essential for:</p>
+<ol>
+<li>Checking eligibility requirements for opening new accounts (existing account status, balances, account tenure, number of accounts)</li>
+<li>Verifying pre-closure requirements when closing accounts</li>
+<li>Looking up account details for customer service inquiries</li>
+</ol>
+</section><section id="s3"><h2>Parameters</h2><p><span class="sid">S0032</span></p><p>The tool requires the customer's user_id and returns all account information including:</p>
+<ul>
+<li>account_id</li>
+<li>account_type</li>
+<li>account_class</li>
+<li>status</li>
+<li>balance</li>
+<li>date_opened</li>
+</ul>
+</section></body></html>

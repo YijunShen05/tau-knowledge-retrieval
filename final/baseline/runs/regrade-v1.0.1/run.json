@@ -1,0 +1,21 @@
+{
+  "benchmark": "τ-Banking",
+  "rollout_version": "v1.0.0",
+  "evaluator_version": "v1.0.1",
+  "evaluator_commit": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+  "score_replay_script": "final/baseline/ds4x/regrade_v101.py",
+  "score_replay_script_sha256": "24c3dafc23f44fc94bdedcb9a02f77f0b5595140b60ca3903f1dbaa9f0ca5131",
+  "replay": "official evaluator with current task definitions and strict_replay=False",
+  "language_assertions": "reuse the recorded checks after verifying exact assertion equality",
+  "groups": [
+    "BM25",
+    "Wiki only",
+    "BM25 + Wiki",
+    "Golden"
+  ],
+  "replications_per_group": {
+    "tasks": 97,
+    "trials_per_task": 4
+  },
+  "execution": "local offline replay, one worker per group"
+}

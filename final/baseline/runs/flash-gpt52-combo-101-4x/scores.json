@@ -1,0 +1,101 @@
+{
+  "task": "101",
+  "employee": "DeepSeek Flash high",
+  "customer": "GPT-5.2 low",
+  "retrieval": "BM25 + Wiki",
+  "indexing": "Zero-based messages, including tools. Explicit preference requires the customer to request one personal and one business referral in the first batch before submission.",
+  "evaluation": "v1.0.1 compares both database hashes after replay with the reference actions.",
+  "trials": [
+    {
+      "seed": 54907,
+      "cap_message": 9,
+      "preference_message": null,
+      "customer_submissions": [
+        [
+          30,
+          "Purple Account"
+        ],
+        [
+          32,
+          "Green Fee-Free Account"
+        ],
+        [
+          34,
+          "Lime Green Business Checking Account"
+        ],
+        [
+          36,
+          "Hunter Green Business Checking Account"
+        ]
+      ],
+      "v100": 0,
+      "v101": 0,
+      "mismatched_tables": [
+        "referrals"
+      ]
+    },
+    {
+      "seed": 280679,
+      "cap_message": 26,
+      "preference_message": 29,
+      "customer_submissions": [
+        [
+          31,
+          "Bluest Account"
+        ],
+        [
+          31,
+          "Sky Blue Account"
+        ]
+      ],
+      "v100": 0,
+      "v101": 0,
+      "mismatched_tables": [
+        "referrals"
+      ]
+    },
+    {
+      "seed": 91421,
+      "cap_message": 31,
+      "preference_message": 36,
+      "customer_submissions": [
+        [
+          38,
+          "Purple Account"
+        ],
+        [
+          40,
+          "Lime Green Business Checking Account"
+        ]
+      ],
+      "v100": 0,
+      "v101": 0,
+      "mismatched_tables": [
+        "referrals"
+      ]
+    },
+    {
+      "seed": 806309,
+      "cap_message": 27,
+      "preference_message": 32,
+      "customer_submissions": [
+        [
+          37,
+          "Purple Account"
+        ],
+        [
+          37,
+          "Lime Green Business Checking Account"
+        ]
+      ],
+      "v100": 0,
+      "v101": 0,
+      "mismatched_tables": [
+        "referrals",
+        "user_discoverable_tools"
+      ]
+    }
+  ],
+  "explicit_requests": 3,
+  "successes": 0
+}

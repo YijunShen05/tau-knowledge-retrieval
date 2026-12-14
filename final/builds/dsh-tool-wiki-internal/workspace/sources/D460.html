@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Processing CLI Approvals and Denials — doc_credit_cards_credit_card_account_logistics_007</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Processing CLI Approvals and Denials</h1><p>doc_credit_cards_credit_card_account_logistics_007</p><section id="s1"><h2>Purpose</h2><p><span class="sid">S1988</span></p><p>This document outlines the step-by-step workflow for agents to process CLI requests, including verification and final decision. These steps MUST be followed in the exact order listed.</p>
+</section><section id="s2"><h2>Step 0: Confirm Requested Amount is Within Limits</h2><p><span class="sid">S1989</span></p><p>BEFORE submitting any CLI request, verify that the customer's requested increase amount is within the maximum allowed for their card tier. If the requested amount exceeds the limit, inform the customer of the maximum allowed and ask them to adjust their request. Do NOT submit a request that exceeds the tier limit.</p>
+</section><section id="s3"><h2>Step 1: Submit the CLI Request</h2><p><span class="sid">S1990</span></p><p>Once the customer has confirmed a valid increase amount within their tier's limits, submit the request on their behalf using the submit_credit_limit_increase_request_7392 tool. This creates a formal record of the request before eligibility checks are performed. Eligibility checks are internal and not exposed to customers, so the submission must happen first.</p>
+</section><section id="s4"><h2>Tool Arguments: submit_credit_limit_increase_request_7392</h2><p><span class="sid">S1991</span></p><ul>
+<li>credit_card_account_id (string, required): The credit card account ID.</li>
+<li>user_id (string, required): The customer's unique identifier.</li>
+<li>requested_increase_amount (integer, required): The dollar amount by which to increase the credit limit (e.g., 1000 for a $1,000 increase).</li>
+</ul>
+</section><section id="s5"><h2>Step 2: Verify Basic Eligibility</h2><p><span class="sid">S1992</span></p><p>After submitting the request, verify the customer meets all eligibility requirements. You MUST check ALL of the following eligibility criteria before making an approval or denial decision as this ensures complete audit records.</p>
+<ol>
+<li>Account Age: Verify the account has been open for the minimum required days for their card tier.</li>
+<li>Cooldown Period: Use the get_credit_limit_increase_history_4829 tool to check if the customer has submitted a request within the cooldown period for their card tier. If a request exists within this period, deny the new request and inform the customer when they will be eligible to submit again.</li>
+<li>No Pending Disputes: Verify the account has no active disputes.</li>
+<li>No Pending Replacement Cards: Verify there are no outstanding replacement card orders for this account. If a replacement is pending, the CLI cannot be processed until the replacement is delivered or cancelled.</li>
+<li>Account Good Standing: The account must be current with no past-due balance.</li>
+<li>Credit Utilization: Verify current utilization is below the maximum threshold for their card tier.</li>
+</ol>
+</section><section id="s6"><h2>Tool Arguments: get_credit_limit_increase_history_4829</h2><p><span class="sid">S1993</span></p><ul>
+<li>credit_card_account_id (string, required): The credit card account ID to check.</li>
+</ul>
+</section><section id="s7"><h2>Step 3: Verify Payment History and Requested Amount</h2><p><span class="sid">S1994</span></p><p>.</p>
+</section><section id="s8"><h2>Step 4: Process the Decision</h2><p><span class="sid">S1995</span></p><p>If all requirements are met and the requested amount is within limits:</p>
+<ol>
+<li>Use the approve_credit_limit_increase_5847 tool to approve and apply the increase.</li>
+</ol>
+</section><section id="s9"><h2>Tool Arguments: approve_credit_limit_increase_5847</h2><p><span class="sid">S1996</span></p><ul>
+<li>credit_card_account_id (string, required): The credit card account ID.</li>
+<li>user_id (string, required): The customer's unique identifier.</li>
+<li>new_credit_limit (float, required): The new total credit limit to set.</li>
+</ul>
+<p>If any requirements are not met:</p>
+<ol>
+<li>Use the deny_credit_limit_increase_5848 tool to record the denial.</li>
+</ol>
+</section><section id="s10"><h2>Tool Arguments: deny_credit_limit_increase_5848</h2><p><span class="sid">S1997</span></p><ul>
+<li>credit_card_account_id (string, required): The credit card account ID.</li>
+<li>user_id (string, required): The customer's unique identifier.</li>
+<li>denial_reason (string, required): Must be one of: 'insufficient_account_age', 'cooldown_period_active', 'pending_disputes', 'pending_replacement_card', 'past_due_balance', 'high_utilization', 'insufficient_payment_history', 'requested_amount_exceeds_limit', 'other'.</li>
+</ul>
+</section><section id="s11"><h2>Step 5: Communicate the Decision</h2><p><span class="sid">S1998</span></p><p>Inform the customer of the decision and provide next steps. For approvals, confirm the new credit limit. For denials, explain the reason and when they may be eligible to reapply.</p>
+</section></body></html>

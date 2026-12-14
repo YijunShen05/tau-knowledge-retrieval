@@ -13,3 +13,23 @@ final/baseline/tau2-v1.0.0/
 final/baseline/.tools/
 *.log
 *.lock
+
+# Local benchmark installations, paid runs and provider data
+final/baseline/dependencies/
+final/baseline/local-runs/
+final/baseline/tau2-v1.0.1/
+.local/
+*.aux
+*.out
+*.synctex.gz
+batch-confirmation.json
+private-canary.txt
+receipts.jsonl
+attempts/
+sdkey*
+dskey*
+sd_key*
+ds_key*
+*credentials*.json
+*.p12
+*.pfx

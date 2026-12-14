@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Activating a Debit Card — doc_bank_accounts_bank_accounts_(general)_024</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Activating a Debit Card</h1><p>doc_bank_accounts_bank_accounts_(general)_024</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0080</span></p><p>Procedure for when a customer has received their new debit card and wants to activate it with Rho-Bank customer service.</p>
+</section><section id="s2"><h2>IMPORTANT: Activation Tool Selection</h2><p><span class="sid">S0081</span></p><p>There are THREE different activation tools depending on WHY the card was issued. You MUST use the correct tool based on the card's issue reason. Check the debit_cards table for the 'issue_reason' field or debit_card_orders table for the order reason.</p>
+<ul>
+<li>activate_debit_card_8291: Use for NEW cards (first-time card for this checking account, issue_reason = 'new_account' or 'first_card')</li>
+<li>activate_debit_card_8292: Use for REPLACEMENT cards (replacing lost/stolen/fraud cards, issue_reason = 'lost', 'stolen', or 'fraud')</li>
+<li>activate_debit_card_8293: Use for REISSUED cards (expiration renewal, damaged card, design upgrade, or bank-initiated, issue_reason = 'expired', 'damaged', 'upgrade', or 'bank_reissue')</li>
+</ul>
+<p>Using the wrong activation tool will result in an error. Always verify the issue reason before selecting the tool.</p>
+</section><section id="s3"><h2>Activation Requirements</h2><p><span class="sid">S0082</span></p><ol>
+<li>Customer must be verified</li>
+<li>Customer must have the physical card in their possession</li>
+<li>The debit card must be in PENDING status (not already ACTIVE)</li>
+<li>The linked checking account must still be OPEN</li>
+<li>Card must not be expired (check expiration_date)</li>
+</ol>
+</section><section id="s4"><h2>Required Information from Customer</h2><p><span class="sid">S0083</span></p><ul>
+<li>Last 4 digits of the debit card number (printed on the card)</li>
+<li>Card expiration date (MM/YY format)</li>
+<li>The 3-digit CVV on the back of the card</li>
+</ul>
+</section><section id="s5"><h2>Activation Steps</h2><p><span class="sid">S0084</span></p><ol>
+<li>Verify customer identity using standard verification procedures</li>
+<li>Look up the card in the debit_cards table and check the 'issue_reason' field to determine which activation tool to use</li>
+<li>Ask customer for the last 4 digits of the card number</li>
+<li>Ask customer for the card expiration date</li>
+<li>Ask customer for the 3-digit CVV on the back</li>
+<li>Verify the card details match the customer's account</li>
+<li>Ask customer to set a 4-digit PIN for the card (must be exactly 4 digits, cannot be sequential like 1234 or repeating like 1111)</li>
+<li>Use the CORRECT activation tool based on issue_reason:
+<ul>
+<li>For new cards: activate_debit_card_8291</li>
+<li>For replacement cards (lost/stolen/fraud): activate_debit_card_8292</li>
+<li>For reissued cards (expired/damaged/upgrade): activate_debit_card_8293</li>
+</ul>
+</li>
+<li>Confirm activation was successful</li>
+</ol>
+</section><section id="s6"><h2>Additional Steps for REPLACEMENT Cards (8292)</h2><p><span class="sid">S0085</span></p><ul>
+<li>After activation, remind customer to review recent transactions for any unauthorized charges</li>
+<li>Ask if they have noticed any suspicious activity on their account</li>
+<li>Recommend changing their online banking password if fraud was suspected</li>
+</ul>
+</section><section id="s7"><h2>Additional Steps for REISSUED Cards (8293)</h2><p><span class="sid">S0086</span></p><ul>
+<li>Inform customer that their old card will remain active for 24 hours as a grace period</li>
+<li>Remind them to update any recurring payments with the new card details if the card number changed</li>
+</ul>
+</section><section id="s8"><h2>Important Notes</h2><p><span class="sid">S0087</span></p><ul>
+<li>If the customer provides incorrect card details 2 times, the card will be locked for security and they must visit a branch in person</li>
+<li>Previous debit cards linked to the same account will be automatically deactivated when the new card is activated (except for reissued cards which have a 24-hour grace period)</li>
+</ul>
+</section></body></html>

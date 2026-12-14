@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Requesting Temporary Debit Card Limit Increase — doc_bank_accounts_bank_accounts_(general)_040</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Requesting Temporary Debit Card Limit Increase</h1><p>doc_bank_accounts_bank_accounts_(general)_040</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0151</span></p><p>Procedure for when a customer requests a temporary increase to their debit card's daily ATM withdrawal or purchase limit.</p>
+<p>Eligibility Requirements:
+Before granting a temporary limit increase, verify ALL of the following:</p>
+<ol>
+<li><strong>Account Status</strong>: The linked checking account must be OPEN (in good standing)</li>
+<li><strong>Account Age</strong>: The account must be at least 60 days old</li>
+<li><strong>Overdraft History</strong>: No overdraft fees in the last 30 days</li>
+<li><strong>Card Status</strong>: The debit card must be ACTIVE</li>
+</ol>
+<p>Limit Increase Rules:</p>
+<ul>
+<li><strong>Maximum Increase</strong>: New limit cannot exceed 150% of current limit (50% boost maximum)</li>
+<li><strong>Duration</strong>: Temporary increases last 24 hours, then automatically revert</li>
+<li><strong>Frequency</strong>: Only one temporary increase per 24-hour period per card</li>
+</ul>
+<p>Tool: request_temporary_debit_card_limit_increase_8374
+Parameters:</p>
+<ul>
+<li>card_id: The debit card ID</li>
+<li>limit_type: 'atm' or 'purchase'</li>
+<li>new_limit: The requested new temporary limit</li>
+</ul>
+<p>Note: Third-party ATMs may have their own limits that Rho-Bank cannot override.</p>
+</section></body></html>

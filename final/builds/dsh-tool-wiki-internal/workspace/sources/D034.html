@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Recurring Payment Disputes vs. Stop Future Payments — doc_bank_accounts_bank_accounts_(general)_034</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Recurring Payment Disputes vs. Stop Future Payments</h1><p>doc_bank_accounts_bank_accounts_(general)_034</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0122</span></p><p>When a customer has issues with recurring debit card charges (subscriptions, memberships, automatic payments), there are TWO different processes depending on what they need:</p>
+<p><strong>DISPUTE (Past Charges):</strong>
+Use the standard debit dispute process for charges that have ALREADY occurred. This applies when:</p>
+<ul>
+<li>Customer cancelled with merchant but was charged after cancellation</li>
+<li>Customer never authorized the recurring charge</li>
+<li>Amount charged differs from agreed amount</li>
+</ul>
+<p>For recurring charge disputes, the dispute_category should be 'recurring_charge_after_cancellation'.</p>
+<p><strong>BLOCK RECURRING PAYMENTS (Future Charges):</strong>
+To PREVENT future recurring charges on a debit card, use the recurring block feature. This blocks ALL recurring/subscription payments on the card - not just a specific merchant.</p>
+<p>Blocking Process:</p>
+<ol>
+<li>Verify customer identity</li>
+<li>Explain that this will block ALL recurring payments on the card, not just one merchant</li>
+<li>Use set_debit_card_recurring_block_7382 with:
+<ul>
+<li>card_id: The debit card ID</li>
+<li>block_recurring: true to block, false to unblock</li>
+</ul>
+</li>
+<li>Inform customer:
+<ul>
+<li>Block takes effect within 24 hours</li>
+<li>One-time purchases are NOT affected - only recurring/subscription charges</li>
+<li>This does NOT cancel their subscriptions with merchants - they must still contact merchants directly</li>
+<li>Block remains active until customer requests it to be removed</li>
+</ul>
+</li>
+</ol>
+<p><strong>When Customer Needs BOTH:</strong></p>
+<p>If customer was charged after cancellation AND wants to prevent future charges:</p>
+<ol>
+<li>First file the dispute for past charges</li>
+<li>Then set up the recurring block for future protection</li>
+<li>Still advise customer to confirm cancellation directly with merchant in writing</li>
+</ol>
+<p><strong>Important Notes:</strong></p>
+<ul>
+<li>The recurring block affects ALL recurring payments, not just specific merchants</li>
+<li>If customer only wants to block one merchant, advise them to cancel directly with that merchant</li>
+<li>Customer can unblock recurring payments at any time by calling back</li>
+</ul>
+</section></body></html>

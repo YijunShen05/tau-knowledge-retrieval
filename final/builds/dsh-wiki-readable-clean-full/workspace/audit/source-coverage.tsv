@@ -1,0 +1,699 @@
+doc_index	doc_id	title	unit_count	unit_ids
+D001	doc_bank_accounts_bank_accounts_(general)_001	Internal: Opening Personal Checking Accounts	1	KU-POL-001
+D002	doc_bank_accounts_bank_accounts_(general)_002	Internal: Opening Personal Savings Accounts	1	KU-POL-002
+D003	doc_bank_accounts_bank_accounts_(general)_003	Internal: Opening Business Checking Accounts	1	KU-POL-003
+D004	doc_bank_accounts_bank_accounts_(general)_004	Internal: Opening Business Savings Accounts	1	KU-POL-004
+D005	doc_bank_accounts_bank_accounts_(general)_005	Internal: Closing Personal Checking Accounts	8	KU-CHK-BLUE-12,KU-CHK-BLUEST-11,KU-CHK-EVERGREEN-08,KU-CHK-GREEN-08,KU-CHK-GREEN-FEE-FREE-09,KU-CHK-LIGHT-BLUE-08,KU-CHK-LIGHT-GREEN-10,KU-POL-005
+D006	doc_bank_accounts_bank_accounts_(general)_006	Internal: Closing Personal Savings Accounts	2	KU-CHK-GOLD-YEARS-09,KU-POL-006
+D007	doc_bank_accounts_bank_accounts_(general)_007	Internal: Closing Business Checking Accounts	1	KU-POL-007
+D008	doc_bank_accounts_bank_accounts_(general)_008	Internal: Closing Business Savings Accounts	1	KU-POL-008
+D009	doc_bank_accounts_bank_accounts_(general)_009	Internal: Retrieving Customer Account Information	0	
+D010	doc_bank_accounts_bank_accounts_(general)_010	Internal: Transferring Funds Between Bank Accounts	0	
+D011	doc_bank_accounts_bank_accounts_(general)_011	Depositing a Check Into Your Account	1	KU-POL-030
+D012	doc_bank_accounts_bank_accounts_(general)_012	Linked Checking Account APY Boosts for Savings Accounts	1	KU-POL-038
+D013	doc_bank_accounts_bank_accounts_(general)_013	Internal: Business Checking Account Promotion - November 2025	1	KU-POL-067
+D014	doc_bank_accounts_bank_accounts_(general)_014	Internal: Business Checking Account Promotion - October 2025	1	KU-POL-068
+D015	doc_bank_accounts_bank_accounts_(general)_015	Internal: Business Savings Account Promotion - November 2025	1	KU-POL-069
+D016	doc_bank_accounts_bank_accounts_(general)_016	Internal: Business Savings Account Promotion - October 2025	1	KU-POL-070
+D017	doc_bank_accounts_bank_accounts_(general)_017	Internal: Applying Credits and Rebates to Checking Accounts	1	KU-POL-034
+D018	doc_bank_accounts_bank_accounts_(general)_018	Internal: Retrieving Bank Account Transaction History	1	KU-POL-033
+D019	doc_bank_accounts_bank_accounts_(general)_019	Notice Something Wrong on Your Statement? We Can Help	0	
+D020	doc_bank_accounts_bank_accounts_(general)_020	What to Know Before Closing Your Account	0	
+D021	doc_bank_accounts_bank_accounts_(general)_021	Need Your Transaction History? Our Team Can Help	0	
+D022	doc_bank_accounts_bank_accounts_(general)_022	Moving Money Between Your Rho-Bank Accounts	1	KU-POL-031
+D023	doc_bank_accounts_bank_accounts_(general)_023	Internal: Ordering a Debit Card for a Bank Account	3	KU-POL-009,KU-POL-010,KU-POL-011
+D024	doc_bank_accounts_bank_accounts_(general)_024	Internal: Activating a Debit Card	1	KU-POL-012
+D025	doc_bank_accounts_bank_accounts_(general)_025	Internal: Closing/Cancelling a Debit Card	0	
+D026	doc_bank_accounts_bank_accounts_(general)_026	Internal: Freezing and Unfreezing a Debit Card	1	KU-POL-013
+D027	doc_bank_accounts_bank_accounts_(general)_027	Internal: Resetting or Changing a Debit Card PIN	1	KU-POL-014
+D028	doc_bank_accounts_bank_accounts_(general)_028	Internal: Retrieving Debit Card Information	0	
+D029	doc_bank_accounts_bank_accounts_(general)_029	Internal: Debit Card Replacement Options by Account Tier	2	KU-POL-015,KU-POL-016
+D030	doc_bank_accounts_bank_accounts_(general)_030	Internal: Lost/Stolen Card - Cross-Product Security Protocol	1	KU-POL-017
+D031	doc_bank_accounts_bank_accounts_(general)_031	Internal: Filing a Debit Card Transaction Dispute	2	KU-POL-019,KU-POL-020
+D032	doc_bank_accounts_bank_accounts_(general)_032	Internal: Debit Card Provisional Credit Guidelines	3	KU-POL-021,KU-POL-022,KU-POL-023
+D033	doc_bank_accounts_bank_accounts_(general)_033	Internal: ATM Dispute Special Procedures	1	KU-POL-024
+D034	doc_bank_accounts_bank_accounts_(general)_034	Internal: Recurring Payment Disputes vs. Stop Future Payments	1	KU-POL-025
+D035	doc_bank_accounts_bank_accounts_(general)_035	Internal: Checking Debit Card Dispute Status	0	
+D036	doc_bank_accounts_bank_accounts_(general)_036	What To Do If You Notice an Unauthorized Debit Card Transaction	0	
+D037	doc_bank_accounts_bank_accounts_(general)_037	Understanding Regulation E: Your Debit Card Consumer Protections	1	KU-POL-026
+D038	doc_bank_accounts_bank_accounts_(general)_039	Internal: Managing Debit Card Security Alerts and Blocks	2	KU-POL-027,KU-POL-028
+D039	doc_bank_accounts_bank_accounts_(general)_040	Internal: Requesting Temporary Debit Card Limit Increase	1	KU-POL-018
+D040	doc_bank_accounts_bank_accounts_(general)_041	Internal: PIN Lock Investigation Protocol - Fraud Risk Scoring	1	KU-POL-029
+D041	doc_bank_accounts_bank_accounts_(general)_042	Internal: Human Agent Transfer Reason Codes	1	KU-POL-071
+D042	doc_bank_accounts_bank_accounts_(general)_043	Internal: Applying Credits to Savings Accounts	0	
+D043	doc_bank_accounts_bank_accounts_(general)_044	Internal: Submitting Interest Discrepancy Reports	1	KU-POL-035
+D044	doc_bank_accounts_bank_accounts_(general)_045	Credit Card APY Bonuses: Stacking Policy	1	KU-POL-036
+D045	doc_bank_accounts_bank_accounts_(general)_046	Linked Checking Account APY Boost: Selection Policy	1	KU-POL-037
+D046	doc_bank_accounts_bank_accounts_(general)_047	Internal: Checking Account Referral Program Terms and Restrictions	3	KU-POL-039,KU-POL-040,KU-POL-041
+D047	doc_bank_accounts_bank_accounts_(general)_048	FAQ: Checking Account Referrals	1	KU-POL-089
+D048	doc_business_checking_accounts_beige_001	Implementing Beige: Enterprise Treasury Onboarding	3	KU-BCHK-BEIGE-01,KU-BCHK-BEIGE-03,KU-BCHK-BEIGE-05
+D049	doc_business_checking_accounts_beige_002	Connecting Your ERP for Beige Account: API Integration Guide	0	
+D050	doc_business_checking_accounts_beige_003	Beige: Balance Aggregation and Sub-Account Management	1	KU-BCHK-BEIGE-06
+D051	doc_business_checking_accounts_beige_004	Beige: Configuring Auto-Fund Sweeps	1	KU-BCHK-BEIGE-06
+D052	doc_business_checking_accounts_beige_005	Security: Dual Authorization and Transaction Controls	1	KU-BCHK-BEIGE-04
+D053	doc_business_checking_accounts_beige_006	Beige: Your Dedicated Account Management Team	0	
+D054	doc_business_checking_accounts_beige_007	Earning Interest on Enterprise Balances	1	KU-BCHK-BEIGE-02
+D055	doc_business_checking_accounts_beige_008	API Rate Limits and Technical Specifications	1	KU-BCHK-BEIGE-06
+D056	doc_business_checking_accounts_beige_009	Wire Transfers and Payment Processing on Beige	2	KU-BCHK-BEIGE-05,KU-BCHK-BEIGE-08
+D057	doc_business_checking_accounts_beige_010	Troubleshooting: Beige Fee and Balance Issues	3	KU-BCHK-BEIGE-01,KU-BCHK-BEIGE-05,KU-BCHK-BEIGE-07
+D058	doc_business_checking_accounts_beige_011	Beige Account: Enterprise ATM Benefits	2	KU-BCHK-BEIGE-05,KU-BCHK-BEIGE-07
+D059	doc_business_checking_accounts_beige_012	Beige Account Referral Program	1	KU-BCHK-BEIGE-08
+D060	doc_business_checking_accounts_cobalt_blue_001	Getting Started with Cobalt Blue Business Checking	2	KU-BCHK-COBALT-BLUE-01,KU-BCHK-COBALT-BLUE-09
+D061	doc_business_checking_accounts_cobalt_blue_002	Cobalt Blue: No Overdraft Fees — How It Works	1	KU-BCHK-COBALT-BLUE-03
+D062	doc_business_checking_accounts_cobalt_blue_003	Managing Transactions and Staying Within Limits	1	KU-BCHK-COBALT-BLUE-04
+D063	doc_business_checking_accounts_cobalt_blue_004	Earning Rewards with Your Cobalt Blue Debit Card	1	KU-BCHK-COBALT-BLUE-05
+D064	doc_business_checking_accounts_cobalt_blue_005	Cobalt Blue: Payments and Transfers Explained	2	KU-BCHK-COBALT-BLUE-06,KU-BCHK-COBALT-BLUE-09
+D065	doc_business_checking_accounts_cobalt_blue_006	Mobile Deposits and ATM Access on Cobalt Blue	2	KU-BCHK-COBALT-BLUE-08,KU-BCHK-COBALT-BLUE-09
+D066	doc_business_checking_accounts_cobalt_blue_007	Using Bill Pay and Invoice Tools	0	
+D067	doc_business_checking_accounts_cobalt_blue_008	How Interest Accrues on Your Cobalt Blue Balance	1	KU-BCHK-COBALT-BLUE-02
+D068	doc_business_checking_accounts_cobalt_blue_009	Troubleshooting: Unexpected Charges on Cobalt Blue	2	KU-BCHK-COBALT-BLUE-01,KU-BCHK-COBALT-BLUE-07
+D069	doc_business_checking_accounts_cobalt_blue_010	Cobalt Blue Account: ATM Fees and Out-of-Network Usage	1	KU-BCHK-COBALT-BLUE-07
+D070	doc_business_checking_accounts_hunter_green_001	Getting Started with Hunter Green Business Checking	4	KU-BCHK-HUNTER-GREEN-01,KU-BCHK-HUNTER-GREEN-03,KU-BCHK-HUNTER-GREEN-06,KU-BCHK-HUNTER-GREEN-08
+D071	doc_business_checking_accounts_hunter_green_002	Hunter Green: Your Carbon Offset Contribution	2	KU-BCHK-HUNTER-GREEN-05,KU-BCHK-HUNTER-GREEN-06
+D072	doc_business_checking_accounts_hunter_green_003	Earning Cashback from Eco-Friendly Vendors	1	KU-BCHK-HUNTER-GREEN-05
+D073	doc_business_checking_accounts_hunter_green_004	Reading Your Sustainability Impact Report	1	KU-BCHK-HUNTER-GREEN-05
+D074	doc_business_checking_accounts_hunter_green_005	Spending Alerts and Budget Controls on Hunter Green	1	KU-BCHK-HUNTER-GREEN-03
+D075	doc_business_checking_accounts_hunter_green_006	Hunter Green: Interest and APY Explained	1	KU-BCHK-HUNTER-GREEN-02
+D076	doc_business_checking_accounts_hunter_green_007	Mobile Deposits and Wire Transfers on Hunter Green	2	KU-BCHK-HUNTER-GREEN-06,KU-BCHK-HUNTER-GREEN-08
+D077	doc_business_checking_accounts_hunter_green_008	Paperless Banking: Why Hunter Green Requires E-Statements	1	KU-BCHK-HUNTER-GREEN-04
+D078	doc_business_checking_accounts_hunter_green_009	Troubleshooting: Hunter Green Fees and Charges	1	KU-BCHK-HUNTER-GREEN-07
+D079	doc_business_checking_accounts_hunter_green_010	Hunter Green Account: ATM Fees and Out-of-Network Usage	1	KU-BCHK-HUNTER-GREEN-07
+D080	doc_business_checking_accounts_lime_green_001	Lime Green Business Checking: Complete Guide	1	KU-BCHK-LIME-GREEN-04
+D081	doc_business_checking_accounts_lime_green_002	Lime Green Account: Fee Waivers and Balance Requirements	3	KU-BCHK-LIME-GREEN-01,KU-BCHK-LIME-GREEN-03,KU-BCHK-LIME-GREEN-04
+D082	doc_business_checking_accounts_lime_green_003	Lime Green Account: Your Dedicated Account Manager	2	KU-BCHK-LIME-GREEN-07,KU-BCHK-LIME-GREEN-08
+D083	doc_business_checking_accounts_lime_green_004	Lime Green Account: Wire Transfer Pricing	1	KU-BCHK-LIME-GREEN-04
+D084	doc_business_checking_accounts_lime_green_005	Lime Green Account: Interest and APY Explained	1	KU-BCHK-LIME-GREEN-02
+D085	doc_business_checking_accounts_lime_green_006	Lime Green Account: Mobile Deposits and Daily Limits	2	KU-BCHK-LIME-GREEN-06,KU-BCHK-LIME-GREEN-08
+D086	doc_business_checking_accounts_lime_green_007	Lime Green Account: ATM Access and Fee Rebates	1	KU-BCHK-LIME-GREEN-05
+D087	doc_business_checking_accounts_lime_green_008	Why am I being charged a fee on my Lime Green Account?	3	KU-BCHK-LIME-GREEN-01,KU-BCHK-LIME-GREEN-04,KU-BCHK-LIME-GREEN-05
+D088	doc_business_checking_accounts_navy_blue_001	Navy Blue Business Checking: Complete Guide	4	KU-BCHK-NAVY-BLUE-01,KU-BCHK-NAVY-BLUE-02,KU-BCHK-NAVY-BLUE-04,KU-BCHK-NAVY-BLUE-07
+D089	doc_business_checking_accounts_navy_blue_002	Navy Blue Account: Overdraft Protection and Fees	1	KU-BCHK-NAVY-BLUE-03
+D090	doc_business_checking_accounts_navy_blue_003	Navy Blue Account: Wire Transfer Pricing	1	KU-BCHK-NAVY-BLUE-04
+D091	doc_business_checking_accounts_navy_blue_004	Navy Blue Account: Interest Explained	0	
+D092	doc_business_checking_accounts_navy_blue_005	Navy Blue Account: Mobile Deposits and Daily Limits	2	KU-BCHK-NAVY-BLUE-06,KU-BCHK-NAVY-BLUE-07
+D093	doc_business_checking_accounts_navy_blue_006	Navy Blue Account: ACH Transfers and Processing Times	1	KU-BCHK-NAVY-BLUE-04
+D094	doc_business_checking_accounts_navy_blue_007	Navy Blue Account: Paper vs E-Statements	0	
+D095	doc_business_checking_accounts_navy_blue_008	Why am I being charged a fee on my Navy Blue Account?	2	KU-BCHK-NAVY-BLUE-04,KU-BCHK-NAVY-BLUE-05
+D096	doc_business_checking_accounts_navy_blue_009	Navy Blue Account: ATM Fees and Out-of-Network Usage	1	KU-BCHK-NAVY-BLUE-05
+D097	doc_business_checking_accounts_sky_blue_001	Getting Started with Sky Blue: Startup Account Setup	3	KU-BCHK-SKY-BLUE-01,KU-BCHK-SKY-BLUE-03,KU-BCHK-SKY-BLUE-07
+D098	doc_business_checking_accounts_sky_blue_002	Sky Blue: Understanding Your Free Period	2	KU-BCHK-SKY-BLUE-01,KU-BCHK-SKY-BLUE-07
+D099	doc_business_checking_accounts_sky_blue_003	Claiming AWS Credits and Stripe Discounts	1	KU-BCHK-SKY-BLUE-04
+D100	doc_business_checking_accounts_sky_blue_004	Sky Blue: Burn-Rate Analytics and Runway Projections	0	
+D101	doc_business_checking_accounts_sky_blue_005	Founder Cards: How to Request and Manage	1	KU-BCHK-SKY-BLUE-05
+D102	doc_business_checking_accounts_sky_blue_006	Sky Blue: Preparing Investor Reports	0	
+D103	doc_business_checking_accounts_sky_blue_007	Mobile Banking and Deposits on Sky Blue	2	KU-BCHK-SKY-BLUE-02,KU-BCHK-SKY-BLUE-05
+D104	doc_business_checking_accounts_sky_blue_008	After the Free Period: What Changes and What Stays	1	KU-BCHK-SKY-BLUE-01
+D105	doc_business_checking_accounts_sky_blue_009	Troubleshooting: Sky Blue Eligibility Issues	0	
+D106	doc_business_checking_accounts_sky_blue_010	Sky Blue Account: ATM Fees and Out-of-Network Usage	1	KU-BCHK-SKY-BLUE-06
+D107	doc_business_checking_accounts_true_blue_001	True Blue Business Checking: Complete Guide	2	KU-BCHK-TRUE-BLUE-01,KU-BCHK-TRUE-BLUE-02
+D108	doc_business_checking_accounts_true_blue_002	True Blue Account: Fee Waivers and Balance Requirements	3	KU-BCHK-TRUE-BLUE-01,KU-BCHK-TRUE-BLUE-03,KU-BCHK-TRUE-BLUE-08
+D109	doc_business_checking_accounts_true_blue_003	True Blue Account: Cash Management Dashboard	1	KU-BCHK-TRUE-BLUE-06
+D110	doc_business_checking_accounts_true_blue_004	True Blue Account: Treasury Services Integration	1	KU-BCHK-TRUE-BLUE-06
+D111	doc_business_checking_accounts_true_blue_005	True Blue Account: Payroll Processing Discounts	0	
+D112	doc_business_checking_accounts_true_blue_006	True Blue Account: Wire Transfers and Free Wires	1	KU-BCHK-TRUE-BLUE-04
+D113	doc_business_checking_accounts_true_blue_007	True Blue Account: Same-Day ACH and Mobile Deposits	2	KU-BCHK-TRUE-BLUE-05,KU-BCHK-TRUE-BLUE-08
+D114	doc_business_checking_accounts_true_blue_008	True Blue Account: Interest and APY Explained	0	
+D115	doc_business_checking_accounts_true_blue_009	True Blue Account: Dedicated Support and Response Times	0	
+D116	doc_business_checking_accounts_true_blue_010	Why am I being charged a fee on my True Blue Account?	3	KU-BCHK-TRUE-BLUE-01,KU-BCHK-TRUE-BLUE-04,KU-BCHK-TRUE-BLUE-07
+D117	doc_business_checking_accounts_true_blue_011	True Blue Account: ATM Fees and Out-of-Network Usage	2	KU-BCHK-TRUE-BLUE-05,KU-BCHK-TRUE-BLUE-07
+D118	doc_business_checking_accounts_world_blue_001	Getting Started with World Blue International Checking	2	KU-BCHK-WORLD-BLUE-01,KU-BCHK-WORLD-BLUE-08
+D119	doc_business_checking_accounts_world_blue_002	World Blue: How to Avoid Monthly Fees	2	KU-BCHK-WORLD-BLUE-01,KU-BCHK-WORLD-BLUE-03
+D120	doc_business_checking_accounts_world_blue_003	Navigating Currency Conversions on World Blue	1	KU-BCHK-WORLD-BLUE-04
+D121	doc_business_checking_accounts_world_blue_004	Sending International Payments: SWIFT and SEPA Options	1	KU-BCHK-WORLD-BLUE-04
+D122	doc_business_checking_accounts_world_blue_005	World Blue: Traveling Abroad with Your Business Account	2	KU-BCHK-WORLD-BLUE-05,KU-BCHK-WORLD-BLUE-06
+D123	doc_business_checking_accounts_world_blue_006	Configuring Team Permissions on World Blue	1	KU-BCHK-WORLD-BLUE-07
+D124	doc_business_checking_accounts_world_blue_007	Earning Interest on Your World Blue Balance	2	KU-BCHK-WORLD-BLUE-02,KU-BCHK-WORLD-BLUE-08
+D125	doc_business_checking_accounts_world_blue_008	Troubleshooting: My World Blue fee wasn't waived	2	KU-BCHK-WORLD-BLUE-01,KU-BCHK-WORLD-BLUE-08
+D126	doc_business_checking_accounts_world_blue_009	World Blue: Free International ATM Access	1	KU-BCHK-WORLD-BLUE-05
+D127	doc_business_credit_cards_business_bronze_rewards_card_001	Business Bronze Rewards Card: How to Apply and Get Started	3	KU-BCARD-BRONZE-02,KU-BCARD-BRONZE-03,KU-BCARD-BRONZE-06
+D128	doc_business_credit_cards_business_bronze_rewards_card_002	Business Bronze Rewards Card: Understanding Your 1% Cash Back Rewards	1	KU-BCARD-BRONZE-01
+D129	doc_business_credit_cards_business_bronze_rewards_card_003	Business Bronze Rewards Card: Exceptions and Exclusions	1	KU-BCARD-BRONZE-05
+D130	doc_business_credit_cards_business_bronze_rewards_card_004	Business Bronze Rewards Card: When and How Are Cash Back Rewards Paid?	1	KU-BCARD-BRONZE-01
+D131	doc_business_credit_cards_business_bronze_rewards_card_005	Business Bronze Rewards Card: Credit Limit and Spending Guidelines	3	KU-BCARD-BRONZE-02,KU-BCARD-BRONZE-03,KU-BCARD-BRONZE-04
+D132	doc_business_credit_cards_business_bronze_rewards_card_006	Business Bronze Rewards Card: No Annual Fee - What Does This Mean?	0	
+D133	doc_business_credit_cards_business_bronze_rewards_card_007	Business Bronze Rewards Card: Making Payments and Managing Your Balance	1	KU-BCARD-BRONZE-02
+D134	doc_business_credit_cards_business_bronze_rewards_card_008	Business Bronze Rewards Card: Travel Benefits and Purchase Protection	0	
+D135	doc_business_credit_cards_business_bronze_rewards_card_009	Business Bronze Rewards Card: Adding Employee Cards to Your Account	0	
+D136	doc_business_credit_cards_business_bronze_rewards_card_010	Business Bronze Rewards Card: New Customer Promo Offer Details	0	
+D137	doc_business_credit_cards_business_bronze_rewards_card_011	Business Bronze Rewards Card: Referral Program - Earn Rewards for Referring Businesses	1	KU-BCARD-BRONZE-07
+D138	doc_business_credit_cards_business_gold_rewards_card_001	Business Gold Rewards Card: Premium Business Credit Card Overview	3	KU-BCARD-GOLD-01,KU-BCARD-GOLD-02,KU-BCARD-GOLD-03
+D139	doc_business_credit_cards_business_gold_rewards_card_002	Business Gold Rewards Card: Earning 2.5% Cash Back on Operations Spending	1	KU-BCARD-GOLD-01
+D140	doc_business_credit_cards_business_gold_rewards_card_003	Business Gold Rewards Card: What Qualifies as Operations Spend?	0	
+D141	doc_business_credit_cards_business_gold_rewards_card_004	Business Gold Rewards Card: How to Access Airport Lounges Worldwide	1	KU-BCARD-GOLD-04
+D142	doc_business_credit_cards_business_gold_rewards_card_005	Business Gold Rewards Card: Lounge Access Network and Participating Airports	0	
+D143	doc_business_credit_cards_business_gold_rewards_card_006	Business Gold Rewards Card: Adding Authorized Users with Lounge Access	0	
+D144	doc_business_credit_cards_business_gold_rewards_card_007	Business Gold Rewards Card: Annual Fee and Premium Benefits Guide	1	KU-BCARD-GOLD-05
+D145	doc_business_credit_cards_business_gold_rewards_card_008	Business Gold Rewards Card: Travel Perks and Concierge Services	1	KU-BCARD-GOLD-05
+D146	doc_business_credit_cards_business_gold_rewards_card_009	Business Gold Rewards Card: Maximizing Your Operations Rewards	2	KU-BCARD-GOLD-01,KU-BCARD-GOLD-06
+D147	doc_business_credit_cards_business_gold_rewards_card_010	Business Gold Rewards Card: Referral Program - Earn Rewards for Referring Businesses	1	KU-BCARD-GOLD-07
+D148	doc_business_credit_cards_business_platinum_rewards_card_001	Platinum Rewards Card: Elite Business Credit Card Application	2	KU-BCARD-PLATINUM-02,KU-BCARD-PLATINUM-03
+D149	doc_business_credit_cards_business_platinum_rewards_card_002	Business Platinum Rewards Card: Earning 4% Cash Back	1	KU-BCARD-PLATINUM-01
+D150	doc_business_credit_cards_business_platinum_rewards_card_003	Business Platinum Rewards Card: Which Media and Advertising Expenses Qualify?	0	
+D151	doc_business_credit_cards_business_platinum_rewards_card_004	Business Platinum Rewards Card: How to Use the Concierge Travel Desk	0	
+D152	doc_business_credit_cards_business_platinum_rewards_card_005	Business Platinum Rewards Card: Travel Planning and Booking Assistance Services	0	
+D153	doc_business_credit_cards_business_platinum_rewards_card_006	Business Platinum Rewards Card: Premium Travel Benefits and Insurance Coverage	2	KU-BCARD-PLATINUM-04,KU-BCARD-PLATINUM-05
+D154	doc_business_credit_cards_business_platinum_rewards_card_007	Business Platinum Rewards Card: Software and Cloud Services - Qualifying Purchases	1	KU-BCARD-PLATINUM-01
+D155	doc_business_credit_cards_business_platinum_rewards_card_008	Business Platinum Rewards Card: Understanding Your Annual Fee and Premium Perks	2	KU-BCARD-PLATINUM-02,KU-BCARD-PLATINUM-05
+D156	doc_business_credit_cards_business_platinum_rewards_card_009	Business Platinum Rewards Card: Dedicated Account Support and Priority Service	1	KU-BCARD-PLATINUM-06
+D157	doc_business_credit_cards_business_platinum_rewards_card_010	Business Platinum Rewards Card: Business Travel Itinerary Management	0	
+D158	doc_business_credit_cards_business_platinum_rewards_card_011	Business Platinum Rewards Card: New Customer First Year Fee Waiver	0	
+D159	doc_business_credit_cards_business_platinum_rewards_card_012	Business Platinum Rewards Card: Referral Program - Earn Rewards for Referring Businesses	1	KU-BCARD-PLATINUM-07
+D160	doc_business_credit_cards_business_silver_rewards_card_001	Business Silver Rewards Card: Getting Started and Eligibility Requirements	2	KU-BCARD-SILVER-02,KU-BCARD-SILVER-03
+D161	doc_business_credit_cards_business_silver_rewards_card_002	Business Silver Rewards Card: How to Earn 10% Back on Travel and Software Purchases	1	KU-BCARD-SILVER-01
+D162	doc_business_credit_cards_business_silver_rewards_card_003	Business Silver Rewards Card: Which Travel Purchases Qualify for 10% Cash Back?	0	
+D163	doc_business_credit_cards_business_silver_rewards_card_004	Business Silver Rewards Card: Software and SaaS Spending - Qualifying Categories	0	
+D164	doc_business_credit_cards_business_silver_rewards_card_005	Business Silver Rewards Card: Exceptions and Exclusions	1	KU-BCARD-SILVER-01
+D165	doc_business_credit_cards_business_silver_rewards_card_006	Business Silver Rewards Card: Understanding Your Included Travel Insurance Coverage	1	KU-BCARD-SILVER-04
+D166	doc_business_credit_cards_business_silver_rewards_card_007	Business Silver Rewards Card: How to File a Travel Insurance Claim	0	
+D167	doc_business_credit_cards_business_silver_rewards_card_008	Business Silver Rewards Card: Purchase Protection Benefits Explained	1	KU-BCARD-SILVER-04
+D168	doc_business_credit_cards_business_silver_rewards_card_009	Business Silver Rewards Card: Annual Fee and Fee Waiver Options	0	
+D169	doc_business_credit_cards_business_silver_rewards_card_010	Business Silver Rewards Card: Maximizing Rewards on Business Travel and Tech Expenses	2	KU-BCARD-SILVER-01,KU-BCARD-SILVER-02
+D170	doc_business_credit_cards_business_silver_rewards_card_011	Business Silver Rewards Card: New Customer First Year Fee Waiver	0	
+D171	doc_business_credit_cards_business_silver_rewards_card_012	Business Silver Rewards Card: Double Cash Back Promo	2	KU-BCARD-SILVER-01,KU-BCARD-SILVER-05
+D172	doc_business_credit_cards_business_silver_rewards_card_013	Business Silver Rewards Card: Referral Program - Earn Rewards for Referring Businesses	2	KU-BCARD-SILVER-04,KU-BCARD-SILVER-06
+D173	doc_business_credit_cards_green_rewards_card_001	Green Rewards Card: Apply for a Sustainable Business Credit Card	2	KU-BCARD-GREEN-02,KU-BCARD-GREEN-03
+D174	doc_business_credit_cards_green_rewards_card_002	Green Rewards Card: How the Sustainability Tracker Works	1	KU-BCARD-GREEN-04
+D175	doc_business_credit_cards_green_rewards_card_003	Green Rewards Card: Understanding Your Carbon Footprint Report	0	
+D176	doc_business_credit_cards_green_rewards_card_004	Green Rewards Card: Earning Rewards on Eco-Friendly Purchases	2	KU-BCARD-GREEN-01,KU-BCARD-GREEN-02
+D177	doc_business_credit_cards_green_rewards_card_005	Green Rewards Card: Which Merchants Are Considered Sustainable?	0	
+D178	doc_business_credit_cards_green_rewards_card_006	Green Rewards Card: Carbon Offset Programs and Options	1	KU-BCARD-GREEN-04
+D179	doc_business_credit_cards_green_rewards_card_007	Green Rewards Card: Viewing Your Monthly Environmental Impact Dashboard	1	KU-BCARD-GREEN-04
+D180	doc_business_credit_cards_green_rewards_card_008	Green Rewards Card: Carbon Reporting for Business Accounting	0	
+D181	doc_business_credit_cards_green_rewards_card_009	Green Rewards Card: Setting Sustainability Goals for Your Business	1	KU-BCARD-GREEN-04
+D182	doc_business_credit_cards_green_rewards_card_010	Green Rewards Card: Referral Program - Earn Rewards for Referring Businesses	1	KU-BCARD-GREEN-05
+D183	doc_business_credit_cards_silver_zoom_card_001	Silver Zoom Card: Designed for Transportation and Logistics Businesses	1	KU-BCARD-SILVER-ZOOM-01
+D184	doc_business_credit_cards_silver_zoom_card_002	Silver Zoom Card: How to Get Fuel Discounts at Participating Stations	0	
+D185	doc_business_credit_cards_silver_zoom_card_003	Silver Zoom Card: Which Gas Stations and Fuel Networks Are Included?	0	
+D186	doc_business_credit_cards_silver_zoom_card_004	Silver Zoom Card: Tracking and Maximizing Your Fuel Savings	1	KU-BCARD-SILVER-ZOOM-01
+D187	doc_business_credit_cards_silver_zoom_card_005	Silver Zoom Card: Adding Fleet Drivers to Your Account	1	KU-BCARD-SILVER-ZOOM-04
+D188	doc_business_credit_cards_silver_zoom_card_006	Silver Zoom Card: Setting Spending Limits for Driver Cards	1	KU-BCARD-SILVER-ZOOM-04
+D189	doc_business_credit_cards_silver_zoom_card_007	Silver Zoom Card: Fuel Purchase Reporting and Analytics	1	KU-BCARD-SILVER-ZOOM-01
+D190	doc_business_credit_cards_silver_zoom_card_008	Silver Zoom Card: Eligibility Requirements for Logistics Businesses	2	KU-BCARD-SILVER-ZOOM-02,KU-BCARD-SILVER-ZOOM-03
+D191	doc_business_credit_cards_silver_zoom_card_009	Silver Zoom Card: Managing Multiple Vehicle Expenses	2	KU-BCARD-SILVER-ZOOM-02,KU-BCARD-SILVER-ZOOM-04
+D192	doc_business_credit_cards_silver_zoom_card_010	Silver Zoom Card: New Customer Promo - 0% APR on Fuel Purchases	2	KU-BCARD-SILVER-ZOOM-02,KU-BCARD-SILVER-ZOOM-05
+D193	doc_business_credit_cards_silver_zoom_card_011	Silver Zoom Card: Referral Program - Earn Rewards for Referring Logistics Businesses	1	KU-BCARD-SILVER-ZOOM-06
+D194	doc_business_credit_cards_silver_zoom_card_012	Silver Zoom Card: Triple Cash Back Promo - Terms and Conditions	1	KU-BCARD-SILVER-ZOOM-05
+D195	doc_business_credit_cards_silver_zoom_card_013	Silver Zoom Card: How to Claim Your Triple Cash Back Promo	1	KU-BCARD-SILVER-ZOOM-05
+D196	doc_business_credit_cards_virtual_card_management_001	Virtual Card Management: Creating Instant Virtual Cards for Your Team	2	KU-BCARD-VIRTUAL-01,KU-BCARD-VIRTUAL-03
+D197	doc_business_credit_cards_virtual_card_management_002	Virtual Card Management: How to Issue a Virtual Card in Seconds	0	
+D198	doc_business_credit_cards_virtual_card_management_003	Virtual Card Management: Revoking and Canceling Virtual Cards	0	
+D199	doc_business_credit_cards_virtual_card_management_004	Virtual Card Management: Setting Spending Limits Per Card	2	KU-BCARD-VIRTUAL-02,KU-BCARD-VIRTUAL-03
+D200	doc_business_credit_cards_virtual_card_management_005	Virtual Card Management: Team-Based Spending Controls and Limits	1	KU-BCARD-VIRTUAL-03
+D201	doc_business_credit_cards_virtual_card_management_006	Virtual Card Management: Tracking Virtual Card Purchases by Department	0	
+D202	doc_business_credit_cards_virtual_card_management_007	Virtual Card Management: Security Benefits of Virtual Cards	2	KU-BCARD-VIRTUAL-04,KU-POL-066
+D203	doc_business_credit_cards_virtual_card_management_008	Virtual Card Management: Single-Use vs Multi-Use Virtual Cards	0	
+D204	doc_business_credit_cards_virtual_card_management_009	Virtual Card Management: Best Practices for Subscription and Vendor Payments	0	
+D205	doc_business_credit_cards_virtual_card_management_010	Virtual Card Management: Integrating Virtual Cards with Expense Management Tools	1	KU-BCARD-VIRTUAL-05
+D206	doc_business_savings_accounts_automatic_sweep_program_001	Automatic Sweep: How Nightly Fund Transfers Work	1	KU-POL-082
+D207	doc_business_savings_accounts_automatic_sweep_program_002	Automatic Sweep: Setting Up Your Sweep Program	1	KU-POL-063
+D208	doc_business_savings_accounts_automatic_sweep_program_003	Automatic Sweep: Defining Excess Fund Thresholds	1	KU-POL-064
+D209	doc_business_savings_accounts_automatic_sweep_program_004	Automatic Sweep: Which Accounts Can Use Automatic Sweeps?	1	KU-POL-065
+D210	doc_business_savings_accounts_automatic_sweep_program_005	Automatic Sweep: Timing and Processing of Nightly Transfers	0	
+D211	doc_business_savings_accounts_automatic_sweep_program_006	Automatic Sweep: Pausing or Disabling Your Sweep Program	1	KU-POL-083
+D212	doc_business_savings_accounts_automatic_sweep_program_007	Automatic Sweep: Optimizing Cash Flow with Smart Sweeps	0	
+D213	doc_business_savings_accounts_automatic_sweep_program_008	Automatic Sweep: Minimum Balance Requirements and Limits	0	
+D214	doc_business_savings_accounts_bronze_saver_account_001	Business Bronze Saver: Complete Guide	2	KU-BSAV-BRONZE-SAVER-01,KU-BSAV-BRONZE-SAVER-06
+D215	doc_business_savings_accounts_bronze_saver_account_002	Bronze Saver Account specifications and requirements	1	KU-BSAV-BRONZE-SAVER-03
+D216	doc_business_savings_accounts_bronze_saver_account_003	Why am I being charged a fee on my Bronze Saver Account?	1	KU-BSAV-BRONZE-SAVER-01
+D217	doc_business_savings_accounts_bronze_saver_account_004	Bronze Saver Account: Interest payments and compounding	1	KU-BSAV-BRONZE-SAVER-02
+D218	doc_business_savings_accounts_bronze_saver_account_005	Bronze Saver Account: Mobile banking and deposit limits	1	KU-BSAV-BRONZE-SAVER-04
+D219	doc_business_savings_accounts_bronze_saver_account_006	Transferring funds to external banks: Bronze Saver	1	KU-BSAV-BRONZE-SAVER-05
+D220	doc_business_savings_accounts_bronze_saver_account_007	Bronze Saver Account: Adding authorized users to your account	0	
+D221	doc_business_savings_accounts_bronze_saver_account_008	Bronze Saver Account: Withdrawal limits explained	1	KU-BSAV-BRONZE-SAVER-01
+D222	doc_business_savings_accounts_diamond_vault_001	Diamond Vault Account: Complete Guide	2	KU-BSAV-DIAMOND-VAULT-01,KU-BSAV-DIAMOND-VAULT-02
+D223	doc_business_savings_accounts_diamond_vault_002	Diamond Vault Account: Private banking services	0	
+D224	doc_business_savings_accounts_diamond_vault_003	Diamond Vault Account: Wire transfers and fees	1	KU-BSAV-DIAMOND-VAULT-03
+D225	doc_business_savings_accounts_diamond_vault_004	Diamond Vault Account: Exclusive events and benefits	1	KU-BSAV-DIAMOND-VAULT-04
+D226	doc_business_savings_accounts_diamond_vault_005	Diamond Vault Account: Mobile banking and deposit limits	1	KU-BSAV-DIAMOND-VAULT-03
+D227	doc_business_savings_accounts_diamond_vault_006	Diamond Vault Account: Same-day transfers	0	
+D228	doc_business_savings_accounts_diamond_vault_007	Diamond Vault Account: Adding authorized users	1	KU-BSAV-DIAMOND-VAULT-05
+D229	doc_business_savings_accounts_diamond_vault_008	Diamond Vault Account: Business Credit Card APY Bonuses	1	KU-BSAV-DIAMOND-VAULT-06
+D230	doc_business_savings_accounts_emerald_saver_001	Emerald Saver Account: Complete Guide	2	KU-BSAV-EMERALD-SAVER-01,KU-BSAV-EMERALD-SAVER-02
+D231	doc_business_savings_accounts_emerald_saver_002	Emerald Saver Account: How your savings help the environment	1	KU-BSAV-EMERALD-SAVER-04
+D232	doc_business_savings_accounts_emerald_saver_003	Emerald Saver vs Green Account (savings): What is the difference?	1	KU-BSAV-EMERALD-SAVER-03
+D233	doc_business_savings_accounts_emerald_saver_004	Emerald Saver Account: Boosting your APY with eco-partner products	1	KU-BSAV-EMERALD-SAVER-05
+D234	doc_business_savings_accounts_emerald_saver_005	Emerald Saver Account: Mobile banking and deposit limits	2	KU-BSAV-EMERALD-SAVER-06,KU-BSAV-EMERALD-SAVER-07
+D235	doc_business_savings_accounts_emerald_saver_006	Emerald Saver Account: Transferring funds to external banks	0	
+D236	doc_business_savings_accounts_emerald_saver_007	Emerald Saver Account: Adding authorized users	0	
+D237	doc_business_savings_accounts_emerald_saver_008	Emerald Saver Account: Business Credit Card APY Bonuses	1	KU-BSAV-EMERALD-SAVER-05
+D238	doc_business_savings_accounts_gold_plus_saver_001	Gold Plus Saver Account: Complete Guide	3	KU-BSAV-GOLD-PLUS-SAVER-01,KU-BSAV-GOLD-PLUS-SAVER-02,KU-BSAV-GOLD-PLUS-SAVER-06
+D239	doc_business_savings_accounts_gold_plus_saver_002	Gold Plus Saver Account: Investment sweep integration	1	KU-BSAV-GOLD-PLUS-SAVER-03
+D240	doc_business_savings_accounts_gold_plus_saver_003	Gold Plus Saver Account: Priority support and quarterly reviews	0	
+D241	doc_business_savings_accounts_gold_plus_saver_004	Gold Plus Saver Account: Withdrawal limits	1	KU-BSAV-GOLD-PLUS-SAVER-01
+D242	doc_business_savings_accounts_gold_plus_saver_005	Gold Plus Saver Account: Mobile banking and deposit limits	2	KU-BSAV-GOLD-PLUS-SAVER-04,KU-BSAV-GOLD-PLUS-SAVER-05
+D243	doc_business_savings_accounts_gold_plus_saver_006	Gold Plus Saver Account: Transferring funds to external banks	1	KU-BSAV-GOLD-PLUS-SAVER-05
+D244	doc_business_savings_accounts_gold_plus_saver_007	Gold Plus Saver Account: Same-day ACH transfers	0	
+D245	doc_business_savings_accounts_gold_saver_account_001	Gold Saver Account: Understanding Tiered Interest Rates up to 3.25%	1	KU-BSAV-GOLD-SAVER-02
+D246	doc_business_savings_accounts_gold_saver_account_002	Gold Saver Account: How Automated Sweeps Work with Business Checking	1	KU-BSAV-GOLD-SAVER-03
+D247	doc_business_savings_accounts_gold_saver_account_003	Gold Saver Account: Optimizing Your Balance for Maximum Interest	1	KU-BSAV-GOLD-SAVER-02
+D248	doc_business_savings_accounts_gold_saver_account_004	Gold Saver Account: Integration with Business Checking	2	KU-BSAV-GOLD-SAVER-01,KU-BSAV-GOLD-SAVER-03
+D249	doc_business_savings_accounts_gold_saver_account_005	Gold Saver Account: Mobile banking and deposit limits	1	KU-BSAV-GOLD-SAVER-04
+D250	doc_business_savings_accounts_gold_saver_account_006	Gold Saver Account: Same-day ACH and wire transfers	0	
+D251	doc_business_savings_accounts_gold_saver_account_007	Gold Saver Account: Transferring funds to external banks	1	KU-BSAV-GOLD-SAVER-05
+D252	doc_business_savings_accounts_gold_saver_account_008	Gold Saver Account: Adding authorized users to your account	0	
+D253	doc_business_savings_accounts_gold_saver_account_009	Gold Saver Account: Business Credit Card APY Bonuses	1	KU-BSAV-GOLD-SAVER-06
+D254	doc_business_savings_accounts_joint_business_holders_+_user_roles_001	Joint Business Holders: Adding Multiple Account Owners	0	
+D255	doc_business_savings_accounts_joint_business_holders_+_user_roles_002	User Roles: Understanding Admin, Finance, and Auditor Access Levels	1	KU-POL-059
+D256	doc_business_savings_accounts_joint_business_holders_+_user_roles_003	User Roles: Setting Up and Managing User Permissions	1	KU-POL-060
+D257	doc_business_savings_accounts_joint_business_holders_+_user_roles_004	User Roles: What Can Each Role Access and Modify?	0	
+D258	doc_business_savings_accounts_joint_business_holders_+_user_roles_005	Joint Business Holders: Legal Requirements and Documentation	0	
+D259	doc_business_savings_accounts_joint_business_holders_+_user_roles_006	User Roles: Removing or Changing User Access	0	
+D260	doc_business_savings_accounts_joint_business_holders_+_user_roles_007	Joint Business Holders: Rights and Responsibilities of Each Holder	1	KU-POL-061
+D261	doc_business_savings_accounts_joint_business_holders_+_user_roles_008	User Roles: Best Practices for Access Management	0	
+D262	doc_business_savings_accounts_joint_business_holders_+_user_roles_009	User Roles: Audit Trail and Activity Monitoring by Role	1	KU-POL-062
+D263	doc_business_savings_accounts_platinum_reserve_account_001	Platinum Reserve Account: Enterprise Business Savings Overview	2	KU-BSAV-PLATINUM-RESERVE-01,KU-BSAV-PLATINUM-RESERVE-02
+D264	doc_business_savings_accounts_platinum_reserve_account_002	Platinum Reserve Account: Daily Interest Compounding Explained	0	
+D265	doc_business_savings_accounts_platinum_reserve_account_003	Platinum Reserve Account: Using the Liquidity Reporting Dashboard	0	
+D266	doc_business_savings_accounts_platinum_reserve_account_004	Platinum Reserve Account: Eligibility Requirements for Enterprises	1	KU-BSAV-PLATINUM-RESERVE-01
+D267	doc_business_savings_accounts_platinum_reserve_account_005	Platinum Reserve Account: Advanced Cash Flow Analytics and Reporting	1	KU-BSAV-PLATINUM-RESERVE-04
+D268	doc_business_savings_accounts_platinum_reserve_account_006	Platinum Reserve Account: Integration with Enterprise Treasury Tools	0	
+D269	doc_business_savings_accounts_platinum_reserve_account_007	Platinum Reserve Account: Same-day transfers and wire capabilities	1	KU-BSAV-PLATINUM-RESERVE-03
+D270	doc_business_savings_accounts_platinum_reserve_account_008	Platinum Reserve Account: Mobile banking and deposit limits	2	KU-BSAV-PLATINUM-RESERVE-01,KU-BSAV-PLATINUM-RESERVE-03
+D271	doc_business_savings_accounts_platinum_reserve_account_009	Platinum Reserve Account: Managing authorized users	1	KU-BSAV-PLATINUM-RESERVE-05
+D272	doc_business_savings_accounts_platinum_reserve_account_010	Platinum Reserve Account: Business Credit Card APY Bonuses	1	KU-BSAV-PLATINUM-RESERVE-06
+D273	doc_business_savings_accounts_silver_plus_saver_001	Silver Plus Saver Account: Complete Guide	3	KU-BSAV-SILVER-PLUS-SAVER-01,KU-BSAV-SILVER-PLUS-SAVER-02,KU-BSAV-SILVER-PLUS-SAVER-03
+D274	doc_business_savings_accounts_silver_plus_saver_002	Silver Plus Saver vs Silver Saver Account: What is the difference?	2	KU-BSAV-SILVER-PLUS-SAVER-01,KU-BSAV-SILVER-PLUS-SAVER-02
+D275	doc_business_savings_accounts_silver_plus_saver_003	Silver Plus Saver Account: Relationship bonuses explained	2	KU-BSAV-SILVER-PLUS-SAVER-01,KU-BSAV-SILVER-PLUS-SAVER-03
+D276	doc_business_savings_accounts_silver_plus_saver_004	Silver Plus Saver Account: Mobile banking and deposit limits	2	KU-BSAV-SILVER-PLUS-SAVER-04,KU-BSAV-SILVER-PLUS-SAVER-05
+D277	doc_business_savings_accounts_silver_plus_saver_005	Silver Plus Saver Account: Transferring funds to external banks	0	
+D278	doc_business_savings_accounts_silver_plus_saver_006	Silver Plus Saver Account: Same-day ACH and interest compounding	0	
+D279	doc_business_savings_accounts_silver_plus_saver_007	Silver Plus Saver Account: Adding authorized users	1	KU-BSAV-SILVER-PLUS-SAVER-06
+D280	doc_business_savings_accounts_silver_saver_account_001	Silver Saver Account: Higher Interest Rates for Larger Balances	2	KU-BSAV-SILVER-SAVER-02,KU-BSAV-SILVER-SAVER-03
+D281	doc_business_savings_accounts_silver_saver_account_002	Silver Saver Account: Understanding the $25K Balance Threshold	1	KU-BSAV-SILVER-SAVER-02
+D282	doc_business_savings_accounts_silver_saver_account_003	Silver Saver Account: What Happens If I Exceed Withdrawal Limits?	1	KU-BSAV-SILVER-SAVER-01
+D283	doc_business_savings_accounts_silver_saver_account_004	Silver Saver Account: Maximizing Your Interest Earnings	0	
+D284	doc_business_savings_accounts_silver_saver_account_005	Silver Saver Account: Upgrading from Bronze Saver	1	KU-BSAV-SILVER-SAVER-01
+D285	doc_business_savings_accounts_silver_saver_account_006	Silver Saver Account: Mobile banking and deposit limits	2	KU-BSAV-SILVER-SAVER-04,KU-BSAV-SILVER-SAVER-05
+D286	doc_business_savings_accounts_silver_saver_account_007	Silver Saver Account: Transferring funds to external banks	0	
+D287	doc_business_savings_accounts_silver_saver_account_008	Silver Saver Account: Adding authorized users	1	KU-BSAV-SILVER-SAVER-06
+D288	doc_buy_now_pay_later_bnpl_bronze_001	BNPL Bronze: How to Activate and Use Your Installment Plan	0	
+D289	doc_buy_now_pay_later_bnpl_bronze_002	BNPL Bronze: Understanding Your $500 Credit Limit and Minimum Purchase Amount	1	KU-BNPL-BRONZE-02
+D290	doc_buy_now_pay_later_bnpl_bronze_003	BNPL Bronze: 4 Installments Over 6 Weeks Explained	1	KU-BNPL-BRONZE-03
+D291	doc_buy_now_pay_later_bnpl_bronze_004	BNPL Bronze: Interest-Free Payments and Upfront Charge Percentage	0	
+D292	doc_buy_now_pay_later_bnpl_bronze_005	BNPL Bronze: Late Fees, Maximum Late Charges, and How to Avoid Them	1	KU-BNPL-BRONZE-04
+D293	doc_buy_now_pay_later_bnpl_bronze_006	BNPL Bronze: Eligible Purchases and Allowed Shopping Channels	0	
+D294	doc_buy_now_pay_later_bnpl_bronze_007	BNPL Bronze: Managing Multiple Active Plans on Your Account	0	
+D295	doc_buy_now_pay_later_bnpl_bronze_008	BNPL Bronze: Product Details, Terms, and Key Limits in USD	1	KU-BNPL-BRONZE-01
+D296	doc_buy_now_pay_later_bnpl_diamond_001	BNPL Diamond: Eligibility Segments and Minimum Spend Requirements Explained	1	KU-BNPL-DIAMOND-05
+D297	doc_buy_now_pay_later_bnpl_diamond_002	BNPL Diamond: Enterprise Revenue Criteria and High-Limit Qualification	1	KU-BNPL-DIAMOND-05
+D298	doc_buy_now_pay_later_bnpl_diamond_003	BNPL Diamond: Understanding Your Maximum BNPL Limit and Concurrent Plans	1	KU-BNPL-DIAMOND-04
+D299	doc_buy_now_pay_later_bnpl_diamond_004	BNPL Diamond: 12-Month Standard Term and Flexible Repayment Options	1	KU-BNPL-DIAMOND-01
+D300	doc_buy_now_pay_later_bnpl_diamond_005	BNPL Diamond: APR, Introductory Interest-Free Period, and Late Payment Fees	2	KU-BNPL-DIAMOND-02,KU-BNPL-DIAMOND-03
+D301	doc_buy_now_pay_later_bnpl_diamond_006	BNPL Diamond: Integrating with Accounting Tools and Supported Platforms	0	
+D302	doc_buy_now_pay_later_bnpl_diamond_007	BNPL Diamond: Concierge Dispute Support, Response Times, and What to Expect	1	KU-BNPL-DIAMOND-06
+D303	doc_buy_now_pay_later_bnpl_diamond_008	BNPL Diamond: How to Apply, Get Approved, and Start Using Your Plan	1	KU-BNPL-DIAMOND-05
+D304	doc_buy_now_pay_later_bnpl_gold_001	BNPL Gold: How to Apply and Get Started	0	
+D305	doc_buy_now_pay_later_bnpl_gold_002	BNPL Gold: Credit Limits and Eligibility Explained	1	KU-BNPL-GOLD-01
+D306	doc_buy_now_pay_later_bnpl_gold_003	BNPL Gold: Understanding Your 0% Intro APR and Standard APR	0	
+D307	doc_buy_now_pay_later_bnpl_gold_004	BNPL Gold: Using Auto-Debit and Setting Your Payment Date	0	
+D308	doc_buy_now_pay_later_bnpl_gold_005	BNPL Gold: Transaction Size Limits and Purchase Eligibility	0	
+D309	doc_buy_now_pay_later_bnpl_gold_006	BNPL Gold: Repayment Terms, Monthly Installments, and Plan Limits	1	KU-BNPL-GOLD-02
+D310	doc_buy_now_pay_later_bnpl_gold_007	BNPL Gold: Late Fees, Minimum Payments, and Avoiding Penalties	0	
+D311	doc_buy_now_pay_later_bnpl_gold_008	BNPL Gold: Business Eligibility and Using BNPL for Your Company	0	
+D312	doc_buy_now_pay_later_bnpl_management_dashboard_001	BNPL Management Dashboard: Viewing Your Total Active BNPL Plans and Balances	1	KU-POL-086
+D313	doc_buy_now_pay_later_bnpl_management_dashboard_002	BNPL Management Dashboard: Tracking Overdue Plans and Due Dates	0	
+D314	doc_buy_now_pay_later_bnpl_management_dashboard_003	BNPL Management Dashboard: Using Date Range Filters to See Upcoming Payments	0	
+D315	doc_buy_now_pay_later_bnpl_management_dashboard_004	BNPL Management Dashboard: Including or Excluding Closed BNPL Plans	0	
+D316	doc_buy_now_pay_later_bnpl_management_dashboard_005	BNPL Management Dashboard: How Early-Payment Rewards Work and When They Apply	1	KU-POL-087
+D317	doc_buy_now_pay_later_bnpl_management_dashboard_006	BNPL Management Dashboard: Understanding Reward Types, Rates, and Maximum Amounts	0	
+D318	doc_buy_now_pay_later_bnpl_management_dashboard_007	BNPL Management Dashboard: Viewing Projected Early-Payment Rewards	0	
+D319	doc_buy_now_pay_later_bnpl_management_dashboard_008	BNPL Management Dashboard: Sorting and Highlighting Plans for Better Tracking	0	
+D320	doc_buy_now_pay_later_bnpl_platinum_001	BNPL Platinum: How to Activate 6-Month Financing on Your Account	0	
+D321	doc_buy_now_pay_later_bnpl_platinum_002	BNPL Platinum: Understanding Your 6-Month Financing Term	1	KU-BNPL-PLATINUM-01
+D322	doc_buy_now_pay_later_bnpl_platinum_003	BNPL Platinum: How Your Variable APR Is Calculated (Indexes and Margins Explained)	0	
+D323	doc_buy_now_pay_later_bnpl_platinum_004	BNPL Platinum: Minimum and Maximum Purchase Amounts for Financing	0	
+D324	doc_buy_now_pay_later_bnpl_platinum_005	BNPL Platinum: Purchase Protection Coverage, Limits, and Eligibility Window	1	KU-BNPL-PLATINUM-02
+D325	doc_buy_now_pay_later_bnpl_platinum_006	BNPL Platinum: Late Fees, Due Dates, and How to Avoid Charges	0	
+D326	doc_buy_now_pay_later_bnpl_platinum_007	BNPL Platinum: Prepayment Rules, Penalties, and Paying Off Early	1	KU-BNPL-PLATINUM-03
+D327	doc_buy_now_pay_later_bnpl_platinum_008	BNPL Platinum: Determining Your APR Range Based on Credit Tier	0	
+D328	doc_buy_now_pay_later_bnpl_silver_001	BNPL Silver: How to Enable Buy Now, Pay Later on Your Account	0	
+D329	doc_buy_now_pay_later_bnpl_silver_002	BNPL Silver: Eligible Purchase Amounts and Transaction Limits	1	KU-BNPL-SILVER-01
+D330	doc_buy_now_pay_later_bnpl_silver_003	BNPL Silver: Choosing Your Installment Term and Payment Frequency	0	
+D331	doc_buy_now_pay_later_bnpl_silver_004	BNPL Silver: Interest, Processing Fees, and Total Cost Explained	1	KU-BNPL-SILVER-02
+D332	doc_buy_now_pay_later_bnpl_silver_005	BNPL Silver: Soft Credit Checks, Providers, and Inquiry Limits	0	
+D333	doc_buy_now_pay_later_bnpl_silver_006	BNPL Silver: Dynamic Repayment Reminders, Timing, and Channels	0	
+D334	doc_buy_now_pay_later_bnpl_silver_007	BNPL Silver: Late Payment Fees and What Happens If You Miss a Payment	0	
+D335	doc_buy_now_pay_later_bnpl_silver_008	BNPL Silver: Getting Started, Eligibility, and Common Questions	0	
+D336	doc_checking_accounts_blue_account_001	Blue Account at a glance	3	KU-CHK-BLUE-03,KU-CHK-BLUE-05,KU-CHK-BLUE-07
+D337	doc_checking_accounts_blue_account_002	Blue Account specifications and requirements	1	KU-CHK-BLUE-09
+D338	doc_checking_accounts_blue_account_003	Blue Account features and fees	5	KU-CHK-BLUE-01,KU-CHK-BLUE-02,KU-CHK-BLUE-04,KU-CHK-BLUE-08,KU-CHK-BLUE-11
+D339	doc_checking_accounts_blue_account_004	Setting up overdraft protection for your Blue Account	0	
+D340	doc_checking_accounts_blue_account_005	Understanding Blue Account overdraft fees	0	
+D341	doc_checking_accounts_blue_account_006	Blue Account: How overdraft transfer fees work	0	
+D342	doc_checking_accounts_blue_account_007	Blue Account: Managing your balance with low-balance alerts	0	
+D343	doc_checking_accounts_blue_account_008	Why am I being charged an overdraft fee on my Blue Account?	0	
+D344	doc_checking_accounts_blue_account_009	How do I avoid overdraft fees on my Blue Account?	0	
+D345	doc_checking_accounts_blue_account_010	FAQ: Blue Account	1	KU-CHK-BLUE-10
+D346	doc_checking_accounts_blue_account_011	Transferring funds to another bank	0	
+D347	doc_checking_accounts_blue_account_012	International ATM withdrawals for Blue Account	1	KU-CHK-BLUE-06
+D348	doc_checking_accounts_bluest_account_001	Bluest Account at a glance	4	KU-CHK-BLUEST-01,KU-CHK-BLUEST-02,KU-CHK-BLUEST-05,KU-CHK-BLUEST-06
+D349	doc_checking_accounts_bluest_account_002	Bluest Account specifications and requirements	2	KU-CHK-BLUEST-01,KU-CHK-BLUEST-07
+D350	doc_checking_accounts_bluest_account_003	Bluest Account exclusive benefits	6	KU-CHK-BLUEST-03,KU-CHK-BLUEST-04,KU-CHK-BLUEST-05,KU-CHK-BLUEST-08,KU-CHK-BLUEST-09,KU-CHK-BLUEST-10
+D351	doc_checking_accounts_bluest_account_004	Your dedicated personal banker	1	KU-CHK-BLUEST-10
+D352	doc_checking_accounts_bluest_account_005	Wire transfers for Bluest members	1	KU-CHK-BLUEST-05
+D353	doc_checking_accounts_bluest_account_006	What happens if my balance falls below the minimum?	1	KU-CHK-BLUEST-01
+D354	doc_checking_accounts_bluest_account_007	ATM fee rebates for Bluest	0	
+D355	doc_checking_accounts_bluest_account_008	Bluest vs. other checking accounts	0	
+D356	doc_checking_accounts_bluest_account_009	FAQ: Bluest Account	0	
+D357	doc_checking_accounts_bluest_account_010	Bluest Account: Out-of-network ATM fees	1	KU-CHK-BLUEST-03
+D358	doc_checking_accounts_checking_accounts_(general)_001	Welcome to Rho-Bank Checking	0	
+D359	doc_checking_accounts_checking_accounts_(general)_002	FAQ: Troubleshooting	1	KU-POL-076
+D360	doc_checking_accounts_checking_accounts_(general)_003	FAQ: Common Error Codes	0	
+D361	doc_checking_accounts_checking_accounts_(general)_004	What is an authorization hold?	1	KU-POL-074
+D362	doc_checking_accounts_checking_accounts_(general)_005	Direct deposits — setup and timing	1	KU-POL-077
+D363	doc_checking_accounts_checking_accounts_(general)_006	Why does my account have a lower balance than I expected or have a negative balance?	1	KU-POL-075
+D364	doc_checking_accounts_checking_accounts_(general)_007	I didn't receive my direct deposit	0	
+D365	doc_checking_accounts_checking_accounts_(general)_008	Why hasn't my direct deposit arrived yet?	0	
+D366	doc_checking_accounts_checking_accounts_(general)_009	Internal: Direct Deposit Delay Inquiries Protocol	1	KU-POL-032
+D367	doc_checking_accounts_dark_green_account_001	Dark Green Account at a glance	6	KU-CHK-DARK-GREEN-01,KU-CHK-DARK-GREEN-02,KU-CHK-DARK-GREEN-03,KU-CHK-DARK-GREEN-04,KU-CHK-DARK-GREEN-05,KU-CHK-DARK-GREEN-06
+D368	doc_checking_accounts_dark_green_account_002	Dark Green Account specifications and requirements	2	KU-CHK-DARK-GREEN-04,KU-CHK-DARK-GREEN-05
+D369	doc_checking_accounts_dark_green_account_003	Verifying your student enrollment	0	
+D370	doc_checking_accounts_dark_green_account_004	Earning rewards for good grades	2	KU-CHK-DARK-GREEN-06,KU-CHK-DARK-GREEN-07
+D371	doc_checking_accounts_dark_green_account_005	Student loan payment benefits	2	KU-CHK-DARK-GREEN-06,KU-CHK-DARK-GREEN-08
+D372	doc_checking_accounts_dark_green_account_006	Partner discounts for students	1	KU-CHK-DARK-GREEN-09
+D373	doc_checking_accounts_dark_green_account_007	Graduating from your Dark Green Account	0	
+D374	doc_checking_accounts_dark_green_account_008	Why was my Dark Green Account enrollment verification rejected?	0	
+D375	doc_checking_accounts_dark_green_account_009	FAQ: Dark Green Account	0	
+D376	doc_checking_accounts_dark_green_account_010	Dark Green Account Referral Program	1	KU-CHK-DARK-GREEN-08
+D377	doc_checking_accounts_evergreen_account_001	Evergreen Account at a glance	6	KU-CHK-EVERGREEN-02,KU-CHK-EVERGREEN-03,KU-CHK-EVERGREEN-04,KU-CHK-EVERGREEN-05,KU-CHK-EVERGREEN-06,KU-CHK-EVERGREEN-07
+D378	doc_checking_accounts_evergreen_account_002	Evergreen Account specifications and requirements	2	KU-CHK-EVERGREEN-01,KU-CHK-EVERGREEN-04
+D379	doc_checking_accounts_evergreen_account_003	How the tree-planting program works	0	
+D380	doc_checking_accounts_evergreen_account_004	Tracking your environmental impact	1	KU-CHK-EVERGREEN-05
+D381	doc_checking_accounts_evergreen_account_005	How Rho calculates carbon offsets	0	
+D382	doc_checking_accounts_evergreen_account_006	Eligibility and fees	1	KU-CHK-EVERGREEN-01
+D383	doc_checking_accounts_evergreen_account_007	FAQ: Evergreen Account	2	KU-CHK-EVERGREEN-04,KU-CHK-EVERGREEN-07
+D384	doc_checking_accounts_evergreen_account_008	Out-of-network ATM fees for Evergreen Account	1	KU-CHK-EVERGREEN-03
+D385	doc_checking_accounts_gold_years_account_001	Gold Years Account at a glance	6	KU-CHK-GOLD-YEARS-02,KU-CHK-GOLD-YEARS-03,KU-CHK-GOLD-YEARS-04,KU-CHK-GOLD-YEARS-05,KU-CHK-GOLD-YEARS-06,KU-CHK-GOLD-YEARS-07
+D386	doc_checking_accounts_gold_years_account_002	Gold Years Account specifications and requirements	3	KU-CHK-GOLD-YEARS-04,KU-CHK-GOLD-YEARS-05,KU-CHK-GOLD-YEARS-08
+D387	doc_checking_accounts_gold_years_account_003	Free checks and paper statements for seniors	0	
+D388	doc_checking_accounts_gold_years_account_004	Prescription discount program	0	
+D389	doc_checking_accounts_gold_years_account_005	Dedicated senior support services	0	
+D390	doc_checking_accounts_gold_years_account_006	Social Security direct deposit setup	1	KU-CHK-GOLD-YEARS-06
+D391	doc_checking_accounts_gold_years_account_007	Estate planning partner services	0	
+D392	doc_checking_accounts_gold_years_account_008	Why can't I open a Gold Years Account?	2	KU-CHK-GOLD-YEARS-01,KU-CHK-GOLD-YEARS-08
+D393	doc_checking_accounts_gold_years_account_009	FAQ: Gold Years Account	0	
+D394	doc_checking_accounts_gold_years_account_010	Gold Years Account Referral Program	1	KU-CHK-GOLD-YEARS-08
+D395	doc_checking_accounts_green_account_(checking)_001	Green Account (checking) at a glance	6	KU-CHK-GREEN-01,KU-CHK-GREEN-02,KU-CHK-GREEN-04,KU-CHK-GREEN-05,KU-CHK-GREEN-06,KU-CHK-GREEN-07
+D396	doc_checking_accounts_green_account_(checking)_002	Green Account (checking) specifications and requirements	2	KU-CHK-GREEN-01,KU-CHK-GREEN-05
+D397	doc_checking_accounts_green_account_(checking)_003	No-overdraft checking explained	1	KU-CHK-GREEN-03
+D398	doc_checking_accounts_green_account_(checking)_004	How Green Account (checking) prevents overdrafts	0	
+D399	doc_checking_accounts_green_account_(checking)_005	Managing your spending limit in a Green Account (checking)	0	
+D400	doc_checking_accounts_green_account_(checking)_006	Green Account (checking): What happens if a payment exceeds your balance?	0	
+D401	doc_checking_accounts_green_account_(checking)_007	Green Account (checking): Troubleshooting: declined transactions	0	
+D402	doc_checking_accounts_green_account_(checking)_008	Why was my Green Account (checking) transaction declined?	0	
+D403	doc_checking_accounts_green_account_(checking)_009	Why can't I overdraft my Green Account (checking)?	0	
+D404	doc_checking_accounts_green_account_(checking)_010	FAQ: Green Account (checking)	1	KU-CHK-GREEN-01
+D405	doc_checking_accounts_green_account_(checking)_011	Transferring funds to another bank	0	
+D406	doc_checking_accounts_green_account_(checking)_012	Foreign ATM fees for Green Account (checking)	2	KU-CHK-GREEN-04,KU-CHK-GREEN-05
+D407	doc_checking_accounts_green_fee-free_account_001	Green Fee-Free Account: Complete Guide and Table of Contents	0	
+D408	doc_checking_accounts_green_fee-free_account_002	Green Fee-Free Account — summary	2	KU-CHK-GREEN-FEE-FREE-01,KU-CHK-GREEN-FEE-FREE-08
+D409	doc_checking_accounts_green_fee-free_account_003	Green Fee-Free Account at a glance	3	KU-CHK-GREEN-FEE-FREE-02,KU-CHK-GREEN-FEE-FREE-03,KU-CHK-GREEN-FEE-FREE-05
+D410	doc_checking_accounts_green_fee-free_account_004	Green Fee-Free Account specifications and requirements	2	KU-CHK-GREEN-FEE-FREE-01,KU-CHK-GREEN-FEE-FREE-05
+D411	doc_checking_accounts_green_fee-free_account_005	Green Fee-Free Account features	5	KU-CHK-GREEN-FEE-FREE-01,KU-CHK-GREEN-FEE-FREE-04,KU-CHK-GREEN-FEE-FREE-05,KU-CHK-GREEN-FEE-FREE-06,KU-CHK-GREEN-FEE-FREE-08
+D412	doc_checking_accounts_green_fee-free_account_006	FAQ: Green Fee-Free Account	0	
+D413	doc_checking_accounts_green_fee-free_account_007	Green Fee-Free Account Referral Program	1	KU-CHK-GREEN-FEE-FREE-07
+D414	doc_checking_accounts_light_blue_account_001	Light Blue Account — summary	2	KU-CHK-LIGHT-BLUE-03,KU-CHK-LIGHT-BLUE-07
+D415	doc_checking_accounts_light_blue_account_002	Light Blue Account at a glance	2	KU-CHK-LIGHT-BLUE-02,KU-CHK-LIGHT-BLUE-05
+D416	doc_checking_accounts_light_blue_account_003	Light Blue Account specifications and requirements	1	KU-CHK-LIGHT-BLUE-05
+D417	doc_checking_accounts_light_blue_account_004	Light Blue Account features and fees	4	KU-CHK-LIGHT-BLUE-01,KU-CHK-LIGHT-BLUE-04,KU-CHK-LIGHT-BLUE-05,KU-CHK-LIGHT-BLUE-07
+D418	doc_checking_accounts_light_blue_account_005	FAQ: Light Blue Account	0	
+D419	doc_checking_accounts_light_blue_account_006	Foreign ATM withdrawal fees for Light Blue Account	1	KU-CHK-LIGHT-BLUE-04
+D420	doc_checking_accounts_light_blue_account_007	Light Blue Account Referral Program	1	KU-CHK-LIGHT-BLUE-06
+D421	doc_checking_accounts_light_green_account_001	Light Green Account at a glance	5	KU-CHK-LIGHT-GREEN-03,KU-CHK-LIGHT-GREEN-05,KU-CHK-LIGHT-GREEN-06,KU-CHK-LIGHT-GREEN-08,KU-CHK-LIGHT-GREEN-09
+D422	doc_checking_accounts_light_green_account_002	Light Green Account specifications and requirements	4	KU-CHK-LIGHT-GREEN-02,KU-CHK-LIGHT-GREEN-04,KU-CHK-LIGHT-GREEN-07,KU-CHK-LIGHT-GREEN-08
+D423	doc_checking_accounts_light_green_account_003	Who can open a Light Green Account?	1	KU-CHK-LIGHT-GREEN-01
+D424	doc_checking_accounts_light_green_account_004	Parent or guardian requirements	0	
+D425	doc_checking_accounts_light_green_account_005	Spending limits and safety features for minors	2	KU-CHK-LIGHT-GREEN-06,KU-CHK-LIGHT-GREEN-08
+D426	doc_checking_accounts_light_green_account_006	Teaching teens about saving and budgeting	0	
+D427	doc_checking_accounts_light_green_account_007	Adding funds to your teen's account	2	KU-CHK-LIGHT-GREEN-02,KU-CHK-LIGHT-GREEN-09
+D428	doc_checking_accounts_light_green_account_008	What happens when the primary account holder turns 25	0	
+D429	doc_checking_accounts_light_green_account_009	Monitoring transactions in a Light Green Account	0	
+D430	doc_checking_accounts_light_green_account_010	How to transition a Light Green Account to Blue or Green Account (checking)	0	
+D431	doc_checking_accounts_light_green_account_011	How do I remove spending limits on my teen's account?	0	
+D432	doc_checking_accounts_light_green_account_012	FAQ: Teen Checking Accounts	1	KU-CHK-LIGHT-GREEN-02
+D433	doc_checking_accounts_light_green_account_013	Understanding foreign ATM fees for teens	1	KU-CHK-LIGHT-GREEN-05
+D434	doc_checking_accounts_purple_account_001	Purple Account at a glance	4	KU-CHK-PURPLE-02,KU-CHK-PURPLE-03,KU-CHK-PURPLE-04,KU-CHK-PURPLE-06
+D435	doc_checking_accounts_purple_account_002	Purple Account specifications and requirements	1	KU-CHK-PURPLE-01
+D436	doc_checking_accounts_purple_account_003	No foreign transaction fees explained	2	KU-CHK-PURPLE-03,KU-CHK-PURPLE-08
+D437	doc_checking_accounts_purple_account_004	Using ATMs worldwide	2	KU-CHK-PURPLE-02,KU-CHK-PURPLE-04
+D438	doc_checking_accounts_purple_account_005	Multi-currency wallet features	0	
+D439	doc_checking_accounts_purple_account_006	Travel insurance benefits	1	KU-CHK-PURPLE-05
+D440	doc_checking_accounts_purple_account_007	Emergency card replacement while traveling	1	KU-CHK-PURPLE-08
+D441	doc_checking_accounts_purple_account_008	Airport lounge access	0	
+D442	doc_checking_accounts_purple_account_009	Currency conversion rates and timing	0	
+D443	doc_checking_accounts_purple_account_010	Why was my ATM fee not rebated?	0	
+D444	doc_checking_accounts_purple_account_011	FAQ: Purple Account	4	KU-CHK-PURPLE-01,KU-CHK-PURPLE-03,KU-CHK-PURPLE-04,KU-CHK-PURPLE-07
+D445	doc_checking_accounts_purple_account_012	Out-of-network ATM fees for Purple Account	1	KU-CHK-PURPLE-02
+D446	doc_credit_cards_bronze_rewards_card_001	Bronze Rewards Card: How to Apply and Get Started	4	KU-CARD-BRONZE-02,KU-CARD-BRONZE-03,KU-CARD-BRONZE-04,KU-CARD-BRONZE-05
+D447	doc_credit_cards_bronze_rewards_card_002	Bronze Rewards Card: Understanding Your 1% Cash Back Rewards	1	KU-CARD-BRONZE-01
+D448	doc_credit_cards_bronze_rewards_card_003	Bronze Rewards Card: When and How Are Cash Back Rewards Paid?	1	KU-CARD-BRONZE-01
+D449	doc_credit_cards_bronze_rewards_card_004	Bronze Rewards Card: Monthly Reporting Tools and Transaction Tracking	0	
+D450	doc_credit_cards_bronze_rewards_card_005	Bronze Rewards Card: Making Payments and Managing Your Balance	1	KU-CARD-BRONZE-02
+D451	doc_credit_cards_bronze_rewards_card_006	Bronze Rewards Card: Credit Limit and Spending Guidelines	1	KU-CARD-BRONZE-02
+D452	doc_credit_cards_bronze_rewards_card_007	Bronze Rewards Card: Redeeming Your Rewards and Cash Back Options	1	KU-CARD-BRONZE-01
+D453	doc_credit_cards_bronze_rewards_card_008	Bronze Rewards Card: New Customer Promo - 0% APR for the First Year	1	KU-CARD-BRONZE-05
+D454	doc_credit_cards_credit_card_account_logistics_001	How can I close a credit card account?	1	KU-POL-043
+D455	doc_credit_cards_credit_card_account_logistics_002	Internal: Processing Credit Card Account Closures	0	
+D456	doc_credit_cards_credit_card_account_logistics_003	Internal: Credit Card Retention Protocol	1	KU-POL-044
+D457	doc_credit_cards_credit_card_account_logistics_004	How can I request a CLI?	0	
+D458	doc_credit_cards_credit_card_account_logistics_005	CLI Eligibility Requirements by Card Tier	1	KU-POL-046
+D459	doc_credit_cards_credit_card_account_logistics_006	Internal: CLI Payment History and Approval Criteria	1	KU-POL-047
+D460	doc_credit_cards_credit_card_account_logistics_007	Internal: Processing CLI Approvals and Denials	0	
+D461	doc_credit_cards_credit_card_account_logistics_008	Internal: Downgrading a Credit Card to a No-Annual-Fee Card	1	KU-POL-045
+D462	doc_credit_cards_credit_card_account_logistics_009	Paying Off Credit Card Balance from Checking Account (Internal)	0	
+D463	doc_credit_cards_credit_card_replacements_001	How to Order a Replacement Credit Card (Internal)	1	KU-POL-048
+D464	doc_credit_cards_credit_card_replacements_002	Credit Card Replacement Shipping Options and Fees	0	
+D465	doc_credit_cards_credit_card_replacements_003	What Happens When You Order a Replacement Card	1	KU-POL-085
+D466	doc_credit_cards_credit_card_replacements_004	Why was your credit card replacement request rejected	1	KU-POL-049
+D467	doc_credit_cards_credit_card_replacements_005	Checking Pending Replacement Card Orders (Internal)	1	KU-POL-084
+D468	doc_credit_cards_credit_cards_(general)_001	Internal: Understanding Credit Card Referral Statuses.	1	KU-POL-088
+D469	doc_credit_cards_credit_cards_(general)_002	Credit Card Referral Offers and Restrictions	1	KU-POL-042
+D470	doc_credit_cards_credit_cards_(general)_003	Submitting a Cash Back Dispute (Internal)	1	KU-POL-053
+D471	doc_credit_cards_credit_cards_(general)_004	Applying Resolved Cash Back Dispute Corrections (Internal)	0	
+D472	doc_credit_cards_credit_cards_(general)_005	Credit Card Rewards Categories	1	KU-POL-055
+D473	doc_credit_cards_credit_cards_(general)_006	Internal: Credit Card Rewards - Points vs Cash Back Representation	1	KU-POL-056
+D474	doc_credit_cards_credit_cards_(general)_007	Credit Card Rewards Points Rounding Policy	1	KU-POL-057
+D475	doc_credit_cards_credit_cards_(general)_008	Credit Card Rewards Redemption Options	1	KU-POL-058
+D476	doc_credit_cards_credit_cards_(general)_009	Generating a Credit Card Referral Link (Internal)	0	
+D477	doc_credit_cards_credit_cards_(general)_010	Internal: Credit Card Purchase Decline Diagnostic Procedure	0	
+D478	doc_credit_cards_credit_cards_(general)_011	Internal: Backend Incident 11/13	1	KU-POL-072
+D479	doc_credit_cards_credit_cards_(general)_012	Internal: Backend Incident 11/14 - Erroneous Credit Bureau Reporting	1	KU-POL-073
+D480	doc_credit_cards_credit_cards_(general)_013	How to Find Your Rho-Bank Credit Card Numbers Online	0	
+D481	doc_credit_cards_credit_cards_(general)_014	Filing a Credit Card Transaction Dispute (Internal)	1	KU-POL-050
+D482	doc_credit_cards_credit_cards_(general)_015	Provisional Credit Eligibility Guidelines (Internal)	2	KU-POL-051,KU-POL-052
+D483	doc_credit_cards_credit_cards_(general)_016	Checking User Dispute History (Internal)	0	
+D484	doc_credit_cards_credit_cards_(general)_017	(Internal) Applying a Credit Card Statement Credit	1	KU-POL-054
+D485	doc_credit_cards_credit_cards_(general)_018	How to Dispute a Credit Card Transaction	0	
+D486	doc_credit_cards_credit_cards_(general)_019	Understanding Your Credit Card Rewards Categories	0	
+D487	doc_credit_cards_credit_cards_(general)_020	Refer a Friend to Rho-Bank and Earn Rewards	0	
+D488	doc_credit_cards_credit_cards_(general)_021	Think You're Missing Cash Back? Here's How to Get Help	0	
+D489	doc_credit_cards_credit_cards_(general)_022	What is Provisional Credit?	0	
+D490	doc_credit_cards_credit_cards_(general)_023	Having Trouble Making Purchases with Your Card?	0	
+D491	doc_credit_cards_credit_cards_(general)_024	Getting the Most from Your Credit Card Rewards	0	
+D492	doc_credit_cards_credit_cards_(general)_025	Request a Statement Credit or Fee Adjustment	0	
+D493	doc_credit_cards_crypto-cash_back_001	Crypto-Cash Back: Getting Started with Crypto Rewards	2	KU-CARD-CRYPTO-01,KU-CARD-CRYPTO-05
+D494	doc_credit_cards_crypto-cash_back_002	Crypto-Cash Back: How to Redeem Rewards in Your Crypto Wallet	1	KU-CARD-CRYPTO-04
+D495	doc_credit_cards_crypto-cash_back_003	Crypto-Cash Back: Supported Cryptocurrencies and Wallets	0	
+D496	doc_credit_cards_crypto-cash_back_004	Crypto-Cash Back: Linking Your Crypto Wallet to Your Account	0	
+D497	doc_credit_cards_crypto-cash_back_005	Crypto-Cash Back: Understanding Crypto Reward Conversion Rates	1	KU-CARD-CRYPTO-04
+D498	doc_credit_cards_crypto-cash_back_006	Crypto-Cash Back: Security and Safety of Crypto Redemptions	0	
+D499	doc_credit_cards_crypto-cash_back_007	Crypto-Cash Back: Tax Reporting for Cryptocurrency Rewards	0	
+D500	doc_credit_cards_crypto-cash_back_008	Crypto-Cash Back: Frequently Asked Questions About Crypto Rewards	2	KU-CARD-CRYPTO-02,KU-CARD-CRYPTO-04
+D501	doc_credit_cards_crypto-cash_back_009	Crypto-Cash Back: FAQ-2	2	KU-CARD-CRYPTO-02,KU-CARD-CRYPTO-03
+D502	doc_credit_cards_diamond_elite_card_001	Diamond Elite Card: Invitation-Only Membership - How to Qualify	1	KU-CARD-DIAMOND-ELITE-03
+D503	doc_credit_cards_diamond_elite_card_002	Diamond Elite Card: Getting Started with Your Elite Account	2	KU-CARD-DIAMOND-ELITE-02,KU-CARD-DIAMOND-ELITE-06
+D504	doc_credit_cards_diamond_elite_card_003	Diamond Elite Card: Earning 5% Cash Back on All Purchases	1	KU-CARD-DIAMOND-ELITE-01
+D505	doc_credit_cards_diamond_elite_card_004	Diamond Elite Card: Maximizing Your 5% Rewards on Every Transaction	0	
+D506	doc_credit_cards_diamond_elite_card_005	Diamond Elite Card: Premium Credit Limits and Account Management	1	KU-CARD-DIAMOND-ELITE-02
+D507	doc_credit_cards_diamond_elite_card_006	Diamond Elite Card: Understanding Your Annual Fee and Elite Benefits	1	KU-CARD-DIAMOND-ELITE-06
+D508	doc_credit_cards_diamond_elite_card_007	Diamond Elite Card: Exclusive Benefits and 24/7 Concierge Services	2	KU-CARD-DIAMOND-ELITE-04,KU-CARD-DIAMOND-ELITE-05
+D509	doc_credit_cards_diamond_elite_card_008	Diamond Elite Card: No Foreign Transaction Fees - Global Purchasing Power	0	
+D510	doc_credit_cards_diamond_elite_card_009	Diamond Elite Card: Invitation Promo Offer - Spend and Earn Rewards	2	KU-CARD-DIAMOND-ELITE-01,KU-CARD-DIAMOND-ELITE-06
+D511	doc_credit_cards_ecocard_001	EcoCard: Apply for a Sustainable Rewards Credit Card	3	KU-CARD-ECO-02,KU-CARD-ECO-03,KU-CARD-ECO-06
+D512	doc_credit_cards_ecocard_002	EcoCard: How to Earn Sustainability Points on Green Purchases	1	KU-CARD-ECO-01
+D513	doc_credit_cards_ecocard_003	EcoCard: Which Merchants and Purchases Qualify as Green?	0	
+D514	doc_credit_cards_ecocard_004	EcoCard: Exceptions and Exclusions	1	KU-CARD-ECO-05
+D515	doc_credit_cards_ecocard_005	EcoCard: Redeeming Sustainability Points for Rewards	2	KU-CARD-ECO-01,KU-CARD-ECO-04
+D516	doc_credit_cards_ecocard_006	EcoCard: Tracking Your Environmental Impact	0	
+D517	doc_credit_cards_ecocard_007	EcoCard: Partner Merchants and Eco-Friendly Shopping Guide	0	
+D518	doc_credit_cards_ecocard_008	EcoCard: Making Payments and Managing Your Account	2	KU-CARD-ECO-02,KU-CARD-ECO-06
+D519	doc_credit_cards_ecocard_009	EcoCard: New Customer Promo - Earn Bonus Sustainability Points	1	KU-CARD-ECO-06
+D520	doc_credit_cards_ecocard_010	EcoCard: New Customer Promo - 0% APR for the First Year	0	
+D521	doc_credit_cards_ecocard_011	EcoCard: Referral Program - Earn Rewards for Referring Friends	1	KU-CARD-ECO-07
+D522	doc_credit_cards_gold_rewards_card_001	Gold Rewards Card: Apply for a Premium Credit Card	5	KU-CARD-GOLD-01,KU-CARD-GOLD-02,KU-CARD-GOLD-03,KU-CARD-GOLD-04,KU-CARD-GOLD-05
+D523	doc_credit_cards_gold_rewards_card_002	Gold Rewards Card: Concierge Support Services - What's Included	1	KU-POL-078
+D524	doc_credit_cards_gold_rewards_card_003	Gold Rewards Card: How to Contact Your Dedicated Concierge	0	
+D525	doc_credit_cards_gold_rewards_card_004	Gold Rewards Card: No Foreign Transaction Fees - International Purchases Made Easy	0	
+D526	doc_credit_cards_gold_rewards_card_005	Gold Rewards Card: Managing Your Account and Payment Options	3	KU-CARD-GOLD-01,KU-CARD-GOLD-02,KU-POL-079
+D527	doc_credit_cards_platinum_rewards_card_001	Platinum Rewards Card: Getting Started with Your Platinum Account	4	KU-CARD-PLATINUM-02,KU-CARD-PLATINUM-03,KU-CARD-PLATINUM-04,KU-CARD-PLATINUM-06
+D528	doc_credit_cards_platinum_rewards_card_002	Platinum Rewards Card: Earning 4% Cash Back	1	KU-CARD-PLATINUM-01
+D529	doc_credit_cards_platinum_rewards_card_003	Platinum Rewards Card: Enhanced Fraud Protection Features Explained	1	KU-CARD-PLATINUM-05
+D530	doc_credit_cards_platinum_rewards_card_004	Platinum Rewards Card: What to Do If You Suspect Fraudulent Activity	0	
+D531	doc_credit_cards_platinum_rewards_card_005	Platinum Rewards Card: Free Virtual Cards - How to Create and Manage	0	
+D532	doc_credit_cards_platinum_rewards_card_006	Platinum Rewards Card: Using Virtual Cards for Online Shopping and Subscriptions	0	
+D533	doc_credit_cards_platinum_rewards_card_007	Platinum Rewards Card: Maximizing Your Premium Benefits and Rewards	3	KU-CARD-PLATINUM-01,KU-CARD-PLATINUM-05,KU-CARD-PLATINUM-07
+D534	doc_credit_cards_platinum_rewards_card_008	Platinum Rewards Card: Referral Program - Earn Rewards for Referring Friends	1	KU-CARD-PLATINUM-08
+D535	doc_credit_cards_platinum_rewards_card_009	Platinum Rewards Card: New Customer Promo - First Year Annual Fee Waived	0	
+D536	doc_credit_cards_platinum_rewards_card_010	Platinum Rewards Card: Rebate Eligibility and Calcluation	0	
+D537	doc_credit_cards_silver_rewards_card_001	Silver Rewards Card: Getting Started and Eligibility Requirements	6	KU-CARD-SILVER-01,KU-CARD-SILVER-02,KU-CARD-SILVER-03,KU-CARD-SILVER-04,KU-CARD-SILVER-05,KU-CARD-SILVER-06
+D538	doc_credit_cards_silver_rewards_card_002	Silver Rewards Card: How to Earn 4% Cash Back on Travel and Software Purchases	2	KU-CARD-SILVER-01,KU-CARD-SILVER-04
+D539	doc_credit_cards_silver_rewards_card_003	Silver Rewards Card: Which Travel Purchases Qualify for 4% Cash Back?	1	KU-CARD-SILVER-04
+D540	doc_credit_cards_silver_rewards_card_004	Silver Rewards Card: Software and SaaS Spending - Qualifying Categories	1	KU-CARD-SILVER-04
+D541	doc_credit_cards_silver_rewards_card_005	Silver Rewards Card: Understanding Your Included Travel Insurance Coverage	1	KU-CARD-SILVER-05
+D542	doc_credit_cards_silver_rewards_card_006	Silver Rewards Card: How to File a Travel Insurance Claim	0	
+D543	doc_credit_cards_silver_rewards_card_007	Silver Rewards Card: Making Payments and Managing Your Account	2	KU-CARD-SILVER-02,KU-CARD-SILVER-05
+D544	doc_credit_cards_silver_rewards_card_008	Silver Rewards Card: Maximizing Rewards on Business Travel and Tech Expenses	2	KU-CARD-SILVER-01,KU-CARD-SILVER-04
+D545	doc_credit_cards_silver_rewards_card_009	Silver Rewards Card: New Customer Promo - 0% APR for the First Year	2	KU-CARD-SILVER-02,KU-CARD-SILVER-06
+D546	doc_credit_cards_silver_rewards_card_010	Silver Rewards Card: New Customer Promo - $500 Statement Credit Signup Bonus	1	KU-CARD-SILVER-06
+D547	doc_credit_cards_silver_rewards_card_011	Silver Rewards Card: Referral Program - Earn Rewards for Referring Friends	1	KU-CARD-SILVER-07
+D548	doc_credit_cards_virtual_card_management_001	Virtual Card Management: Getting Started with Virtual Cards	2	KU-CARD-VIRTUAL-01,KU-CARD-VIRTUAL-02
+D549	doc_credit_cards_virtual_card_management_002	Virtual Card Management: How to Instantly Issue a Virtual Card	0	
+D550	doc_credit_cards_virtual_card_management_003	Virtual Card Management: Revoking and Canceling Virtual Cards	0	
+D551	doc_credit_cards_virtual_card_management_004	Virtual Card Management: Setting Up Team Spending Caps and Limits	1	KU-CARD-VIRTUAL-03
+D552	doc_credit_cards_virtual_card_management_005	Virtual Card Management: Creating One-Time Use Cards for Security	1	KU-POL-080
+D553	doc_credit_cards_virtual_card_management_006	Virtual Card Management: Managing Multiple Virtual Cards for Your Team	0	
+D554	doc_credit_cards_virtual_card_management_007	Virtual Card Management: Best Practices for Virtual Card Security	1	KU-POL-081
+D555	doc_credit_cards_virtual_card_management_008	Virtual Card Management: Tracking Virtual Card Transactions and Spending	1	KU-CARD-VIRTUAL-04
+D556	doc_customer_support_special_support_codes_001	Account Recovery Bypass Code (Internal)	0	
+D557	doc_everyone_pay_everyone_pay_001	Everyone Pay: Getting Started Guide	1	KU-EVERYONE-PAY-04
+D558	doc_everyone_pay_everyone_pay_002	What is Everyone Pay?	1	KU-EVERYONE-PAY-02
+D559	doc_everyone_pay_everyone_pay_003	How to send and receive money	1	KU-EVERYONE-PAY-02
+D560	doc_everyone_pay_everyone_pay_004	Adding and verifying contacts	0	
+D561	doc_everyone_pay_everyone_pay_005	Sending limits — per day and month	0	
+D562	doc_everyone_pay_everyone_pay_006	Payment processing times	1	KU-EVERYONE-PAY-02
+D563	doc_everyone_pay_everyone_pay_007	Canceling a payment	1	KU-EVERYONE-PAY-03
+D564	doc_everyone_pay_everyone_pay_008	Disputing a payment	0	
+D565	doc_everyone_pay_everyone_pay_009	Blocking and unblocking users	0	
+D566	doc_everyone_pay_everyone_pay_010	Common security questions for Everyone Pay	0	
+D567	doc_everyone_pay_everyone_pay_011	Why can't I send money to this contact?	0	
+D568	doc_everyone_pay_everyone_pay_012	Why was my Everyone Pay transaction declined?	0	
+D569	doc_everyone_pay_everyone_pay_013	Why is my payment still pending?	0	
+D570	doc_everyone_pay_everyone_pay_014	Why can't I cancel my payment?	0	
+D571	doc_everyone_pay_everyone_pay_015	FAQ: Everyone Pay	2	KU-EVERYONE-PAY-02,KU-EVERYONE-PAY-05
+D572	doc_everyone_pay_qr_transfers_001	QR Transfers: Complete Guide	2	KU-EVERYONE-PAY-05,KU-EVERYONE-PAY-06
+D573	doc_everyone_pay_qr_transfers_002	How QR transfers work	0	
+D574	doc_everyone_pay_qr_transfers_003	Scanning and sending payments	0	
+D575	doc_everyone_pay_qr_transfers_004	Troubleshooting: QR not scanning	0	
+D576	doc_everyone_pay_qr_transfers_005	Why isn't my QR code scanning?	0	
+D577	doc_everyone_pay_qr_transfers_006	Why did my QR transfer fail?	1	KU-EVERYONE-PAY-05
+D578	doc_everyone_pay_qr_transfers_007	Security tips for QR transfers	0	
+D579	doc_everyone_pay_scheduled_payments_001	Scheduled Payments: Complete Guide	1	KU-EVERYONE-PAY-06
+D580	doc_everyone_pay_scheduled_payments_002	Setting up recurring payments	0	
+D581	doc_everyone_pay_scheduled_payments_003	Editing or canceling a scheduled payment	0	
+D582	doc_everyone_pay_scheduled_payments_004	Using Everyone Pay for rent or allowance	0	
+D583	doc_everyone_pay_scheduled_payments_005	Troubleshooting: payment didn't go through	0	
+D584	doc_everyone_pay_scheduled_payments_006	Why didn't my scheduled payment go through?	0	
+D585	doc_everyone_pay_scheduled_payments_007	Why can't I edit my scheduled payment?	0	
+D586	doc_everyone_pay_scheduled_payments_008	How do I stop a recurring payment?	0	
+D587	doc_everyone_pay_sending_limits_001	Sending Limits: Complete Guide	1	KU-EVERYONE-PAY-01
+D588	doc_everyone_pay_sending_limits_002	Sending limits — per day and month	0	
+D589	doc_everyone_pay_sending_limits_003	What is Everyone Pay?	0	
+D590	doc_everyone_pay_sending_limits_004	Why did I reach my sending limit?	0	
+D591	doc_everyone_pay_sending_limits_005	How do I increase my Everyone Pay sending limit?	1	KU-EVERYONE-PAY-09
+D592	doc_everyone_pay_sending_limits_006	Why can't I send more than $500 per day?	0	
+D593	doc_everyone_pay_sending_limits_007	What's the difference between daily and monthly limits?	0	
+D594	doc_everyone_pay_split-the-bill_001	Split-the-Bill: Complete Guide	1	KU-EVERYONE-PAY-07
+D595	doc_everyone_pay_split-the-bill_002	Setting up a group payment	0	
+D596	doc_everyone_pay_split-the-bill_003	Managing group balances	0	
+D597	doc_everyone_pay_split-the-bill_004	Splitting restaurant or rent bills	1	KU-EVERYONE-PAY-07
+D598	doc_everyone_pay_split-the-bill_005	Troubleshooting: uncollected payments	0	
+D599	doc_everyone_pay_split-the-bill_006	Why hasn't my group member paid yet?	0	
+D600	doc_everyone_pay_split-the-bill_007	Why can't I create a split payment?	0	
+D601	doc_everyone_pay_split-the-bill_008	How do I remove someone from a split payment?	0	
+D602	doc_everyone_pay_user_blocking_001	User Blocking: Complete Guide	1	KU-EVERYONE-PAY-08
+D603	doc_everyone_pay_user_blocking_002	Blocking and unblocking users	1	KU-EVERYONE-PAY-08
+D604	doc_everyone_pay_user_blocking_003	Common security questions for Everyone Pay	0	
+D605	doc_everyone_pay_user_blocking_004	Why can't I block this user?	1	KU-EVERYONE-PAY-08
+D606	doc_everyone_pay_user_blocking_005	How do I unblock someone I previously blocked?	0	
+D607	doc_everyone_pay_user_blocking_006	Can blocked users still send me payment requests?	0	
+D608	doc_personal_subscriptions_rho_bank_plus_001	Rho Bank Plus: Premium Membership Overview and Benefits	2	KU-RHO-BANK-PLUS-01,KU-RHO-BANK-PLUS-02
+D609	doc_personal_subscriptions_rho_bank_plus_002	Rho Bank Plus: Margin Lending Guide and Interest Rates	2	KU-RHO-BANK-PLUS-03,KU-RHO-BANK-PLUS-04
+D610	doc_savings_accounts_bronze_account_001	Bronze Savings Account: Complete Guide	1	KU-SAV-BRONZE-02
+D611	doc_savings_accounts_bronze_account_002	Bronze Account — summary	0	
+D612	doc_savings_accounts_bronze_account_003	Bronze Account specifications and requirements	0	
+D613	doc_savings_accounts_bronze_account_004	How to avoid monthly fees	1	KU-SAV-BRONZE-01
+D614	doc_savings_accounts_bronze_account_005	Why am I being charged a fee on my Bronze Account?	2	KU-SAV-BRONZE-03,KU-SAV-BRONZE-04
+D615	doc_savings_accounts_bronze_account_006	Bronze Account: Why did my interest rate change?	1	KU-SAV-BRONZE-07
+D616	doc_savings_accounts_bronze_account_007	Bronze Account: Getting interest payments	1	KU-SAV-BRONZE-07
+D617	doc_savings_accounts_bronze_account_008	Bronze Account: Mobile banking and deposit limits	2	KU-SAV-BRONZE-05,KU-SAV-BRONZE-06
+D618	doc_savings_accounts_bronze_account_009	Transferring funds to external banks: Bronze Accounts	0	
+D619	doc_savings_accounts_diamond_elite_account_001	Diamond Elite Savings Account: Complete Guide	3	KU-SAV-DIAMOND-ELITE-02,KU-SAV-DIAMOND-ELITE-03,KU-SAV-DIAMOND-ELITE-04
+D620	doc_savings_accounts_diamond_elite_account_002	Diamond Elite Account — summary	1	KU-SAV-DIAMOND-ELITE-02
+D621	doc_savings_accounts_diamond_elite_account_003	Diamond Elite Account specifications and requirements	2	KU-SAV-DIAMOND-ELITE-02,KU-SAV-DIAMOND-ELITE-04
+D622	doc_savings_accounts_diamond_elite_account_004	How to receive a Diamond Elite invitation	2	KU-SAV-DIAMOND-ELITE-01,KU-SAV-DIAMOND-ELITE-02
+D623	doc_savings_accounts_diamond_elite_account_005	Private banking services for Diamond Elite members	1	KU-SAV-DIAMOND-ELITE-05
+D624	doc_savings_accounts_diamond_elite_account_006	Diamond Elite: Investment advisory and wealth management	0	
+D625	doc_savings_accounts_diamond_elite_account_007	Diamond Elite: Exclusive events and experiences	0	
+D626	doc_savings_accounts_diamond_elite_account_008	Why was my Diamond Elite application declined?	0	
+D627	doc_savings_accounts_diamond_elite_account_009	FAQ: Diamond Elite Account	0	
+D628	doc_savings_accounts_diamond_elite_account_010	Diamond Elite Account: How is interest calculated and when is it paid?	0	
+D629	doc_savings_accounts_diamond_elite_account_011	Diamond Elite Account: Credit Card APY Bonuses	1	KU-SAV-DIAMOND-ELITE-06
+D630	doc_savings_accounts_gold_account_001	Gold Savings Account: Complete Guide	2	KU-SAV-GOLD-01,KU-SAV-GOLD-02
+D631	doc_savings_accounts_gold_account_002	Gold Account at a glance	0	
+D632	doc_savings_accounts_gold_account_003	Gold Account specifications and requirements	2	KU-SAV-GOLD-01,KU-SAV-GOLD-05
+D633	doc_savings_accounts_gold_account_004	Gold Account: High-yield savings explained	0	
+D634	doc_savings_accounts_gold_account_005	Gold Account: No-transfer-fee advantage	0	
+D635	doc_savings_accounts_gold_account_006	Gold Account: Transferring funds between accounts instantly	0	
+D636	doc_savings_accounts_gold_account_007	Troubleshooting: transfer delays	0	
+D637	doc_savings_accounts_gold_account_008	Why was I charged a transfer fee on my Gold Account?	0	
+D638	doc_savings_accounts_gold_account_009	Why don't I qualify for the highest interest rate?	0	
+D639	doc_savings_accounts_gold_account_010	Gold Account: How is interest calculated and when is it paid?	0	
+D640	doc_savings_accounts_gold_account_011	Gold Account: Mobile banking and deposit limits	2	KU-SAV-GOLD-03,KU-SAV-GOLD-04
+D641	doc_savings_accounts_gold_account_012	Gold Account: Transferring funds to external banks	0	
+D642	doc_savings_accounts_gold_account_013	Gold Account: Gold Rewards Card holder benefits	3	KU-SAV-GOLD-01,KU-SAV-GOLD-06,KU-SAV-GOLD-07
+D643	doc_savings_accounts_gold_account_014	Gold Account: Credit Card APY Bonuses	1	KU-SAV-GOLD-06
+D644	doc_savings_accounts_gold_plus_account_001	Gold Plus Account specifications and requirements	1	KU-SAV-GOLD-PLUS-01
+D645	doc_savings_accounts_gold_plus_account_002	Gold Plus: Differences from Gold Account	1	KU-SAV-GOLD-PLUS-02
+D646	doc_savings_accounts_gold_plus_account_003	Gold Plus: Investment sweep feature explained	1	KU-SAV-GOLD-PLUS-03
+D647	doc_savings_accounts_gold_plus_account_004	Gold Plus: Exclusive perks and features	1	KU-SAV-GOLD-PLUS-06
+D648	doc_savings_accounts_gold_plus_account_005	FAQ: Gold Plus Account	1	KU-SAV-GOLD-PLUS-01
+D649	doc_savings_accounts_gold_plus_account_006	Gold Plus Account: How is interest calculated and when is it paid?	0	
+D650	doc_savings_accounts_gold_plus_account_007	Gold Plus Account: Mobile banking and deposit limits	1	KU-SAV-GOLD-PLUS-04
+D651	doc_savings_accounts_gold_plus_account_008	Gold Plus Account: Transferring funds to external banks	1	KU-SAV-GOLD-PLUS-05
+D652	doc_savings_accounts_gold_plus_account_009	Gold Plus Account: Credit Card APY Bonuses	1	KU-SAV-GOLD-PLUS-07
+D653	doc_savings_accounts_green_account_(savings)_001	Green Account (savings) specifications and requirements	1	KU-SAV-GREEN-01
+D654	doc_savings_accounts_green_account_(savings)_002	Green Account (savings): How your savings help the environment	1	KU-SAV-GREEN-06
+D655	doc_savings_accounts_green_account_(savings)_003	Green Account (savings): Pairing with EcoCard for bonus APY	2	KU-SAV-GREEN-02,KU-SAV-GREEN-07
+D656	doc_savings_accounts_green_account_(savings)_004	Green Account (savings): Why is paperless required?	1	KU-SAV-GREEN-03
+D657	doc_savings_accounts_green_account_(savings)_005	FAQ: Green Account (savings)	0	
+D658	doc_savings_accounts_green_account_(savings)_006	Green Account (savings): How is interest calculated and when is it paid?	0	
+D659	doc_savings_accounts_green_account_(savings)_007	Green Account (savings): Mobile banking and deposit limits	2	KU-SAV-GREEN-04,KU-SAV-GREEN-05
+D660	doc_savings_accounts_green_account_(savings)_008	Green Account (savings): Transferring funds to external banks	0	
+D661	doc_savings_accounts_green_account_(savings)_009	Green Account (savings): EcoCard holder exclusive benefits	1	KU-SAV-GREEN-07
+D662	doc_savings_accounts_platinum_account_001	Platinum Savings Account: Complete Guide	1	KU-SAV-PLATINUM-01
+D663	doc_savings_accounts_platinum_account_002	Platinum Account at a glance	0	
+D664	doc_savings_accounts_platinum_account_003	Platinum Account specifications and requirements	2	KU-SAV-PLATINUM-01,KU-SAV-PLATINUM-03
+D665	doc_savings_accounts_platinum_account_004	Concierge banking services explained	1	KU-SAV-PLATINUM-06
+D666	doc_savings_accounts_platinum_account_005	Extended FDIC insurance for high-balance accounts	1	KU-SAV-PLATINUM-05
+D667	doc_savings_accounts_platinum_account_006	Why don't I qualify for Platinum Account benefits?	0	
+D668	doc_savings_accounts_platinum_account_007	Platinum Account: How is interest calculated and when is it paid?	1	KU-SAV-PLATINUM-02
+D669	doc_savings_accounts_platinum_account_008	Platinum Account: Mobile banking and deposit limits	1	KU-SAV-PLATINUM-04
+D670	doc_savings_accounts_platinum_account_009	Platinum Account: Same-day external transfers	0	
+D671	doc_savings_accounts_platinum_account_010	Platinum Account: Credit Card APY Bonuses	1	KU-SAV-PLATINUM-07
+D672	doc_savings_accounts_platinum_plus_account_001	Platinum Plus Account specifications and requirements	1	KU-SAV-PLATINUM-PLUS-01
+D673	doc_savings_accounts_platinum_plus_account_002	Platinum Plus: Differences from Platinum Account	2	KU-SAV-PLATINUM-PLUS-02,KU-SAV-PLATINUM-PLUS-06
+D674	doc_savings_accounts_platinum_plus_account_003	Platinum Plus: Wealth management services	1	KU-SAV-PLATINUM-PLUS-05
+D675	doc_savings_accounts_platinum_plus_account_004	Platinum Plus: Exclusive perks and features	1	KU-SAV-PLATINUM-PLUS-05
+D676	doc_savings_accounts_platinum_plus_account_005	FAQ: Platinum Plus Account	1	KU-SAV-PLATINUM-PLUS-01
+D677	doc_savings_accounts_platinum_plus_account_006	Platinum Plus Account: How is interest calculated and when is it paid?	0	
+D678	doc_savings_accounts_platinum_plus_account_007	Platinum Plus Account: Mobile banking and deposit limits	2	KU-SAV-PLATINUM-PLUS-03,KU-SAV-PLATINUM-PLUS-04
+D679	doc_savings_accounts_platinum_plus_account_008	Platinum Plus Account: Same-day external transfers	1	KU-SAV-PLATINUM-PLUS-03
+D680	doc_savings_accounts_platinum_plus_account_009	Platinum Plus Account: Credit Card APY Bonuses	1	KU-SAV-PLATINUM-PLUS-06
+D681	doc_savings_accounts_silver_account_001	Silver Account specifications and requirements	0	
+D682	doc_savings_accounts_silver_account_002	Linking Silver Account with a Rho checking account	1	KU-SAV-SILVER-06
+D683	doc_savings_accounts_silver_account_003	Interest-rate tiers explained	1	KU-SAV-SILVER-02
+D684	doc_savings_accounts_silver_account_004	Why don't I qualify for Silver Account benefits?	0	
+D685	doc_savings_accounts_silver_account_005	FAQ: Silver Account	4	KU-SAV-SILVER-01,KU-SAV-SILVER-02,KU-SAV-SILVER-05,KU-SAV-SILVER-06
+D686	doc_savings_accounts_silver_account_006	Silver Account: How is interest calculated and when is it paid?	2	KU-SAV-SILVER-02,KU-SAV-SILVER-06
+D687	doc_savings_accounts_silver_account_007	Silver Account: Mobile banking and deposit limits	2	KU-SAV-SILVER-03,KU-SAV-SILVER-04
+D688	doc_savings_accounts_silver_account_008	Silver Account: Transferring funds to external banks	0	
+D689	doc_savings_accounts_silver_account_009	Silver Account: Platinum Rewards Card holder benefits	1	KU-SAV-SILVER-06
+D690	doc_savings_accounts_silver_plus_account_001	Silver Plus Account specifications and requirements	2	KU-SAV-SILVER-PLUS-01,KU-SAV-SILVER-PLUS-02
+D691	doc_savings_accounts_silver_plus_account_002	Silver Plus: Differences from Silver Account	2	KU-SAV-SILVER-PLUS-01,KU-SAV-SILVER-PLUS-02
+D692	doc_savings_accounts_silver_plus_account_003	Silver Plus: ATM fee rebate program	1	KU-SAV-SILVER-PLUS-06
+D693	doc_savings_accounts_silver_plus_account_004	Silver Plus: Exclusive perks and features	1	KU-SAV-SILVER-PLUS-03
+D694	doc_savings_accounts_silver_plus_account_005	FAQ: Silver Plus Account	1	KU-SAV-SILVER-PLUS-01
+D695	doc_savings_accounts_silver_plus_account_006	Silver Plus Account: How is interest calculated and when is it paid?	1	KU-SAV-SILVER-PLUS-02
+D696	doc_savings_accounts_silver_plus_account_007	Silver Plus Account: Mobile banking and deposit limits	2	KU-SAV-SILVER-PLUS-04,KU-SAV-SILVER-PLUS-05
+D697	doc_savings_accounts_silver_plus_account_008	Silver Plus Account: Transferring funds to external banks	0	
+D698	doc_savings_accounts_silver_plus_account_009	Silver Plus Account: Credit Card APY Bonuses	1	KU-SAV-SILVER-PLUS-07

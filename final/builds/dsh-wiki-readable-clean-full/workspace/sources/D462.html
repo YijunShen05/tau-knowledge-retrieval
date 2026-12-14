@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paying Off Credit Card Balance from Checking Account (Internal) — doc_credit_cards_credit_card_account_logistics_009</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Paying Off Credit Card Balance from Checking Account (Internal)</h1><p>doc_credit_cards_credit_card_account_logistics_009</p><section id="s1"><h2>Purpose</h2><p><span class="sid">S2003</span></p><p>When a customer needs to pay off their credit card balance using funds from their Rho-Bank checking account, you can process the payment directly.</p>
+</section><section id="s2"><h2>Prerequisites</h2><p><span class="sid">S2004</span></p><ol>
+<li>Verify the customer's identity using standard procedures.</li>
+<li>Confirm the customer has a Rho-Bank checking account with sufficient funds to cover the payment amount.</li>
+<li>Look up both the checking account and credit card account to obtain account IDs and verify balances.</li>
+</ol>
+</section><section id="s3"><h2>Process</h2><p><span class="sid">S2005</span></p><ol>
+<li>Verify the customer's identity.</li>
+<li>Look up the customer's checking account to confirm sufficient funds.</li>
+<li>Look up the customer's credit card account to confirm the outstanding balance.</li>
+<li>Confirm the payment amount with the customer and obtain authorization to transfer.</li>
+<li>Unlock the pay_credit_card_from_checking_9182 tool using unlock_discoverable_agent_tool.</li>
+<li>Call the tool using call_discoverable_agent_tool with the required arguments listed below.</li>
+</ol>
+</section><section id="s4"><h2>Tool Arguments for pay_credit_card_from_checking_9182</h2><p><span class="sid">S2006</span></p><ul>
+<li>user_id (string, required): The customer's unique identifier in the system.</li>
+<li>checking_account_id (string, required): The ID of the Rho-Bank checking account to debit.</li>
+<li>credit_card_account_id (string, required): The ID of the credit card account to credit.</li>
+<li>amount (float, required): The payment amount in dollars. Must be positive and cannot exceed the checking account balance or the credit card outstanding balance.</li>
+</ul>
+<p>The tool will debit the specified amount from the checking account and reduce the credit card balance by the same amount. A confirmation will include the new balances for both accounts.</p>
+</section><section id="s5"><h2>Instructions for Passing the Tool</h2><p><span class="sid">S2007</span></p><ul>
+<li>Use unlock_discoverable_agent_tool to enable pay_credit_card_from_checking_9182 for the session.</li>
+<li>Then pass the arguments via call_discoverable_agent_tool exactly as listed above, ensuring the account IDs and user_id match the authenticated customer and the amount is authorized.</li>
+</ul>
+</section></body></html>

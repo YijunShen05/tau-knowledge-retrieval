@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: ATM Dispute Special Procedures — doc_bank_accounts_bank_accounts_(general)_033</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: ATM Dispute Special Procedures</h1><p>doc_bank_accounts_bank_accounts_(general)_033</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0121</span></p><p>ATM-related disputes have unique requirements based on whether the ATM is Rho-Bank owned or a third-party ATM.</p>
+<p><strong>Rho-Bank ATM Disputes:</strong></p>
+<p>For transactions at Rho-Bank branded ATMs, we have access to internal records and can expedite investigation.</p>
+<ol>
+<li>
+<p><strong>Cash Discrepancy (machine dispensed wrong amount or no cash):</strong></p>
+<ul>
+<li>View recent transactions on the corresponding checking accounts to pull ATM journal records for the transaction</li>
+<li>Compare journal record to customer claim</li>
+<li>If discrepancy confirmed, provisional credit is issued immediately (no waiting period)</li>
+<li>If journal shows correct amount dispensed, inform customer the claim cannot be validated but they may still file a formal dispute</li>
+</ul>
+</li>
+<li>
+<p><strong>Deposit Not Credited:</strong></p>
+<ul>
+<li>Use get_atm_deposit_images_8473 to retrieve envelope/check images</li>
+<li>Compare to expected deposit amount</li>
+<li>Deposit disputes may take up to 45 days due to physical verification needs</li>
+</ul>
+</li>
+<li>
+<p><strong>Card Retained by ATM:</strong></p>
+<ul>
+<li>If Rho-Bank ATM, card can be retrieved from branch within 3 business days</li>
+<li>Offer to either retrieve card OR close old card and order replacement</li>
+<li>No dispute needed unless there are also unauthorized transactions</li>
+</ul>
+</li>
+</ol>
+<p><strong>Third-Party ATM Disputes:</strong></p>
+<p>For transactions at non-Rho-Bank ATMs (Allpoint network, bank partners, or independent ATMs):</p>
+<ol>
+<li>We must submit a chargeback request to the ATM owner/network</li>
+<li>Investigation timeline extends to 90 days</li>
+<li>Provisional credit is still required within 10 business days</li>
+<li>Customer may be asked to sign an affidavit if disputed amount exceeds $200</li>
+</ol>
+<p><strong>ATM Affidavit Requirement:</strong></p>
+<p>For ATM cash discrepancy disputes exceeding $200, the customer must sign an Electronic Fund Transfer Error Resolution Affidavit. Inform the customer:</p>
+<ul>
+<li>An affidavit will be emailed to their registered email address</li>
+<li>They have 10 business days to sign and return it</li>
+<li>Failure to return the affidavit may result in denial of the claim</li>
+<li>Signing a false affidavit is a federal offense</li>
+</ul>
+</section></body></html>

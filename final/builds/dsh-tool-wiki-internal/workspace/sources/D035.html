@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Checking Debit Card Dispute Status — doc_bank_accounts_bank_accounts_(general)_035</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Checking Debit Card Dispute Status</h1><p>doc_bank_accounts_bank_accounts_(general)_035</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0123</span></p><p>To retrieve a customer's debit card dispute history and check the status of open disputes, use the get_debit_dispute_status_7483 tool.</p>
+<p><strong>Tool: get_debit_dispute_status_7483(user_id: str)</strong></p>
+<p>Returns a list of all debit card disputes filed by the customer, including:</p>
+<ul>
+<li>dispute_id: Unique identifier for the dispute</li>
+<li>transaction_id: The disputed transaction</li>
+<li>account_id: The checking account involved</li>
+<li>dispute_category: Type of dispute</li>
+<li>disputed_amount: Amount in dispute</li>
+<li>filing_date: When the dispute was filed</li>
+<li>status: Current status (see below)</li>
+<li>provisional_credit_issued: Boolean</li>
+<li>provisional_credit_amount: Amount of provisional credit if issued</li>
+<li>provisional_credit_date: Date provisional credit was applied</li>
+<li>expected_resolution_date: Estimated completion date</li>
+<li>resolution: Final outcome (if resolved)</li>
+<li>resolution_date: Date of resolution (if resolved)</li>
+</ul>
+<p><strong>Dispute Statuses:</strong></p>
+<ul>
+<li>OPEN: Dispute filed, investigation in progress</li>
+<li>PENDING_DOCUMENTATION: Waiting for customer to provide additional documentation (affidavit, police report, etc.)</li>
+<li>UNDER_REVIEW: Investigation complete, under final review</li>
+<li>PROVISIONAL_CREDIT_ISSUED: Provisional credit applied, investigation ongoing</li>
+<li>RESOLVED_CUSTOMER_FAVOR: Dispute resolved in customer's favor, credit is permanent</li>
+<li>RESOLVED_BANK_FAVOR: Investigation found transaction was valid, no credit issued</li>
+<li>RESOLVED_PARTIAL: Partial credit issued</li>
+<li>PROVISIONAL_REVERSED: Provisional credit was reversed after investigation</li>
+<li>CLOSED_NO_RESPONSE: Closed due to customer not providing required documentation</li>
+</ul>
+<p><strong>Timeline Monitoring:</strong>
+When checking dispute status, verify that regulatory timelines are being met:</p>
+<ul>
+<li>Provisional credit should be issued within 10 days (20 for new accounts)</li>
+<li>Investigation should complete within 45 days (90 for international/POS)</li>
+</ul>
+<p>If a dispute appears to be exceeding timelines, escalate to a supervisor.</p>
+</section></body></html>

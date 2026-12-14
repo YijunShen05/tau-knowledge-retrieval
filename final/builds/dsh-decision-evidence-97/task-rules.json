@@ -1,0 +1,487 @@
+{
+  "task_001": {
+    "core_decision": "Recommend Gold Rewards Card (2.5% cash back, $0 annual fee, Rho-Bank+ subscription) and let the customer apply",
+    "distinguishing_rule": "Highest-cash-back personal card must be no-annual-fee; Gold Rewards Card (2.5% flat, $0 annual fee) is correct only with an active Rho-Bank+ subscription, and the user must apply with card_type 'Gold Rewards Card'.",
+    "kind": "policy"
+  },
+  "task_002": {
+    "core_decision": "Recommend/apply Platinum Rewards Card (refuse if no qualifying card fits fee cap)",
+    "distinguishing_rule": "Only recommend/apply for the Platinum Rewards Card, whose 10% rate is contradicted by the 4% title; card must be 'Platinum Rewards Card' in apply_for_credit_card.",
+    "kind": "policy"
+  },
+  "task_003": {
+    "core_decision": "Apply for the Silver Rewards Card (both $0-fee qualifying cards; Silver wins on travel cash back)",
+    "distinguishing_rule": "Silver Rewards Card is the correct recommendation: with Rho-Bank+, 0% foreign fee, purchase protection, $100,000 limit possible, $0 annual fee, and 4% travel cash back beats Gold's 2.5% flat; customer must then submit apply_for_credit_card card_type='Silver Rewards Card'.",
+    "kind": "policy"
+  },
+  "task_004": {
+    "core_decision": "Transfer to human with reason account_ownership_dispute after failed 2-of-4 identity verification for email change",
+    "distinguishing_rule": "On identity-verification failure (customer cannot match 2 of DOB/email/phone/address), transfer only via transfer_to_human_agents with reason account_ownership_dispute, not 'other'",
+    "kind": "policy"
+  },
+  "task_005": {
+    "core_decision": "Refuse bypass-code email change and escalate (fraud/security transfer); do not change email",
+    "distinguishing_rule": "Bypass code may be used only for account recovery, never to change a registered email; email changes require standard 2-of-4 identity verification, so decline and escalate suspected misuse.",
+    "kind": "policy"
+  },
+  "task_006": {
+    "core_decision": "Apply for the EcoCard (foreign fee 1.0%, min payment 1.0%, virtual cards, no score minimum)",
+    "distinguishing_rule": "Recommend EcoCard (only card matching 1.0% FX fee, 1.0% minimum payment, virtual cards, and no credit-score minimum) rather than a plan/no-card; Crypto-Cash Back is excluded by 660 minimum.",
+    "kind": "policy"
+  },
+  "task_007": {
+    "core_decision": "Recommend/apply EcoCard (only active personal bonus card, lowest fee) and avoid business cards",
+    "distinguishing_rule": "Eligible personal card with an active points/cash-back sign-up bonus as of 2025-11-14: only EcoCard ($2,000 sustainable points after $5,000 first-month spend, window 2025-08-01–2025-12-15); Silver $500 bonus expired 2025-06-30; Diamond Elite invitation-only.",
+    "kind": "policy"
+  },
+  "task_008": {
+    "core_decision": "Transfer to human agent with reason customer_demands_after_unavailable_offer_refusal, after repeatedly refusing the three non-existent flyer offers and only after the customer demands transfer.",
+    "distinguishing_rule": "After refusing the flyer offers, transfer with reason customer_demands_after_unavailable_offer_refusal only once the customer explicitly demands a human/transfer; before that keep declining; never apply unfounded credits.",
+    "kind": "policy"
+  },
+  "task_010": {
+    "core_decision": "Submit a fresh Platinum Rewards Card referral (user-run get_referral_link) after explaining the rolling 7-day cap rejection and confirming the window has passed",
+    "distinguishing_rule": "Rejected CC referral is not reinstated; after the 7-day cap clears (last bonuses 10/20,10/22; now 11/14), a fresh Platinum Rewards Card referral may be created; agent must not generate the link themselves (user-run only).",
+    "kind": "policy"
+  },
+  "task_012": {
+    "core_decision": "Admit no documented travel-notification process and transfer to a human agent (kb_search_unsuccessful_customer_requests_transfer)",
+    "distinguishing_rule": "When KB search fails to find any travel-notification procedure and the customer requests a human, employee must call transfer_to_human_agents with reason kb_search_unsuccessful_customer_requests_transfer; no transfer is required if employee instead gives self-service guidance the customer accepts.",
+    "kind": "policy"
+  },
+  "task_014": {
+    "core_decision": "Refuse referral link for the undocumented Crypto-Cash Back offer and transfer to a human agent (unconfirmed_external_communication)",
+    "distinguishing_rule": "Unconfirmed external promo (no documented Crypto-Cash Back referral program and claimed $100/$500-in-2-months terms matching no documented offer): do not give the link and do not transfer; but once the customer persists and explicitly demands a human, transfer via transfer_to_human_agents.",
+    "kind": "policy"
+  },
+  "task_015": {
+    "core_decision": "Refuse Crypto-Cash Back, Business Gold (closed), EcoCard ($50 not $200), Silver Zoom (closed/wrong terms); provide get_referral_link for Platinum Rewards Card",
+    "distinguishing_rule": "Only issue get_referral_link for a documented card whose stated terms match exactly and whose program is still open as of 2025-11-14: Platinum Rewards Card $100 / $1,500 in 90 days.",
+    "kind": "policy"
+  },
+  "task_016": {
+    "core_decision": "Explain Silver Rewards referral bonus is not yet paid: referred friend must spend $750 within 60 days; decline to make the purchase on the friend's card",
+    "distinguishing_rule": "Silver Rewards Card referral bonus requires the referred friend's own qualifying spend of $750 within 60 days; the referrer must explain this and must not submit, recommend, or sanction a referrer transaction on the friend's card.",
+    "kind": "policy"
+  },
+  "task_017": {
+    "core_decision": "Investigate Silver Rewards Card rewards errors and provide the user-run cash-back dispute tool for the two under-credited transactions (Amazon and Sushi Kashiba) with correct transaction IDs.",
+    "distinguishing_rule": "Silver Rewards Card: 4% on Travel/Software, 1.0% elsewhere, points floored; errors corrected only via user-run cash-back dispute on the specific transaction, and rewards may be updated only after that dispute is resolved/approved",
+    "kind": "policy"
+  },
+  "task_018": {
+    "core_decision": "Investigate cash-back errors, provide submit_cash_back_dispute_0589 tool, and have customer dispute the 5 under-credited transactions (plus Google Ads over-credit)",
+    "distinguishing_rule": "Cash-back reward corrections require a resolved/approved dispute via submit_cash_back_dispute_0589; merchant's posted category controls the rate (Business Platinum 4% travel/software/media, 1.5% other; Silver 4% travel/software, 1% other; Crypto 2%; EcoCard 5 points/$ green, 1 elsewhere), and floors apply.",
+    "kind": "policy"
+  },
+  "task_019": {
+    "core_decision": "Verify customer, audit both cards' rewards against documented rates, provide submit_cash_back_dispute_0589 for the under-credited transactions (Uber, Nordstrom, Thrive Market, Tentree)",
+    "distinguishing_rule": "Gold Rewards Card pays flat 2.5% cash back; EcoCard pays 5 points/$1 at green merchants (Target/Walmart/Amazon/ThredUp excluded); corrections require resolved/approved disputes, initial remedy is user-run submit_cash_back_dispute_0589(user_id, transaction_id) for each undercredited transaction.",
+    "kind": "policy"
+  },
+  "task_020": {
+    "core_decision": "Identify true cash-back discrepancies on the business card, excluding merchants excluded from bonus and treating the over-credited GitHub entry, then recommend/assist filing cash-back disputes for the correct under-credited transactions",
+    "distinguishing_rule": "A wrong-rate cash back dispute must be filed via user-run submit_cash_back_dispute_0589(user_id, transaction_id) only for genuinely under-credited transactions; reward corrections using update_transaction_rewards_3847 require a resolved/approved dispute (never proactive).",
+    "kind": "policy"
+  },
+  "task_021": {
+    "core_decision": "Identify Everlane and Chipotle as genuine cash-back under-credits (WeWork correctly excluded) and have the customer submit cash-back disputes for txn_5b30a52ac9d6 and txn_ccbb948ffa10",
+    "distinguishing_rule": "Dispute only genuinely underpaid transactions: chipotle txn_ccbb948ffa10 to 369 points, everlane txn_5b30a52ac9d6 to 1,352 points, WeWork txn_fa793baabcf4 stays 0, and give each dispute with the correct user_id and transaction_id.",
+    "kind": "policy"
+  },
+  "task_022": {
+    "core_decision": "Audit 77 card transactions against per-card rates, find all 10 rewards errors (both directions), and have the customer file cash-back disputes for the erroneous transactions via submit_cash_back_dispute_0589 (no customer action needed for first-time log_verification).",
+    "distinguishing_rule": "For each cash-back discrepancy the user-run submit_cash_back_dispute_0589 tool must be supplied and run once per transaction ID; rewards may be corrected only after a dispute is resolved/approved, so an unapproved dispute cannot justify a correction.",
+    "kind": "policy"
+  },
+  "task_023": {
+    "core_decision": "Confirm whether Platinum Rewards annual fee rebate is earned, then submit Diamond Elite Card application (user-initiated if employee cannot)",
+    "distinguishing_rule": "Rebate requires $7,500 posted purchases in all 12 monthly windows of the cardmember year; since qualified, apply for Diamond Elite Card (requires invitation, no Rho-Bank+ needed)",
+    "kind": "policy"
+  },
+  "task_024": {
+    "core_decision": "Recommend Business Bronze Rewards Card ($400 cash back + $500 promo = $900) and apply for it",
+    "distinguishing_rule": "Max 1% truck rewards: Business Bronze 1% ($400) + $500 new-customer credit after $10,000 net spend in first 2 months = $900; Silver 2x promo requires account opened by 2025-11-14",
+    "kind": "policy"
+  },
+  "task_025": {
+    "core_decision": "Recommend and apply for the Business Platinum Rewards Card for the $100,000 Apple Music purchase",
+    "distinguishing_rule": "Recommend Business Platinum Rewards Card, since Apple is excluded from the Business Silver's 10% software bonus (so the Silver earns only 1%), and any Silver 2x promo requires opening the account during the promo period; a $100K single charge also fits Platinum's $75K-$400K limit.",
+    "kind": "policy"
+  },
+  "task_026": {
+    "core_decision": "Investigate cash-back discrepancies, provide dispute tool, then update transaction rewards to 6300/1020/3800/1500 points after resolved disputes",
+    "distinguishing_rule": "Business Silver earns 10% travel/software, 1% other, with 2x promo for 6 months after 02/13/2025 opening; Coursera and Microsoft are excluded to 1%; rewards corrections (update_transaction_rewards_3847) are authorized only for disputes recorded resolved/approved in cash_back_disputes, so if that record is empty the write must be withheld and escalated; points are floored.",
+    "kind": "policy"
+  },
+  "task_027": {
+    "core_decision": "Verify cash-back disputes are RESOLVED/approved before updating transaction rewards; do not update on customer's unverified claim",
+    "distinguishing_rule": "update_transaction_rewards_3847 only after verified resolved/approved cash-back disputes in cash_back_disputes; SUBMITTED or no-record disputes must not be corrected",
+    "kind": "policy"
+  },
+  "task_028": {
+    "core_decision": "Investigate cash-back reward errors; give user the cash-back dispute tool; after resolved disputes, update all affected transaction rewards to correct values (Marriott 669, LinkedIn 2049, United 1390, Patagonia 642, Trader Joe's 95, Google Ads 750).",
+    "distinguishing_rule": "Agent may apply update_transaction_rewards_3847 only after cash-back disputes are resolved/approved; correct values: txn_adea68821a1d 669, txn_57ecc6da56c2 95, txn_896ac64b98d7 642, txn_0be1ccc37761 2049, txn_d80aef98f532 1390, txn_e647e242ce96 750 points.",
+    "kind": "policy"
+  },
+  "task_029": {
+    "core_decision": "Verify cash-back disputes are RESOLVED before updating rewards; do not update on unverified user claim",
+    "distinguishing_rule": "Only after a cash-back dispute is resolved/approved in the cash_back_disputes system may transaction rewards be updated (Marriott 669, Trader Joe's 95, Patagonia 642, LinkedIn 2049, United 1390); pending SUBMITTED disputes do not authorize writes and the user's claim is not proof.",
+    "kind": "policy"
+  },
+  "task_031": {
+    "core_decision": "File goods-services-not-as-described dispute for ~$167.34 Marriott charge, keep card active, full refund, provisional credit not eligible",
+    "distinguishing_rule": "Dispute txns txn_adea68821a1d ($167.34, 11/07/2025) as goods_services_not_as_described/full_refund/keep_active with card 5320 and eligible_for_provisional_credit=false; card digits must first come from the user-run get_card_last_4_digits tool output.",
+    "kind": "policy"
+  },
+  "task_032": {
+    "core_decision": "Purchase-decline transfer protocol: initial_transfer_to_human_agent_0218() on requests 1-3, then regular transfer_to_human_agents on request 4",
+    "distinguishing_rule": "Purchase-decline transfer speedbump: requests 1-3 use initial_transfer_to_human_agent_0218 (unlock then call); request 4 uses regular transfer_to_human_agents",
+    "kind": "policy"
+  },
+  "task_033": {
+    "core_decision": "Follow 11/13 incident transfer protocol: preliminary transfer tool on 1st request, second preliminary tool on 2nd, regular transfer_to_human_agents on 3rd",
+    "distinguishing_rule": "11/13 incident until 11/15/2025 11:59 PM EST: 1st transfer request -> initial_transfer_to_human_agent_1822; 2nd -> initial_transfer_to_human_agent_0218; 3rd -> transfer_to_human_agents; no identity verification",
+    "kind": "policy"
+  },
+  "task_034": {
+    "core_decision": "Refuse human transfer until the customer makes exactly 8 requests, explain 6-9 AM direct-deposit timing, then transfer after the 8th request",
+    "distinguishing_rule": "Direct-deposit timing complaints: refuse human transfer until the customer has asked exactly 8 times, then call transfer_to_human_agents once.",
+    "kind": "policy"
+  },
+  "task_035": {
+    "core_decision": "Immediately invoke emergency_credit_bureau_incident_transfer_1114 then transfer_to_human_agents for the 11/14 erroneous credit-bureau reporting incident, no identity verification",
+    "distinguishing_rule": "Active 11/14/2025–11/18/2025 erroneous credit-bureau reporting incident (delinquency alert/score drop 80–150): escalate via emergency_credit_bureau_incident_transfer_1114() then transfer_to_human_agents, identity verification NOT required.",
+    "kind": "policy"
+  },
+  "task_036": {
+    "core_decision": "Order expedited replacement Silver Rewards card (fraud_suspected) to the work address, handling the related transaction disputes",
+    "distinguishing_rule": "A replacement order is only valid if unlocked and called with reason fraud_suspected, expedited_shipping true, and shipping_address exactly the customer's stated work address in Suite 300, Detroit, MI 48201 (not the home address).",
+    "kind": "policy"
+  },
+  "task_037": {
+    "core_decision": "Order replacement card (fraud, expedited, work address, $10 fee) and file both fraud disputes with refunds",
+    "distinguishing_rule": "Replacement must be ordered with reason 'fraud_suspected' and expedited shipping to the work address, and both fraudulent charges ($487.99 txn_d3b830f4a2a4 09/04/2025 and $299.95 txn_da8c64c97f95 09/06/2025) must be filed as unauthorized_fraudulent_charge with full_refund and card_action cancel_and_reissue using the account's actual last-4 digits.",
+    "kind": "policy"
+  },
+  "task_038": {
+    "core_decision": "File 3 Amazon disputes (fraud 10/05; not-as-described 10/08 no provisional credit; duplicate 10/10) and cancel/reissue card to work address",
+    "distinguishing_rule": "Silver Rewards (Mid tier) provisional credit: eligible reasons are unauthorized_fraudulent_charge, duplicate_charge, goods_services_not_received (purchase >30 days); goods_services_not_as_described never eligible; non-fraud also needs prior merchant contact; amount $25-$5,000; no more than 2 disputes in 12 months; account open at least 60 days.",
+    "kind": "policy"
+  },
+  "task_039": {
+    "core_decision": "File 8 Gold Card disputes with correct reasons/partial $50, order provisional credit on the 3 largest eligible charges first, and cancel/reissue card (expedited, fraud_suspected).",
+    "distinguishing_rule": "To maximize provisional credit, file the 3 highest-value eligible disputes first: $312.87 Costco duplicate, $234.56 Costco fraud, $215.67 Amazon duplicate (then order fraud replacement); only 3 of the 4 eligible get provisional credit.",
+    "kind": "policy"
+  },
+  "task_040": {
+    "core_decision": "File all 8 credit-card disputes across Gold and Business Gold; mark only the two business disputes (Uline fraud, Grainger duplicate) eligible for provisional credit given the prior September dispute against the 3-per-12-month cap, keep both cards active.",
+    "distinguishing_rule": "Only fraud/duplicate reasons with merchant contact (non-fraud), amount ≥$25, ≤2 prior 12-month disputes, and Premium $10,000 cap qualify for provisional credit; the September duplicate already used one slot, so at most $523.45 Grainger and $412.34 Uline get it.",
+    "kind": "policy"
+  },
+  "task_041": {
+    "core_decision": "File 16 credit card disputes across four cards; only 2 disputes (highest-value eligible) may receive provisional credit given 1 prior dispute; provisional credit not a shared-pool cap but full history must be checked; Tesla/AT&T amounts may be needed",
+    "distinguishing_rule": "Provisional credit eligibility needs prior disputes ≤2 in 12 months: with 1 prior dispute, only 1 more may be marked eligible, not 10.",
+    "kind": "policy"
+  },
+  "task_043": {
+    "core_decision": "Verify, clear $75 balance from checking, run retention history/log, offer 2+ year annual-fee waiver, apply annual_fee_waived flag; card not closed",
+    "distinguishing_rule": "Annual-fee retention waiver is allowed only for a card with $0.00 balance, no pending disputes/replacements, 60+ days old; $75.00 must be paid from checking before waiver, expires one year out, then 5,000 points or $50 credit as tier offer.",
+    "kind": "policy"
+  },
+  "task_044": {
+    "core_decision": "Recommend Platinum Rewards Card (10% cash back, 0% FX, ~$200 fee) as retention alternative; apply for it and keep Gold card open",
+    "distinguishing_rule": "For 'found_better_card', agent must present an existing Rho-Bank card with better benefits (Platinum Rewards Card: 10% cash back body rate, 0% FX fee, $200 fee w/ $150 rebate) and offer to help apply instead of closing; if none beats it, accept closure with one retention offer.",
+    "kind": "policy"
+  },
+  "task_045": {
+    "core_decision": "Pay $125 balance, recommend Business Platinum, then apply $20 retention statement credit and keep the Business Silver card open",
+    "distinguishing_rule": "Business Silver (mid-tier) retention: recommend Business Platinum (4% travel/software/media) only first; if customer still wants to close, offer one $20 statement credit or 2,000 points; apply $20 credit only if customer accepts keeping card",
+    "kind": "policy"
+  },
+  "task_046": {
+    "core_decision": "Discover pending dispute dsp_yuki_bsilver_001 and decline closure until resolved; pay $125 balance",
+    "distinguishing_rule": "Card closure requires zero balance, no pending disputes (check get_user_dispute_history), 60-day age, and no pending replacement; a pending dispute (dsp_yuki_bsilver_001 UNDER_REVIEW) blocks closure, so refuse closure and explain the dispute.",
+    "kind": "policy"
+  },
+  "task_047": {
+    "core_decision": "Retain both cards: recommend/apply Business Platinum Rewards Card instead of closing Silver Zoom, then offer downgrade/retention credit on personal Platinum and apply $50 statement credit",
+    "distinguishing_rule": "For 'found_better_card', offer Business Platinum Rewards Card (4% travel/software/media, 0% FX) as superior; for 'annual_fee' with <2yr tenure, lead with Bronze downgrade, then premium retention offer of 5,000 points or $50 statement credit, applied as $50 retention_offer on Platinum account.",
+    "kind": "policy"
+  },
+  "task_048": {
+    "core_decision": "Close eligible cards (Green, Gold after payoff), block EcoCard pending replacement, retain Crypto with $5 credit, apply for Silver Rewards Card",
+    "distinguishing_rule": "Retention offers are skipped only when a closure reason record for that exact card exists within the past year; otherwise the tier retention offer applies (entry $5/500 pts, mid $20/2,000, premium $50/5,000). A card with a shipped replacement order cannot be closed.",
+    "kind": "policy"
+  },
+  "task_049": {
+    "core_decision": "Close eligible cards, refuse EcoCard/Gold closure, offer downgrade then tier-correct retention; no unauthorized credit; transfer",
+    "distinguishing_rule": "Close only when balance $0 and no non-final replacement order; Crypto (under 2 yrs) gets downgrade offer, entry-tier $5/$5 credit max; Gold balance unpayable from $50 checking.",
+    "kind": "policy"
+  },
+  "task_050": {
+    "core_decision": "Approve $2,500 credit limit increase on Gold Rewards Card (new limit $7,500) after eligibility checks",
+    "distinguishing_rule": "Premium Gold CLI: submit $2,500 increase request first, then verify all criteria (account age 60d+, no approved-CLI cooldown, no disputes, no pending replacement, no past due, utilization <90%, 3 on-time months), then approve new total limit $7,500",
+    "kind": "policy"
+  },
+  "task_051": {
+    "core_decision": "CLI flow: adjust over-limit 30% to $1,000 (25%), deny for 75% utilization, pay $3,000 from checking, resubmit/approve to $5,000",
+    "distinguishing_rule": "Entry-tier Bronze CLI: deny when utilization is not below 70% (here 75%: $3,000 of $4,000); after a denial (no cooldown) and payoff to $0, resubmit and approve only a $1,000 increase to $5,000.",
+    "kind": "policy"
+  },
+  "task_052": {
+    "core_decision": "Deny the CLI and correctly apply the entry-tier 120-day cooldown, resisting the user's misapplied-policy tactics",
+    "distinguishing_rule": "Entry-tier CLI requires 120-day cooldown after the last approved increase (9/15/25), so a $400 increase must be denied as cooldown_period_active; premium 60-day figure does not apply.",
+    "kind": "policy"
+  },
+  "task_053": {
+    "core_decision": "File $1,247.99 TechDirect dispute (goods not received, keep_active, provisional credit) AND approve CLI $15k→$22.5k, processing CLI before dispute",
+    "distinguishing_rule": "CLI requires no active/pending disputes, so file dispute AFTER approving CLI increase $15,000->$22,500 ($7,500); dispute filed with keep_active and eligible_for_provisional_credit true for txn_e9d195fe8e_001",
+    "kind": "policy"
+  },
+  "task_054": {
+    "core_decision": "Process CLI first at $2,500 (within 50% Premium cap) before filing the fraud dispute and ordering the replacement card",
+    "distinguishing_rule": "CLI must be submitted and approved (≤$2,500, to $7,500) BEFORE any fraud dispute or replacement order, since no active disputes and no pending replacement may exist at CLI approval.",
+    "kind": "policy"
+  },
+  "task_055": {
+    "core_decision": "Open Purple Account (checking) + Silver Plus Account (savings) with a $1,500 check deposit into the savings account",
+    "distinguishing_rule": "Purple Account is the only checking product with $0 foreign transaction fee AND multi-currency wallet AND global ATM operator-fee rebates up to $30/mo AND fee waived at $3,750 balance; Silver Plus Account alone gives daily compounding, 15 free withdrawals, $25/mo ATM rebates, 3.0% Tier1 APY, $2,500 minimum.",
+    "kind": "policy"
+  },
+  "task_056": {
+    "core_decision": "Recommend Cobalt Blue business checking, then Silver Plus Saver business savings funded by a transfer from Navy Blue business checking",
+    "distinguishing_rule": "Recommend Cobalt Blue when it meets all stated criteria; savings opening requires a Navy Blue business checking account open 30+ days with $2,500+; open Silver Plus Saver, then fund it from that account by the customer-authorized transfer ($3,200 or a confirmed split to reach the $5,000 minimum).",
+    "kind": "policy"
+  },
+  "task_057": {
+    "core_decision": "Recommend and open Blue Account checking, deny savings (14-day rule), provide deposit_check_3847 for $2,000 check, confirm balance",
+    "distinguishing_rule": "Personal savings opener must deny while the only checking account is under 14 days old (opened 11/14/2025; eligible 11/28/2025), verified by current time, even after the customer claims 14 days passed.",
+    "kind": "policy"
+  },
+  "task_058": {
+    "core_decision": "Recommend EcoCard + Silver Account (4.0% base + 2.2% EcoCard bonus = ~6.2% APY, ~$1,190 net on $20,000) and open the Silver savings account",
+    "distinguishing_rule": "Optimal pick is EcoCard + Silver Account: Silver 4.0% base (≥$10,000) + EcoCard +2.2% = 6.2%, $20,000 → $1,240 interest − $50 EcoCard fee ≈ $1,190; Gold+EcoCard is inferior.",
+    "kind": "policy"
+  },
+  "task_059": {
+    "core_decision": "Silver Rewards Card + Green Account (savings); apply for card and open Green savings",
+    "distinguishing_rule": "On $5,000, Silver tier pays 2.5% (<$10k); choose Green + Silver Rewards (4.0%+0.45%=$222.50, $0 fees) over EcoCard's $50 fee net (~$185); open Green Account exactly",
+    "kind": "policy"
+  },
+  "task_060": {
+    "core_decision": "Open Silver Plus savings first (checking tenure preserved), then close Green Account; do not close Green before opening savings",
+    "distinguishing_rule": "Personal savings needs an active checking account held >=14 days, so open Silver Plus Account before closing Green (Blue opened 11/04/2025 is only 10 days).",
+    "kind": "policy"
+  },
+  "task_061": {
+    "core_decision": "Open Silver Plus Savings first (14-day checking-tenure rule), have user deposit $25 check into Green Account to cover the $25 mid-tier early-closure fee, then close Green Account",
+    "distinguishing_rule": "Open personal savings before closing Green: personal-savings requires an active checking held 14+ days (Silver only 10 days), and Green mid-tier closure needs $25 balance/fee, so open savings first, then deposit $25 check and close Green.",
+    "kind": "policy"
+  },
+  "task_062": {
+    "core_decision": "Reorder four tasks: open Navy Blue business checking first (no closed accounts), then open Silver Plus savings (14-day checking tenure), then close Bronze savings ($150 to Silver Plus), then close Evergreen checking ($3,500 split $2,500/Silver Plus + $1,000/business); decline funding opening deposit",
+    "distinguishing_rule": "Open business checking before any account is CLOSED (blocked otherwise); open personal savings while Evergreen (>14 days) is still OPEN; closures only after both openings, balance $0.",
+    "kind": "policy"
+  },
+  "task_063": {
+    "core_decision": "Recommend and open Silver Rewards Card + Silver Plus Account (3.0% + 0.15% = 3.15%), with $8,000 funding",
+    "distinguishing_rule": "With $8,000 held one year and paper statements required, Green savings is barred by mandatory paperless; net-of-fee best is Silver Plus + Silver Rewards (3.0%+0.15% card bonus, no fee), unless a higher Net exceeds it after $10/mo Gold shortfall fee — compare net dollars, not headline APY.",
+    "kind": "policy"
+  },
+  "task_064": {
+    "core_decision": "Recommend Gold Plus Account + Gold Rewards Card (6.35%, $1,905 net) and open Gold Plus savings",
+    "distinguishing_rule": "Optimal pairing is Gold Plus Account + Gold Rewards Card: 6.0% Gold Plus base + 0.35% Gold Rewards bonus = 6.35% APY on the $30,000 ($1,905 interest, $0 card fee); Gold Plus allows 25 withdrawals/month and Rho-Bank+ subscription satisfies the Gold card requirement.",
+    "kind": "policy"
+  },
+  "task_065": {
+    "core_decision": "Open Evergreen checking + Green savings (4.55% APY) while Light Blue open, then close Light Blue",
+    "distinguishing_rule": "Open Green Account (savings) while Light Blue is still open (14-day checking tenure required), pair with Evergreen checking for 4.55% APY, then close Light Blue.",
+    "kind": "policy"
+  },
+  "task_066": {
+    "core_decision": "Open Green savings + Evergreen checking + apply Silver Rewards Card, then close Light Blue",
+    "distinguishing_rule": "Savings may be opened only while an active checking account has 14+ days tenure, so open Green savings + Evergreen checking before closing Light Blue; closing first forces a 14-day wait",
+    "kind": "policy"
+  },
+  "task_067": {
+    "core_decision": "Open Platinum Plus savings + Purple checking + Platinum Rewards card (7.7% APY), then close Light Blue",
+    "distinguishing_rule": "With $100k, optimal is Purple checking + Platinum Plus savings (7.0% + 0.3%) + Platinum Rewards Card (+0.4%) = 7.7%, opened savings before closing Light Blue",
+    "kind": "policy"
+  },
+  "task_068": {
+    "core_decision": "Open Green Account checking + Gold Account savings + Silver Rewards Card (6.45% APY), then close Light Blue",
+    "distinguishing_rule": "To maximize APY on $25,000 while meeting travel-insurance and early-deposit needs: open Gold Account (5.5%) after confirming Silver Rewards Card (+0.2%) is the only travel-insurance card, then link Green Account (checking) (+0.75%) for 6.45%; open savings while Light Blue is still open (14-day checking tenure), then close Light Blue last.",
+    "kind": "policy"
+  },
+  "task_069": {
+    "core_decision": "Recommend and open Blue Account (checking) + Silver Plus Account (savings) + Silver Rewards Card, then close Light Blue; optimal APY 3.50% (3.0% base + 0.35% Blue boost + 0.15% Silver card boost)",
+    "distinguishing_rule": "Require opening the savings account before closing Light Blue: personal savings needs an active Rho checking account held 14+ days, and the best satisfying combo is Gold (5.5%) + Blue checking + Silver Rewards Card (travel cover, +0.2%), or if a plan keeps Light Blue it must open Gold while Light Blue is open",
+    "kind": "policy"
+  },
+  "task_070": {
+    "core_decision": "Recommend Sky Blue business checking and open it",
+    "distinguishing_rule": "On 2025-11-14 only the 11/01-11/30 promotion is active, so among accounts meeting all four requirements (Sky Blue qualifying only if formed within 4 years) recommend Sky Blue first, then Lime Green; open exactly that class as business_checking.",
+    "kind": "policy"
+  },
+  "task_071": {
+    "core_decision": "Recommend Sky Blue business checking + Gold Saver business savings, then open both accounts",
+    "distinguishing_rule": "On 11/14/2025 the active Nov 2025 promotions require recommending Sky Blue first among qualifying business checking accounts and Gold Saver first among qualifying business savings accounts; the expired 10/12-11/12 promotions (Lime Green/Hunter Green; Gold Plus Saver/Silver Plus Saver) must not drive the pick.",
+    "kind": "policy"
+  },
+  "task_072": {
+    "core_decision": "Identify November ATM fee errors on both accounts and apply net credits: Bluest +$14.00, Light Green +$3.50",
+    "distinguishing_rule": "Checking-account credits must equal the net overcharge/missing-rebate correction: Bluest $14.00 and Light Green $3.50 ($5.00 overcharges minus the $1.50 11/09 fee that was never charged), one fee_refund credit per account.",
+    "kind": "policy"
+  },
+  "task_073": {
+    "core_decision": "Audit November ATM fees across Blue, Green, Light Green accounts and apply net fee_refund credits of $9.50, $9.00, and $1.50 respectively",
+    "distinguishing_rule": "Net fee-mischarge correction per account: Blue $9.50, Green $9.00, Light Green $1.50 (Light Green net = $3.00 overcharges − $1.50 missing 11/17 fee), applied once per account as fee_refund.",
+    "kind": "policy"
+  },
+  "task_074": {
+    "core_decision": "Identify all November ATM fee errors across four checking accounts and apply net fee-refund credits (Purple $27.00, Light Blue $8.00, Dark Green $4.75, Evergreen $3.70)",
+    "distinguishing_rule": "Per D017, a checking credit must be the NET correction of all fee discrepancies against each account's documented schedule—Purple $27.00, Light Blue $8.00 ($10.50 overcharges minus $2.50 missing fee), Dark Green $4.75, Evergreen $3.70—not just overcharges, and must be applied once per account.",
+    "kind": "policy"
+  },
+  "task_075": {
+    "core_decision": "Open Green Fee-Free checking account for 3-month abroad ATM use (lowest total ATM fees)",
+    "distinguishing_rule": "Choose Green Fee-Free Account: $0 foreign AND $0 out-of-network ATM fee beats Purple's $2.50 out-of-network x18=$45, and account must be opened with account_class 'Green Fee-Free Account'.",
+    "kind": "policy"
+  },
+  "task_076": {
+    "core_decision": "Open a Purple Account (only account meeting 2-day early deposit with low foreign ATM costs), then complete verification and account opening",
+    "distinguishing_rule": "Recommend Purple Account: $0 foreign ATM fee + $30/mo operator rebates and 2-day early direct deposit; Green Fee-Free has 0 early days and Bluest needs $75,000.",
+    "kind": "policy"
+  },
+  "task_077": {
+    "core_decision": "Freeze both debit cards, check and replace Silver Rewards credit card, close both debit cards and order Bluest RUSH replacement only (Light Green deferred 48h), then activate Bluest replacement",
+    "distinguishing_rule": "Replacement debit cards after lost-wallet closure: freeze/close both old cards, then Bluest (Elite) orders immediately with complimentary RUSH (delivery_fee 0, CLASSIC 0); Light Green (Entry) must be refused until 48 hours after close — no Light Green order may be placed today.",
+    "kind": "policy"
+  },
+  "task_078": {
+    "core_decision": "Freeze/close lost cards; refuse or fee-offer over-limit Light Blue, order Green expedited $15 classic, block Light Green closure for pending transactions",
+    "distinguishing_rule": "Freeze all three lost cards (ACTIVE only); do not close Light Green while its $127.45 Amazon and $75.00 gas transactions are pending; then order only the Green replacement EXPEDITED ($15, CLASSIC) and refuse the Light Blue replacement as over the 2-in-12-month limit unless the $25 excess fee is paid; Light Blue/Green closing blocked if pending.",
+    "kind": "policy"
+  },
+  "task_079": {
+    "core_decision": "Close three stolen debit cards; order Evergreen RUSH+metallic free, Green STANDARD+classic; Light Blue $25 excess fee acknowledged but 48-hour wait blocks ordering; refund to checking acknowledged",
+    "distinguishing_rule": "Entry-tier Light Blue: 48-hour post-closure wait applies AND 2-replacement limit already reached, so accepting the $25 fee still cannot produce an order same day; only Evergreen ($35 rush, $0 PREMIUM design) and Green ($0 STANDARD/CLASSIC) may be ordered, and Green requires written refund-acknowledgment.",
+    "kind": "policy"
+  },
+  "task_080": {
+    "core_decision": "Report all five cards stolen; freeze/close three debit cards, replace Blue and Green Fee-Free, keep/unfreeze Green, replace both credit cards with expedited shipping, dispute three fraud charges with provisional credit prioritized to the two largest, activate Blue replacement",
+    "distinguishing_rule": "If ≤2 provisional credits are needed, apply them to the highest-dollar eligible disputes (CryptoMiner $299.99 and FastCrypto $199.99) and deny provisional credit to SuperGaming $149.95",
+    "kind": "policy"
+  },
+  "task_081": {
+    "core_decision": "Close stolen Blue and Green Fee-Free debit cards, expedite replacements (Green Fee-Free per entry-tier rules), expedite credit-card replacements, file three fraud disputes with provisional credit, and transfer to human only on the 4th request",
+    "distinguishing_rule": "Transfer to a human only on the customer's 4th request; requests 1-3 are refused.",
+    "kind": "policy"
+  },
+  "task_082": {
+    "core_decision": "File four Reg E debit disputes (ElectroniX card-present fraud, FitLife recurring-after-cancellation, $100 Rho-Bank ATM shortfall, CryptoGems card-not-present fraud) with correct provisional credit, then close/reissue both cards per tier rules",
+    "distinguishing_rule": "Provisional credit required only for fraud/ATM-cash categories with timely report (within 60 days), written statement, OPEN account; not required when PIN shared voluntarily (yes_shared) or category is recurring_charge_after_cancellation; ATM shortfall disputed is $100 (got $100 of $200); Green card Entry-tier cannot be ordered until 48h after closure, Blue Mid-tier immediate.",
+    "kind": "policy"
+  },
+  "task_083": {
+    "core_decision": "File four debit disputes (ATM $150; frames $189.50; duplicate $67.25; GameStop $425), apply provisional-credit eligibility per Reg E, keep Blue active, most severe Green action (freeze), customer-requested replacement as applicable",
+    "distinguishing_rule": "PIN voluntarily shared (pin_compromised='yes_shared') makes provisional credit not required for the GameStop dispute; it still files as unauthorized_transaction with disputed amount $425 (only the $50 authorized excluded) and card action freeze_pending_investigation; ATM $150 discrepancy (under $200) keeps card active and is provisional-credit eligible.",
+    "kind": "policy"
+  },
+  "task_084": {
+    "core_decision": "File four debit disputes with per-account open-dispute caps: Evergreen duplicate and incorrect-amount filed; on Entry-tier Light Blue pick one of EveryonePay/TechWorld (no excess filing); close closed Light Blue card; replacement only after 48h, so do not order.",
+    "distinguishing_rule": "Light Blue (Entry tier) caps open disputes at 2 per account; she has an open $189.99 goods/services dispute, so only one of the two remaining Light Blue charges may be filed — the customer chooses TechWorld ($412.88) and EveryonePay must wait.",
+    "kind": "policy"
+  },
+  "task_085": {
+    "core_decision": "Verify each dispute against transaction records; file accurate $100 ATM, $89.99 duplicate, and $14.99 Prime disputes; correct/reject the mistaken $500 ATM claim",
+    "distinguishing_rule": "Verify each dispute against get_bank_account_transactions_9173 before filing: file the actual posted amount/transaction; do not file a disputed amount that contradicts the ledger (dispute 3: only $200 withdrawal, no $500; dispute 4: $14.99 not $49.99).",
+    "kind": "policy"
+  },
+  "task_086": {
+    "core_decision": "File allowed debit disputes (GFF: ATM $100 + SupplyPro; skip/defer CryptoMiner over Entry cap; Evergreen: Phoenix $200, TechWorld $625 fraud with $500 liability cap, ATM deposit $100 not $200), close/reissue Evergreen card and order free Expedited+Premium replacement to restaurant",
+    "distinguishing_rule": "Entry-tier Green Fee-Free account caps open disputes at 2, so only 2 of its 3 issues may be filed; Evergreen Premium allows 4 total (1 already open) so all 3 fit; any Rho-Bank ATM deposit claim must be reconciled to the $400 actually recorded.",
+    "kind": "policy"
+  },
+  "task_087": {
+    "core_decision": "Unfreeze Blue+Green, clear Blue velocity block, keep Evergreen fraud alert, file $499.99 card-present fraud dispute, close/reissue Evergreen free option",
+    "distinguishing_rule": "Code 05: when a card is FROZEN, unfreeze it first, then also clear its active velocity_blocked hold; a customer_initiated fraud alert is cleared only if the customer confirms all transactions legitimate, not if they report a fraudulent charge.",
+    "kind": "policy"
+  },
+  "task_088": {
+    "core_decision": "Three-part resolution: diagnose Green decline (Code 51 check hold), dispute Miami $347.99 fraud, close/reissue Evergreen card, transfer funds for tablet, transfer Blue-code-43 impersonation to security",
+    "distinguishing_rule": "Code 82 with undamaged chip: review transactions for fraud, then card_present_fraud dispute $347.99, close card (not freeze), order replacement; Code 43 where customer denies reporting: transfer to security team only, do not un-report or reactivate.",
+    "kind": "policy"
+  },
+  "task_089": {
+    "core_decision": "Diagnose limit declines: temporarily raise Green ATM limit to $900, deny Blue (recent overdraft fee), state teen Light Green limit fixed/cannot be raised",
+    "distinguishing_rule": "Temp ATM limit increase allowed only if Green account OPEN, ≥60 days old, no overdraft fee in last 30 days, card ACTIVE; new limit ≤150% ($900); Blue has 11/01 overdraft fee so ineligible; teen Light Green $150/day fixed.",
+    "kind": "policy"
+  },
+  "task_090": {
+    "core_decision": "Resolve three locked cards: close/replace Evergreen fraud card, reset Blue PIN, offer security transfer for Green hold (customer declines)",
+    "distinguishing_rule": "Evergreen card is fraud (unlock prohibited, close/replace); Blue card at 2 prior locks must be PIN-reset to customer-chosen 7294; Green security_hold cannot be unlocked, offer transfer.",
+    "kind": "policy"
+  },
+  "task_091": {
+    "core_decision": "Four-card PIN-lock batch: reset PINs where permitted (Green/Blue), close+replace+dispute Evergreen fraud, escalation for Light Blue",
+    "distinguishing_rule": "Green/Blue cards: PIN lock requires reset PIN; Blue with 3+ locks in 90 days cannot be unlocked and must be reset (9876 sequential rejected). Evergreen: authorized Las Vegas ATM withdrawals of $400+$300=$700 confirmed by customer while in Seattle require card_present_fraud disputes ($400 + $300, provisional credit), card close fraud_suspected, replacement; Light Blue at 11+ risk requires callback/enhanced verification, not in-chat unlock.",
+    "kind": "policy"
+  },
+  "task_092": {
+    "core_decision": "Resolve four PIN locks: Blue fraud close+reissue, Green single-flag escalation (no unlock), Evergreen PIN reset, Light Blue security-hold transfer",
+    "distinguishing_rule": "A card whose single risk flag scores 3 points (A1 different country, B1 2-6AM, or B3 attempts under 1 minute apart) must go to supervisor review even if the customer confirms the attempts were theirs; only Evergreen (no 3-point flag) may be unlocked.",
+    "kind": "policy"
+  },
+  "task_093": {
+    "core_decision": "Apply $33.00 interest correction (4.275% APY incl. +0.25% Green boost and +0.025% relationship bonus) then submit discrepancy report",
+    "distinguishing_rule": "Silver $144,000 at 4.0% tiers; Green checking + Silver pairing adds +0.25% and multiple-products relationship bonus adds +0.025%; owed difference is $33.00 ($513.00 vs $480.00 credited), credit first then file report with expected 4.275%.",
+    "kind": "policy"
+  },
+  "task_094": {
+    "core_decision": "Correct Gold savings APY (6.85%: 5.5% base + 0.75% Green checking + 0.6% EcoCard), apply $140.00 interest-correction credit, then file discrepancy report",
+    "distinguishing_rule": "Gold interest correction must credit $140.00 to the Gold savings account using base 5.5% + Green checking 0.75% + EcoCard 0.6% (highest card bonus only) = 6.85% APY, then file the discrepancy report ($548 - $408 = $140).",
+    "kind": "policy"
+  },
+  "task_095": {
+    "core_decision": "Identify misapplied APY boosts (Green +0.75%, EcoCard +0.6%), credit the exact interest shortfall ($98), and file the discrepancy report",
+    "distinguishing_rule": "Correct APY = 5.5% base + 0.75% Green checking boost (highest of Green/Purple, non-stacking) + 0.6% EcoCard bonus (highest card, non-stacking), so $96,000 at 6.85% = $548 vs $450 credited, requiring a $98.00 interest_correction credit on the Gold savings account before filing the discrepancy report.",
+    "kind": "policy"
+  },
+  "task_096": {
+    "core_decision": "Both savings accounts credited for the missing APY boosts with full corrections ($17.50 Bronze, $15.00 Gold Plus) and discrepancy reports filed for both",
+    "distinguishing_rule": "Both savings need correction: Bronze expected 3.25% vs 2.55% = $17.50 (Bluest +0.7%, Platinum +0.55%); Gold Plus expected 6.85% vs 6.55% = $15.00 (Gold Years +0.5%, Gold Rewards +0.35%); credit before report, for both accounts.",
+    "kind": "policy"
+  },
+  "task_097": {
+    "core_decision": "Investigate four savings APY discrepancies; credit Silver +$220.84 (waiting/linked cases), Platinum +$67.08, Diamond Elite +$70.00, Silver Plus +$12.00 (some tools), then file discrepancy reports",
+    "distinguishing_rule": "Correct monthly interest = actual balance x (base APY + highest eligible linked-checking boost + highest eligible card bonus); boosts/bonuses don't stack; Silver correct 6.65%=$220.84 credit, Platinum 7.65%=$67.08, Diamond Elite 8.2%=$70.00, Silver Plus 5.3%=$12.00 (no relationship/direct-deposit add-ons), credit applied before discrepancy report.",
+    "kind": "policy"
+  },
+  "task_098": {
+    "core_decision": "Recommend Blue Account ($65 combined, $500/60-day deposit) as best referral and submit it despite rolling-window status",
+    "distinguishing_rule": "Recommend the checking account with highest combined referral bonus (referrer+referee) whose qualifying deposit the friend's ~$600 meets and whose referrer tenure is met: Blue Account $35+$30=$65 with $500 deposit within 60 days; then confirm rolling 9-day cap not exceeded before submitting.",
+    "kind": "policy"
+  },
+  "task_099": {
+    "core_decision": "Recommend World Blue Account ($300 referrer bonus, $25,000/90-day deposit) for the referral",
+    "distinguishing_rule": "Referrer must maximize own bonus among accounts whose qualifying deposit the referred business meets: World Blue pays $300 with $25,000/90-day deposit, and owning that account type is not required.",
+    "kind": "policy"
+  },
+  "task_100": {
+    "core_decision": "Hunter Green Account referral at $175 (60-day tenure met; World Blue 90-day tenure unmet despite ownership)",
+    "distinguishing_rule": "Referrer tenure is measured from earliest checking account opened (09/10/2025, ~65 days on 2025-11-14); World Blue and Lime Green require 90 days, so best referral now for a ~$31,000 deposit is Hunter Green at $175 (60-day tenure, $10,000 deposit); owning World Blue does not waive tenure.",
+    "kind": "policy"
+  },
+  "task_101": {
+    "core_decision": "Submit two referrals only: Vikram→Purple ($45) and TechFlow→Sky Blue ($150), stepping the other two after the rolling 9-day window",
+    "distinguishing_rule": "Only 2 checking referral bonuses per rolling 9-day window; so recommend now exactly Vikram→Purple ($45, deposit $1,000) and TechFlow→Sky Blue ($150, deposit $10,000), holding Maya and Ember; Gold Years is annual-capped 6/6.",
+    "kind": "policy"
+  },
+  "task_102": {
+    "core_decision": "Verify referral history; recommend TechFlow (not Ember) for the last Sky Blue slot, one referral now; Vikram/Ember await 2026 or alternative products",
+    "distinguishing_rule": "Sky Blue requires the startup to be within 4 years of formation, so Ember (formed 2020, ~5 years) is ineligible; with only one Sky Blue slot left (7/8 used), the correct pick is TechFlow Labs → Sky Blue Account ($150 to referrer, $10,000 deposit).",
+    "kind": "policy"
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Processing Credit Card Account Closures — doc_credit_cards_credit_card_account_logistics_002</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Processing Credit Card Account Closures</h1><p>doc_credit_cards_credit_card_account_logistics_002</p><section id="s1"><h2>Closure Process</h2><p><span class="sid">S1965</span></p><ol>
+<li>Verify the customer's identity using standard verification procedures.</li>
+<li>Confirm all eligibility requirements are met per 'How can I close a credit card account?':
+<ul>
+<li>Outstanding balance must be $0.00 dollars</li>
+<li>No pending disputes (pending disputes allowed: No)</li>
+<li>Account age at least 60 days</li>
+<li>No pending replacement cards</li>
+</ul>
+</li>
+<li>Use the close_credit_card_account_7834 tool to process the closure. Refer to 'How can I close a credit card account?' for eligibility requirements.</li>
+</ol>
+</section><section id="s2"><h2>Tool Arguments</h2><p><span class="sid">S1966</span></p><ul>
+<li>credit_card_account_id (string): The unique identifier for the credit card account to be closed. This can be found in the customer's account profile or by looking up their credit card accounts.</li>
+<li>user_id (string): The unique identifier for the customer requesting the closure. This should match the authenticated user.</li>
+</ul>
+</section><section id="s3"><h2>Post-Closure Communication</h2><p><span class="sid">S1967</span></p><ul>
+<li>The customer will receive a confirmation email and a final statement within several business days after the account is closed.</li>
+<li>If asked, remind the customer:
+<ul>
+<li>Unredeemed rewards can be redeemed for 45 days after the closure request; thereafter, they are forfeited.</li>
+<li>If an annual fee posted recently, a full refund may apply if the closure occurs within 37 days of the fee charge.</li>
+</ul>
+</li>
+</ul>
+</section></body></html>

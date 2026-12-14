@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Applying Credits and Rebates to Checking Accounts — doc_bank_accounts_bank_accounts_(general)_017</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Applying Credits and Rebates to Checking Accounts</h1><p>doc_bank_accounts_bank_accounts_(general)_017</p><section id="s1"><h2>Overview</h2><p><span class="sid">S0053</span></p><p>This document describes the policy and procedure for agents to apply credits to customer checking accounts. Credits may only be applied to checking accounts (not savings accounts or other account types). The apply_checking_account_credit_5829 tool is used to add a credit transaction to a checking account.</p>
+</section><section id="s2"><h2>Eligible Circumstances for Applying Credits</h2><p><span class="sid">S0054</span></p><p>Agents are authorized to apply credits to checking accounts ONLY in the following circumstances:</p>
+</section><section id="s3"><h2>1. Missing Rebates</h2><p><span class="sid">S0055</span></p><p>If a rebate that should have been applied to the customer's account has not yet been applied, and the customer meets all eligibility requirements for that rebate, the agent may apply the credit. Before applying:</p>
+<ul>
+<li>Verify the customer is eligible for the rebate based on documented rebate policies</li>
+<li>Confirm the rebate has not already been applied by checking the account's transaction history</li>
+<li>Ensure the rebate amount matches what is specified in the applicable rebate policy</li>
+</ul>
+</section><section id="s4"><h2>2. Fee mischarges</h2><p><span class="sid">S0056</span></p><p>If any fees on the customer's account do not match the correct amounts per the documented fee schedule, the agent must identify all fee discrepancies and apply a credit for the net correction. Before applying:</p>
+<ul>
+<li>Review the account terms and documented fee structures to identify all fees that differ from what should have been charged</li>
+<li>Check the transaction history to confirm each fee discrepancy</li>
+<li>Ensure the credit amount reflects the net correction across all identified fee discrepancies</li>
+</ul>
+</section><section id="s5"><h2>Credit Types</h2><p><span class="sid">S0057</span></p><p>When applying a credit, use the appropriate credit_type:</p>
+<ul>
+<li><code>rebate_credit</code>: For rebates that should have been applied but were missing</li>
+<li><code>fee_refund</code>: For refunding fees that were incorrectly charged</li>
+</ul>
+</section><section id="s6"><h2>Procedure</h2><p><span class="sid">S0058</span></p><ol>
+<li>Verify the customer's identity and account ownership</li>
+<li>Confirm the account is a checking account (credits cannot be applied to savings or other account types)</li>
+<li>Verify the customer meets one of the eligible circumstances listed above</li>
+<li>Calculate the correct credit amount based on the rebate policy or fee that was overcharged</li>
+<li>Use the apply_checking_account_credit_5829 tool to apply the credit</li>
+<li>Inform the customer of the applied credit and new account balance</li>
+</ol>
+</section><section id="s7"><h2>Agent Tool Usage (Internal Only)</h2><p><span class="sid">S0059</span></p><ul>
+<li>Tool: apply_checking_account_credit_5829(account_id, amount, credit_type)
+<ul>
+<li>When to call: After confirming the customer meets one of the eligible circumstances above</li>
+<li>How to set parameters:
+<ul>
+<li>account_id: The checking account ID to credit</li>
+<li>amount: The positive dollar amount to credit (must be greater than 0)</li>
+<li>credit_type: Must be one of 'rebate_credit' or 'fee_refund'</li>
+</ul>
+</li>
+<li>Expected outcome: Adds a credit transaction to the checking account and updates the account balance</li>
+</ul>
+</li>
+</ul>
+<p>The apply_checking_account_credit_5829 tool may only be called ONCE per checking account per customer interaction. After a credit is applied to a checking account, the system enforces a 14-day cooldown period before another credit can be applied to that same account. Because only one credit call is allowed per account, if multiple corrections are needed for the same account (e.g., both fee refunds and missing rebates), combine them into a single credit with the total amount and use the credit_type that applies to the majority of the corrections.</p>
+</section><section id="s8"><h2>Important Restrictions</h2><p><span class="sid">S0060</span></p><ul>
+<li>Credits may ONLY be applied to checking accounts. Savings accounts and other account types are not eligible.</li>
+<li>Credits may only be applied for the two circumstances listed above. Do not apply credits for any other reason without supervisor approval.</li>
+<li>Always document the reason for the credit by selecting the appropriate credit_type.</li>
+<li>The credit amount must match the exact rebate or fee amount - do not round or estimate.</li>
+</ul>
+</section></body></html>

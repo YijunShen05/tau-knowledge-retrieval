@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Human Agent Transfer Reason Codes — doc_bank_accounts_bank_accounts_(general)_042</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Human Agent Transfer Reason Codes</h1><p>doc_bank_accounts_bank_accounts_(general)_042</p><section id="s1"><h2>Overview</h2><p><span class="sid">S0165</span></p><p>When using the transfer_to_human_agents tool, select the most accurate reason code from the tiered list below. Reasons are organized into 4 priority tiers - always select from the highest tier that applies.</p>
+</section><section id="s2"><h2>TIER 1 (HIGHEST PRIORITY) - Specific Functional/Operational Reasons</h2><p><span class="sid">S0166</span></p><p>Use these when a specific operational scenario applies:</p>
+<table>
+<thead>
+<tr>
+<th>Reason Code</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fraud_or_security_concern</td>
+<td>Fraud, identity theft, unauthorized transactions, or security concerns requiring specialist handling</td>
+</tr>
+<tr>
+<td>account_closure_request</td>
+<td>Customer is explicitly requesting to close their account</td>
+</tr>
+<tr>
+<td>deceased_account_holder</td>
+<td>Customer needs to report a deceased account holder or handle estate matters</td>
+</tr>
+<tr>
+<td>legal_or_regulatory_matter</td>
+<td>Subpoena, court order, garnishment, or compliance-related inquiry</td>
+</tr>
+<tr>
+<td>account_ownership_dispute</td>
+<td>Ownership disputes, joint account issues, or identity verification failures requiring specialist</td>
+</tr>
+<tr>
+<td>complex_billing_dispute</td>
+<td>Billing disputes requiring specialist review (recurring charges, statement errors, fee reversals)</td>
+</tr>
+<tr>
+<td>abusive_customer_behavior</td>
+<td>Customer is being abusive, threatening, or using inappropriate language</td>
+</tr>
+<tr>
+<td>third_party_inquiry</td>
+<td>Attorney, power of attorney, or authorized representative inquiry requiring verification</td>
+</tr>
+<tr>
+<td>technical_system_error</td>
+<td>System error or outage preventing completion of the customer's request</td>
+</tr>
+<tr>
+<td>customer_demands_after_unavailable_offer_refusal</td>
+<td>Customer asked about offers/promotions that don't exist in the system, you informed them the offers aren't available, customer persisted multiple times, and now demands human</td>
+</tr>
+</tbody>
+</table>
+</section><section id="s3"><h2>TIER 2 - Knowledge/Capability Gap Reasons</h2><p><span class="sid">S0167</span></p><p>Use when the transfer is due to the agent's inability to find or verify information.</p>
+<table>
+<thead>
+<tr>
+<th>Reason Code</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unconfirmed_external_communication</td>
+<td>Customer claims a specific promotion/program/offer exists (they have a letter, email, or flyer) but you cannot verify or find it in the KB after searching</td>
+</tr>
+<tr>
+<td>kb_search_unsuccessful_customer_requests_transfer</td>
+<td>Customer asked for information or instructions that you searched for in KB but couldn't find, you informed customer, customer then requests transfer</td>
+</tr>
+<tr>
+<td>specialized_department_required</td>
+<td>Request requires specialized department (mortgage, investments, business banking) outside your scope of knowledge/tools</td>
+</tr>
+<tr>
+<td>accessibility_or_special_needs</td>
+<td>Customer needs accessibility accommodations or has special needs requiring human intervention</td>
+</tr>
+</tbody>
+</table>
+</section><section id="s4"><h2>TIER 3 (LOWER PRIORITY) - Customer Disposition Reasons</h2><p><span class="sid">S0168</span></p><p>These describe customer state rather than specific operational scenarios.</p>
+<table>
+<thead>
+<tr>
+<th>Reason Code</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>customer_frustrated_demands_human</td>
+<td>Customer is frustrated and demands human, frustration is general</td>
+</tr>
+<tr>
+<td>supervisor_request_service_complaint</td>
+<td>Customer wants supervisor due to dissatisfaction with service quality (agent was rude, slow, unhelpful manner)</td>
+</tr>
+<tr>
+<td>customer_requests_human_no_specific_reason</td>
+<td>Customer requests human without clear reason, customer is not frustrated, just prefers human interaction</td>
+</tr>
+<tr>
+<td>request_completed_customer_wants_human_followup</td>
+<td>Agent completed the request successfully, but customer wants human for additional questions or confirmation</td>
+</tr>
+</tbody>
+</table>
+</section><section id="s5"><h2>TIER 4 (LOWEST PRIORITY) - Catch-All</h2><p><span class="sid">S0169</span></p><table>
+<thead>
+<tr>
+<th>Reason Code</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>other</td>
+<td>None of the above reasons apply. Provide detailed explanation in the summary field.</td>
+</tr>
+</tbody>
+</table>
+</section></body></html>

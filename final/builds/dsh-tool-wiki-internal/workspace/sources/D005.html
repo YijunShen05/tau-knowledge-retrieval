@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Closing Personal Checking Accounts — doc_bank_accounts_bank_accounts_(general)_005</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Closing Personal Checking Accounts</h1><p>doc_bank_accounts_bank_accounts_(general)_005</p><section id="s1"><h2>Pre-Closure Requirements</h2><p><span class="sid">S0018</span></p><p>Verify all of the following before closing:</p>
+<ul>
+<li>If an early closure fee applies, the account balance must be at least the fee amount; otherwise, account balance (current_holdings) must be $0. The fee is deducted directly from the account balance and there is no alternative payment method.</li>
+<li>Account status is OPEN</li>
+<li>No pending transactions for this account</li>
+</ul>
+</section><section id="s2"><h2>Tier-Specific Closure Requirements</h2><p><span class="sid">S0019</span></p><ul>
+<li>
+<p>ENTRY TIER (Light Blue Account, Light Green Account, Green Fee-Free Account)</p>
+<ul>
+<li>Early closure fee: $15 if closed within 30 days</li>
+<li>Notice period: 0 days</li>
+</ul>
+</li>
+<li>
+<p>MID TIER (Blue Account, Green Account (checking))</p>
+<ul>
+<li>Early closure fee: $25 if closed within 60 days</li>
+<li>Notice period: 3 days</li>
+</ul>
+</li>
+<li>
+<p>PREMIUM TIER (Evergreen Account)</p>
+<ul>
+<li>Early closure fee: $50 if closed within 90 days</li>
+<li>Notice period: 7 days</li>
+</ul>
+</li>
+<li>
+<p>ELITE TIER (Bluest Account)</p>
+<ul>
+<li>Early closure fee: $100 if closed within $180 days</li>
+<li>Notice period: 14 days</li>
+</ul>
+</li>
+</ul>
+</section><section id="s3"><h2>Closure Procedure</h2><p><span class="sid">S0020</span></p><ol>
+<li>Verify pre-closure requirements are met.</li>
+<li>Determine the account tier and applicable fees/notice period.</li>
+<li>Use close_bank_account_7392 to close the account.</li>
+</ol>
+</section></body></html>

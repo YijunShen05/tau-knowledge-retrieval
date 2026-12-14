@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Freezing and Unfreezing a Debit Card — doc_bank_accounts_bank_accounts_(general)_026</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Freezing and Unfreezing a Debit Card</h1><p>doc_bank_accounts_bank_accounts_(general)_026</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0093</span></p><p>Procedure for when a customer wants to temporarily freeze or unfreeze their debit card.</p>
+</section><section id="s2"><h2>Freezing vs. Closing</h2><p><span class="sid">S0094</span></p><ul>
+<li>FREEZE: Temporary lock - card can be unfrozen later. Use when customer misplaced the card or wants temporary security.</li>
+<li>CLOSE: Permanent deactivation - cannot be reversed. Use when card is confirmed lost/stolen or customer wants to cancel.</li>
+</ul>
+</section><section id="s3"><h2>Reasons for Freezing</h2><p><span class="sid">S0095</span></p><ul>
+<li>Customer misplaced the card and is looking for it</li>
+<li>Traveling and wants extra security</li>
+<li>Suspicious activity noticed, wants to investigate before closing</li>
+<li>Temporarily restricting spending (e.g., budgeting purposes)</li>
+<li>Lending card to family member and wants to control usage</li>
+</ul>
+</section><section id="s4"><h2>Freezing Requirements</h2><p><span class="sid">S0096</span></p><ol>
+<li>Customer must be verified</li>
+<li>Customer must be the owner of the debit card</li>
+<li>Card must currently be in ACTIVE status (cannot freeze PENDING, CLOSED, or already FROZEN cards)</li>
+</ol>
+</section><section id="s5"><h2>Freezing Steps</h2><p><span class="sid">S0097</span></p><ol>
+<li>Verify customer identity</li>
+<li>Ask customer why they want to freeze the card</li>
+<li>Inform customer of the following:
+<ul>
+<li>All new transactions will be declined while frozen</li>
+<li>Recurring payments/subscriptions will also be declined</li>
+<li>Pending transactions already authorized may still process</li>
+<li>They can unfreeze at any time by calling customer service or through the mobile app</li>
+</ul>
+</li>
+<li>Use freeze_debit_card_3892 with the card_id</li>
+<li>Confirm the freeze was successful</li>
+</ol>
+</section><section id="s6"><h2>Unfreezing Requirements</h2><p><span class="sid">S0098</span></p><ol>
+<li>Customer must be verified</li>
+<li>Customer must be the owner of the debit card</li>
+<li>Card must currently be in FROZEN status</li>
+<li>The linked checking account must still be OPEN</li>
+</ol>
+</section><section id="s7"><h2>Unfreezing Steps</h2><p><span class="sid">S0099</span></p><ol>
+<li>Verify customer identity</li>
+<li>Use unfreeze_debit_card_3893 with the card_id</li>
+<li>Confirm the card is now active and ready to use immediately</li>
+</ol>
+</section><section id="s8"><h2>Important Notes</h2><p><span class="sid">S0100</span></p><ul>
+<li>Freezing does not affect ATM access if the customer has their PIN</li>
+<li>For ATM freeze, customer must also enable 'ATM Block' separately through mobile app</li>
+<li>If a frozen card is not unfrozen within 90 days, the customer will receive a reminder notification</li>
+<li>If customer confirms the card is lost/stolen, recommend closing instead of freezing</li>
+</ul>
+</section></body></html>

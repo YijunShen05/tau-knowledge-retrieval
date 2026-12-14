@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Closing Personal Savings Accounts — doc_bank_accounts_bank_accounts_(general)_006</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Closing Personal Savings Accounts</h1><p>doc_bank_accounts_bank_accounts_(general)_006</p><section id="s1"><h2>Pre-Closure Requirements</h2><p><span class="sid">S0021</span></p><p>Verify all of the following before closing:</p>
+<ul>
+<li>If an early closure fee applies, the account balance must be at least the fee amount; otherwise, account balance (current_holdings) must be $0. The fee is deducted directly from the account balance and there is no alternative payment method.</li>
+<li>Account status is OPEN</li>
+<li>No pending transactions for this account</li>
+</ul>
+</section><section id="s2"><h2>Tier-Specific Closure Requirements</h2><p><span class="sid">S0022</span></p><ul>
+<li>
+<p>ENTRY TIER (Bronze Account)</p>
+<ul>
+<li>Early closure fee: $20 if closed within 60 days</li>
+<li>Notice period: 1 days</li>
+</ul>
+</li>
+<li>
+<p>MID TIER (Silver Account, Silver Plus Account)</p>
+<ul>
+<li>Early closure fee: $35 if closed within 90 days</li>
+<li>Notice period: 5 days</li>
+</ul>
+</li>
+<li>
+<p>PREMIUM TIER (Gold Account, Gold Plus Account, Gold Years Account)</p>
+<ul>
+<li>Early closure fee: $75 if closed within $180 days</li>
+<li>Notice period: 10 days</li>
+</ul>
+</li>
+<li>
+<p>ELITE TIER (Platinum Account, Platinum Plus Account, Diamond Elite Account)</p>
+<ul>
+<li>Early closure fee: $150 if closed within $270 days</li>
+<li>Notice period: 21 days</li>
+<li>Requires manager approval</li>
+</ul>
+</li>
+</ul>
+</section><section id="s3"><h2>Closure Procedure</h2><p><span class="sid">S0023</span></p><ol>
+<li>Verify pre-closure requirements are met.</li>
+<li>Determine the account tier and applicable fees/notice period.</li>
+<li>For ELITE tier, obtain manager approval before proceeding.</li>
+<li>Use close_bank_account_7392 to close the account.</li>
+</ol>
+</section></body></html>

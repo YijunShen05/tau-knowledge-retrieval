@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connecting Your ERP for Beige Account: API Integration Guide — doc_business_checking_accounts_beige_002</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Connecting Your ERP for Beige Account: API Integration Guide</h1><p>doc_business_checking_accounts_beige_002</p><section id="s1"><h2>Prerequisites</h2><p><span class="sid">S0210</span></p><ul>
+<li>Confirm that your ERP is among the 18 supported platforms or prepare a custom API integration plan.</li>
+<li>Provision service credentials and restrict them to least-privilege access needed for synchronization and automation.</li>
+</ul>
+</section><section id="s2"><h2>Connection steps</h2><p><span class="sid">S0211</span></p><ul>
+<li>From your ERP, configure the banking connector or custom integration module.</li>
+<li>Authorize data access and select the accounts and entities that should sync.</li>
+<li>Map internal chart of accounts and vendor master data to bank account identifiers for reconciliation.</li>
+</ul>
+</section><section id="s3"><h2>Real-time data behavior</h2><p><span class="sid">S0212</span></p><ul>
+<li>Balance information is updated in real time: Yes.</li>
+<li>Design downstream processes to rely on current balances for posting, reconciliation, and exception handling.</li>
+</ul>
+</section><section id="s4"><h2>Throughput planning</h2><p><span class="sid">S0213</span></p><ul>
+<li>Plan your synchronization cadence to remain within $100,000.</li>
+<li>Use incremental sync patterns and cache stable reference data to reduce unnecessary calls.</li>
+</ul>
+</section><section id="s5"><h2>Testing and validation</h2><p><span class="sid">S0214</span></p><ul>
+<li>Perform read-only tests for balances, transactions, and payee data.</li>
+<li>Execute a limited end-to-end payment test and confirm ERP status updates reflect bank confirmation.</li>
+<li>Monitor call consumption against your monthly limit and tune polling intervals accordingly.</li>
+</ul>
+</section><section id="s6"><h2>Ongoing maintenance</h2><p><span class="sid">S0215</span></p><ul>
+<li>Rotate credentials on a regular schedule and monitor error logs for authentication or mapping issues.</li>
+<li>Version-control your integration configuration so changes can be rolled back if needed.</li>
+</ul>
+</section></body></html>

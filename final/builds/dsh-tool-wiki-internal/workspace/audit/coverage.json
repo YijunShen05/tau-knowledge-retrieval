@@ -1,0 +1,440 @@
+{
+  "D001": {
+    "disposition": "documented",
+    "pages": [
+      "tool-open_bank_account_4821.md"
+    ],
+    "reason": "Personal checking opening procedure and eligibility reproduced on the opening tool page."
+  },
+  "D002": {
+    "disposition": "documented",
+    "pages": [
+      "tool-open_bank_account_4821.md",
+      "tool-transfer_funds_between_bank_accounts_7291.md"
+    ],
+    "reason": "Personal savings opening, funding choice and 30-day deadline reproduced with both named tools."
+  },
+  "D003": {
+    "disposition": "documented",
+    "pages": [
+      "tool-open_bank_account_4821.md"
+    ],
+    "reason": "Business checking eligibility and opening procedure reproduced on the opening tool page."
+  },
+  "D004": {
+    "disposition": "documented",
+    "pages": [
+      "tool-open_bank_account_4821.md",
+      "tool-transfer_funds_between_bank_accounts_7291.md"
+    ],
+    "reason": "Business savings opening, qualifying source account and optional opening-deposit transfer reproduced."
+  },
+  "D005": {
+    "disposition": "documented",
+    "pages": [
+      "tool-close_bank_account_7392.md"
+    ],
+    "reason": "Personal checking closure requirements, tier fees and procedure reproduced."
+  },
+  "D006": {
+    "disposition": "documented",
+    "pages": [
+      "tool-close_bank_account_7392.md"
+    ],
+    "reason": "Personal savings closure tiers and manager-approval step reproduced."
+  },
+  "D007": {
+    "disposition": "documented",
+    "pages": [
+      "tool-close_bank_account_7392.md"
+    ],
+    "reason": "Business checking closure prerequisites, supervisor review and manager approval reproduced."
+  },
+  "D008": {
+    "disposition": "documented",
+    "pages": [
+      "tool-close_bank_account_7392.md"
+    ],
+    "reason": "Business savings closure prerequisites, supervisor review and manager approval reproduced."
+  },
+  "D009": {
+    "disposition": "documented",
+    "pages": [
+      "tool-get_all_user_accounts_by_user_id_3847.md"
+    ],
+    "reason": "Account lookup interface, output fields and use cases reproduced."
+  },
+  "D010": {
+    "disposition": "documented",
+    "pages": [
+      "tool-transfer_funds_between_bank_accounts_7291.md"
+    ],
+    "reason": "Transfer use cases, preconditions, execution, post-checks and errors reproduced."
+  },
+  "D013": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-operation-account-recommendation.md"
+    ],
+    "reason": "November business-checking promotion priority informs, but does not itself define, account opening."
+  },
+  "D014": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-operation-account-recommendation.md"
+    ],
+    "reason": "October business-checking promotion priority informs account recommendation."
+  },
+  "D015": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-operation-account-recommendation.md"
+    ],
+    "reason": "November business-savings promotion priority informs account recommendation."
+  },
+  "D016": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-operation-account-recommendation.md"
+    ],
+    "reason": "October business-savings promotion priority informs account recommendation."
+  },
+  "D017": {
+    "disposition": "documented",
+    "pages": [
+      "tool-apply_checking_account_credit_5829.md"
+    ],
+    "reason": "Checking-credit circumstances, arguments, one-call rule and restrictions reproduced."
+  },
+  "D018": {
+    "disposition": "documented",
+    "pages": [
+      "tool-get_bank_account_transactions_9173.md"
+    ],
+    "reason": "Transaction-history interface, field schema and transaction types reproduced."
+  },
+  "D023": {
+    "disposition": "documented",
+    "pages": [
+      "tool-order_debit_card_5739.md"
+    ],
+    "reason": "Debit-card ordering eligibility, options, fees and procedure reproduced."
+  },
+  "D024": {
+    "disposition": "documented",
+    "pages": [
+      "tool-activate_debit_card_8291.md",
+      "tool-activate_debit_card_8292.md",
+      "tool-activate_debit_card_8293.md"
+    ],
+    "reason": "Three activation tools selected by issue_reason, with requirements and post-activation steps."
+  },
+  "D025": {
+    "disposition": "documented",
+    "pages": [
+      "tool-close_debit_card_4721.md"
+    ],
+    "reason": "Debit-card closure requirements, reasons, age bypass and follow-up reproduced."
+  },
+  "D026": {
+    "disposition": "documented",
+    "pages": [
+      "tool-freeze_debit_card_3892.md",
+      "tool-unfreeze_debit_card_3893.md"
+    ],
+    "reason": "Freeze/unfreeze requirements, effects and constraints reproduced."
+  },
+  "D027": {
+    "disposition": "documented",
+    "pages": [
+      "tool-reset_debit_card_pin_6284.md",
+      "tool-change_debit_card_pin_6285.md"
+    ],
+    "reason": "Forgot-PIN reset and known-PIN change flows with validation rules reproduced."
+  },
+  "D028": {
+    "disposition": "documented",
+    "pages": [
+      "tool-get_debit_cards_by_account_id_7823.md"
+    ],
+    "reason": "Debit-card lookup interface, returned fields and use cases reproduced."
+  },
+  "D029": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-operation-debit-card-replacement-tiers.md",
+      "tool-order_debit_card_5739.md"
+    ],
+    "reason": "Tier replacement limits, waiting periods and fee tables inform the order tool; no separate replacement tool is named."
+  },
+  "D030": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-lost-stolen-cross-product.md",
+      "tool-get_credit_card_accounts_by_user.md"
+    ],
+    "reason": "Lost/stolen cross-product check and credit-card offer sequence reproduced."
+  },
+  "D031": {
+    "disposition": "documented",
+    "pages": [
+      "tool-file_debit_card_transaction_dispute_6281.md",
+      "tool-operation-debit-provisional-credit.md"
+    ],
+    "reason": "Debit dispute requirements, all 16 arguments, category/action mapping and multi-dispute rule reproduced."
+  },
+  "D032": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-operation-debit-provisional-credit.md"
+    ],
+    "reason": "Regulation E provisional-credit criteria, timelines and amount rules inform the debit dispute decision."
+  },
+  "D033": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-atm-dispute.md",
+      "tool-get_atm_deposit_images_8473.md"
+    ],
+    "reason": "ATM-specific dispute branches, evidence retrieval, affidavit and timelines reproduced."
+  },
+  "D034": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-recurring-payments.md",
+      "tool-set_debit_card_recurring_block_7382.md"
+    ],
+    "reason": "Past-charge dispute vs future recurring block decision and tool behavior reproduced."
+  },
+  "D035": {
+    "disposition": "documented",
+    "pages": [
+      "tool-get_debit_dispute_status_7483.md"
+    ],
+    "reason": "Debit dispute status interface, statuses and timeline monitoring reproduced."
+  },
+  "D038": {
+    "disposition": "documented",
+    "pages": [
+      "tool-clear_debit_card_fraud_alert_4892.md"
+    ],
+    "reason": "Fraud-alert/velocity-block clearing arguments, restrictions and escalation criteria reproduced."
+  },
+  "D039": {
+    "disposition": "documented",
+    "pages": [
+      "tool-request_temporary_debit_card_limit_increase_8374.md"
+    ],
+    "reason": "Temporary limit increase eligibility, arguments, cap, duration and frequency reproduced."
+  },
+  "D040": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-pin-unlock-risk-review.md"
+    ],
+    "reason": "PIN-lock risk protocol reproduced; exact unlock tool is unknown because the source names none."
+  },
+  "D041": {
+    "disposition": "documented",
+    "pages": [
+      "tool-transfer_to_human_agents.md"
+    ],
+    "reason": "Four-tier transfer reason-code list and selection rule reproduced."
+  },
+  "D042": {
+    "disposition": "documented",
+    "pages": [
+      "tool-apply_savings_account_credit_6831.md",
+      "tool-submit_interest_discrepancy_report_7294.md"
+    ],
+    "reason": "Savings credit circumstances, arguments and interest-report follow-up reproduced."
+  },
+  "D043": {
+    "disposition": "documented",
+    "pages": [
+      "tool-submit_interest_discrepancy_report_7294.md"
+    ],
+    "reason": "Interest-discrepancy triggers, arguments and credit-before-report ordering reproduced."
+  },
+  "D046": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-checking-referral-program.md"
+    ],
+    "reason": "Checking referral eligibility, rolling window, bonus conditions, stacking and statuses reproduced."
+  },
+  "D366": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-direct-deposit-inquiry.md",
+      "tool-transfer_to_human_agents.md"
+    ],
+    "reason": "Direct-deposit timing guidance and exactly-eight-request transfer rule reproduced."
+  },
+  "D455": {
+    "disposition": "documented",
+    "pages": [
+      "tool-close_credit_card_account_7834.md"
+    ],
+    "reason": "Credit-card closure eligibility, arguments and post-closure communication reproduced."
+  },
+  "D456": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-credit-card-retention.md",
+      "tool-get_closure_reason_history_8293.md",
+      "tool-log_credit_card_closure_reason_4521.md",
+      "tool-apply_credit_card_account_flag_6147.md"
+    ],
+    "reason": "Retention sequence, prior-attempt check, reason logging, fee waiver and tier offers reproduced."
+  },
+  "D459": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-get_payment_history_6183.md",
+      "tool-operation-credit-limit-increase.md"
+    ],
+    "reason": "Payment-history and maximum-increase criteria support the CLI workflow."
+  },
+  "D460": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-credit-limit-increase.md",
+      "tool-submit_credit_limit_increase_request_7392.md",
+      "tool-get_credit_limit_increase_history_4829.md",
+      "tool-approve_credit_limit_increase_5847.md",
+      "tool-deny_credit_limit_increase_5848.md"
+    ],
+    "reason": "Ordered CLI workflow, all eligibility checks and approve/deny interfaces reproduced."
+  },
+  "D461": {
+    "disposition": "documented",
+    "pages": [
+      "tool-downgrade_credit_card_3847.md"
+    ],
+    "reason": "Downgrade eligibility, target products, arguments and result reproduced."
+  },
+  "D462": {
+    "disposition": "documented",
+    "pages": [
+      "tool-pay_credit_card_from_checking_9182.md"
+    ],
+    "reason": "Credit-card payoff prerequisites, discoverable-tool flow, arguments and result reproduced."
+  },
+  "D463": {
+    "disposition": "documented",
+    "pages": [
+      "tool-order_replacement_credit_card_7291.md"
+    ],
+    "reason": "Replacement pre-checks, shipping fees, discoverable workflow and post-order effects reproduced."
+  },
+  "D467": {
+    "disposition": "documented",
+    "pages": [
+      "tool-get_pending_replacement_orders_5765.md"
+    ],
+    "reason": "Pending-replacement lookup, response interpretation, closure blocking and troubleshooting reproduced."
+  },
+  "D468": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-operation-checking-referral-program.md"
+    ],
+    "reason": "Alternate referral-status meanings support the referral operation; one definition differs from D046."
+  },
+  "D470": {
+    "disposition": "documented",
+    "pages": [
+      "tool-submit_cash_back_dispute_0589.md"
+    ],
+    "reason": "User-run cash-back dispute tool, when to use and agent notes reproduced."
+  },
+  "D471": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-cash-back-correction.md",
+      "tool-update_transaction_rewards_3847.md"
+    ],
+    "reason": "Resolved-dispute reward correction steps, independent recalculation and confirm step reproduced."
+  },
+  "D473": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-operation-cash-back-correction.md",
+      "tool-update_transaction_rewards_3847.md"
+    ],
+    "reason": "Points-vs-cash representation supplies the conversion context for reward corrections."
+  },
+  "D476": {
+    "disposition": "documented",
+    "pages": [
+      "tool-get_referral_link.md",
+      "tool-operation-checking-referral-program.md"
+    ],
+    "reason": "Referral-link pre-check, user-run interface, record status and agent prohibition reproduced."
+  },
+  "D477": {
+    "disposition": "documented",
+    "pages": [
+      "tool-initial_transfer_to_human_agent_0218.md",
+      "tool-transfer_to_human_agents.md"
+    ],
+    "reason": "Purchase-decline transfer sequence: first three preliminary, fourth regular."
+  },
+  "D478": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-incident-1113-transfer.md",
+      "tool-initial_transfer_to_human_agent_1822.md",
+      "tool-initial_transfer_to_human_agent_0218.md",
+      "tool-transfer_to_human_agents.md"
+    ],
+    "reason": "11/13 incident trigger, no-verification rule and exact three-request transfer order reproduced."
+  },
+  "D479": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-incident-1114-credit-bureau.md",
+      "tool-emergency_credit_bureau_incident_transfer_1114.md"
+    ],
+    "reason": "11/14 credit-bureau incident scope, no-verification rule and emergency-then-transfer sequence reproduced."
+  },
+  "D481": {
+    "disposition": "documented",
+    "pages": [
+      "tool-file_credit_card_transaction_dispute_4829.md"
+    ],
+    "reason": "Credit dispute discoverable workflow and all 15 argument rules reproduced."
+  },
+  "D482": {
+    "disposition": "supporting",
+    "pages": [
+      "tool-operation-credit-card-provisional-credit.md",
+      "tool-file_credit_card_transaction_dispute_4829.md"
+    ],
+    "reason": "Credit provisional-credit eligibility, tier maxima and exclusions inform the dispute decision."
+  },
+  "D483": {
+    "disposition": "documented",
+    "pages": [
+      "tool-get_user_dispute_history_7291.md"
+    ],
+    "reason": "Credit dispute-history interface, output, interpretation and errors reproduced."
+  },
+  "D484": {
+    "disposition": "documented",
+    "pages": [
+      "tool-apply_statement_credit_8472.md",
+      "tool-get_credit_card_accounts_by_user.md"
+    ],
+    "reason": "Statement-credit discoverable flow, arguments, reason values and confirmation reproduced."
+  },
+  "D556": {
+    "disposition": "documented",
+    "pages": [
+      "tool-operation-account-recovery-bypass.md",
+      "tool-log_verification.md"
+    ],
+    "reason": "Bypass-code check, field mapping, recovery sequence and security handling reproduced."
+  }
+}

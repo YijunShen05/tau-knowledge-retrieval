@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Troubleshooting: payment didn&#x27;t go through — doc_everyone_pay_scheduled_payments_005</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Troubleshooting: payment didn&#x27;t go through</h1><p>doc_everyone_pay_scheduled_payments_005</p><section id="s1"><h2>Immediate checks</h2><p><span class="sid">S2530</span></p><ul>
+<li>Confirm you had sufficient available funds at the time of processing.</li>
+<li>Verify the recipient details are current and accurate.</li>
+<li>Ensure the scheduled amount complies with applicable limits.</li>
+<li>Check whether the scheduled date fell on a day your funding method could process payments.</li>
+</ul>
+</section><section id="s2"><h2>Auto-retry behavior</h2><p><span class="sid">S2531</span></p><ul>
+<li>If Yes is enabled, the system will attempt the payment again up to 3 times.</li>
+<li>When a retry is pending, add funds and keep them available until the next attempt.</li>
+</ul>
+</section><section id="s3"><h2>After the final attempt</h2><p><span class="sid">S2532</span></p><ul>
+<li>If all 3 attempts fail, the occurrence will not process.</li>
+<li>Review and adjust your schedule or amount for future occurrences, and ensure funds are available ahead of the next scheduled date.</li>
+</ul>
+</section><section id="s4"><h2>Common causes and fixes</h2><p><span class="sid">S2533</span></p><ul>
+<li>Insufficient funds: Add funds and, if Yes is enabled, wait for a retry.</li>
+<li>Recipient issues: Confirm the recipient information or request updated details.</li>
+<li>Amount limits: Reduce the scheduled amount to comply with limits.</li>
+<li>Timing conflicts: Move the next occurrence to a date that can process normally.</li>
+</ul>
+</section><section id="s5"><h2>Getting help</h2><p><span class="sid">S2534</span></p><ul>
+<li>If you still cannot identify the cause, capture any error messages shown and reach out through in-app support with the schedule name and the date the payment was supposed to process.</li>
+</ul>
+</section></body></html>

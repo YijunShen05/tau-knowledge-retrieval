@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Submitting a Cash Back Dispute (Internal) — doc_credit_cards_credit_cards_(general)_003</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Submitting a Cash Back Dispute (Internal)</h1><p>doc_credit_cards_credit_cards_(general)_003</p><section id="s1"><h2>When to use this</h2><p><span class="sid">S2036</span></p><p>Use this process when a customer believes there is a discrepancy between the cash back they received for a particular transaction and the cash back they should have received. This process applies to all credit card transactions.</p>
+</section><section id="s2"><h2>How to submit the dispute</h2><p><span class="sid">S2037</span></p><p>Instead of a step-by-step workflow, instruct the customer to use the tool directly:</p>
+<ul>
+<li>Tool to provide to the user: <code>submit_cash_back_dispute_0589(user_id: str, transaction_id: str)</code></li>
+<li>Tell the customer to run the tool with their own user_id and the specific transaction_id for the purchase in question.</li>
+</ul>
+</section><section id="s3"><h2>Agent notes</h2><p><span class="sid">S2038</span></p><ul>
+<li>Confirm the customer has the correct transaction_id before they submit.</li>
+<li>Do not collect sensitive card details; the tool uses the identifiers provided by the user.</li>
+<li>Advise the customer that supporting context (e.g., category or promotion expectations) may be requested later during review, but the submission itself is initiated with the tool above.</li>
+</ul>
+</section></body></html>

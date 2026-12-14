@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internal: Closing/Cancelling a Debit Card — doc_bank_accounts_bank_accounts_(general)_025</title><style>body{font:16px/1.55 system-ui;margin:30px auto;max-width:880px;padding:0 18px}section{padding:12px 0;border-top:1px solid #ccc}.sid{color:#375a66;font-family:monospace}td,th{padding:6px;border-bottom:1px solid #ccc;text-align:left}</style></head><body><h1>Internal: Closing/Cancelling a Debit Card</h1><p>doc_bank_accounts_bank_accounts_(general)_025</p><section id="s1"><h2>(document opening)</h2><p><span class="sid">S0088</span></p><p>Procedure for when a customer wants to close, cancel, or deactivate their debit card.</p>
+</section><section id="s2"><h2>Reasons for Closing a Debit Card</h2><p><span class="sid">S0089</span></p><ul>
+<li>Lost card</li>
+<li>Stolen card</li>
+<li>Suspected fraud/unauthorized transactions</li>
+<li>Damaged card (customer wants replacement)</li>
+<li>Customer no longer needs the card</li>
+<li>Closing the linked checking account</li>
+</ul>
+</section><section id="s3"><h2>Requirements</h2><p><span class="sid">S0090</span></p><ol>
+<li>Customer must be verified</li>
+<li>Customer must be the owner of the debit card (verify user_id matches)</li>
+<li>The debit card must currently be in ACTIVE or PENDING status</li>
+<li>No pending transactions: The card must not have any pending or processing transactions. If pending transactions exist, inform the customer they must wait for all transactions to settle before the card can be closed.</li>
+<li>No pending refunds: The card must not have any pending refunds. If pending refunds exist, inform the customer they must wait for the refunds to process (typically 3-5 business days) or acknowledge in writing that the refunds will be credited to the linked checking account instead.</li>
+<li>Minimum card age: The debit card must have been active for at least 14 days. Calculate this from the date_issued field. If the card is newer than this, inform the customer they cannot close the card yet and provide the earliest eligible closure date.</li>
+</ol>
+</section><section id="s4"><h2>Closing Steps</h2><p><span class="sid">S0091</span></p><ol>
+<li>Verify customer identity using standard verification procedures</li>
+<li>Ask customer for the reason they want to close the card (select from: lost, stolen, fraud_suspected, damaged, no_longer_needed, account_closing)</li>
+<li>Check eligibility requirements. If any requirement is not met, inform the customer what needs to be resolved and do not proceed with closure.</li>
+<li>If reason is 'lost', 'stolen', or 'fraud_suspected':
+<ul>
+<li>These reasons bypass the minimum card age requirement (requirement 6) for security purposes</li>
+<li>Inform customer that any pending transactions will still be processed</li>
+<li>Ask if they want to order a replacement card immediately</li>
+<li>If fraud is suspected, advise customer to review recent transactions and file disputes for any unauthorized charges</li>
+</ul>
+</li>
+<li>Use close_debit_card_4721 to close the card with parameters: card_id, reason</li>
+<li>Confirm the card has been closed and provide the following information:
+<ul>
+<li>The card is now permanently deactivated and cannot be reactivated</li>
+<li>Any recurring payments linked to this card will need to be updated with new payment information</li>
+<li>If they need a new card, they can order one through the standard ordering process</li>
+</ul>
+</li>
+</ol>
+</section><section id="s5"><h2>Important Notes</h2><p><span class="sid">S0092</span></p><ul>
+<li>Cards reported as lost or stolen are closed immediately with no cooling-off period</li>
+<li>For fraud_suspected closures, recommend the customer also change their online banking password</li>
+<li>If the linked checking account is being closed, all associated debit cards must be closed first</li>
+<li>Closed cards cannot be reopened - customer must order a new card if needed</li>
+<li>Refunds to a closed card will be credited to the linked checking account</li>
+</ul>
+</section></body></html>
